@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>案B 架空のレトロPC ｜ 北岡 英磨（デザイン候補）</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../candidates.css">
+<style>
+:root {
+  --beige: #d8cfb8; --beige-hi: #ece5d2; --beige-lo: #a99f86;
+  --desk: #2f6f73; --win: #c9c3b4; --win-hi: #f4f0e6; --win-lo: #7a7466; --ink: #1c1b18;
+  --title: #3a3f8f; --title2: #c8432f;
+  --mono: "Osaka-Mono", "MS Gothic", "Noto Sans Mono CJK JP", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 56px 20px 30px; font-family: var(--sans); color: var(--ink);
+  background: radial-gradient(ellipse at 50% 20%, #5b4a3a, #2a211b 70%); }
+/* desk surface */
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 18vh; z-index: -1; background: linear-gradient(#6b4f37, #4d3726); box-shadow: 0 -2px 0 #7f6146; }
+
+.crt { position: relative; width: min(1120px, 100%); padding: 34px 38px 70px; border-radius: 26px 26px 34px 34px;
+  background: linear-gradient(160deg, var(--beige-hi), var(--beige) 45%, var(--beige-lo));
+  box-shadow: inset 0 3px 0 #fff8, inset 0 -6px 0 #0002, 0 30px 50px rgb(0 0 0 / .5); }
+.crt::after { content: ""; position: absolute; left: 50%; bottom: -46px; width: 300px; height: 46px; margin-left: -150px; border-radius: 0 0 20px 20px; background: linear-gradient(var(--beige-lo), #8e856d); z-index: -1; }
+.brand { position: absolute; left: 44px; bottom: 24px; font: italic 800 .95rem/1 Georgia, serif; letter-spacing: .08em; color: #6d6450; }
+.brand small { font: 700 .6rem var(--mono); letter-spacing: .25em; margin-left: 8px; font-style: normal; }
+.vents { position: absolute; left: 50%; bottom: 26px; width: 180px; height: 16px; margin-left: -90px; background: repeating-linear-gradient(90deg, #8f866e 0 3px, transparent 3px 8px); border-radius: 3px; opacity: .6; }
+.power { position: absolute; right: 44px; bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #48e07f; box-shadow: 0 0 8px #48e07f; }
+.crt.off .led { background: #5b3d2c; box-shadow: none; }
+.knob { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; background: radial-gradient(circle at 40% 35%, #f5efe0, #b8ae94); box-shadow: 0 3px 0 #8d846d, inset 0 -2px 3px #0002; transition: transform .2s; }
+.knob:hover { transform: rotate(25deg); }
+.knob:active { box-shadow: 0 1px 0 #8d846d; transform: translateY(2px); }
+.power small { font: 700 .6rem var(--mono); color: #6d6450; letter-spacing: .2em; }
+
+.screen-shell { padding: 16px; border-radius: 18px; background: #26241f; box-shadow: inset 0 0 0 3px #1a1915, inset 0 6px 14px #000; }
+.screen { position: relative; height: min(62vh, 600px); min-height: 460px; overflow: hidden; border-radius: 16px / 22px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / .06) 1px, transparent 1.2px) 0 0 / 4px 4px,
+    var(--desk);
+  transition: filter .2s; }
+/* scanlines + glass curvature (static, no animation) */
+.screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30; border-radius: inherit;
+  background: repeating-linear-gradient(rgb(0 0 0 / .13) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 45%, transparent 58%, rgb(0 0 0 / .45)); }
+.screen::before { content: ""; position: absolute; inset: 0; z-index: 31; pointer-events: none; border-radius: inherit; background: linear-gradient(125deg, rgb(255 255 255 / .1), transparent 30%); }
+.crt.off .screen > * { visibility: hidden; }
+.crt.off .screen { background: #1d201e; }
+.crt.turning .screen { animation: crt-off .35s ease-in forwards; }
+.crt.booting .screen { animation: crt-on .4s ease-out; }
+@keyframes crt-off { 50% { transform: scaleY(.01); filter: brightness(3); } 100% { transform: scale(0, .01); filter: brightness(3); } }
+@keyframes crt-on { 0% { transform: scale(0, .01); filter: brightness(3); } 50% { transform: scaleY(.01); } 100% { transform: none; filter: none; } }
+
+.menubar { position: relative; z-index: 20; display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 8px; background: var(--win-hi); border-bottom: 2px solid var(--ink); font: 700 .82rem var(--sans); }
+.menubar .logo { width: 18px; height: 18px; margin-right: 8px; border-radius: 4px; background: conic-gradient(var(--title2) 0 25%, #e6a520 0 50%, #2e8b57 0 75%, var(--title) 0); }
+.menu { position: relative; }
+.menu > button { font: inherit; border: 0; background: none; padding: 4px 10px; cursor: pointer; }
+.menu:hover > button, .menu:focus-within > button { background: var(--ink); color: var(--win-hi); }
+.menu ul { position: absolute; left: 0; top: 100%; min-width: 190px; margin: 0; padding: 4px 0; list-style: none; background: var(--win-hi); border: 2px solid var(--ink); box-shadow: 4px 4px 0 rgb(0 0 0 / .5); display: none; }
+.menu:hover ul, .menu:focus-within ul { display: block; }
+.menu li a, .menu li button { display: block; width: 100%; text-align: left; padding: 5px 14px; font: inherit; font-weight: 500; color: inherit; text-decoration: none; border: 0; background: none; cursor: pointer; }
+.menu li a:hover, .menu li button:hover { background: var(--title); color: #fff; }
+.menubar .clock { margin-left: auto; font: 700 .82rem var(--mono); }
+
+.icons { position: absolute; right: 18px; top: 48px; display: grid; gap: 14px; z-index: 1; }
+.icon { width: 92px; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; background: none; cursor: pointer; font: 700 .76rem var(--sans); color: #fff; text-shadow: 1px 1px 0 #000; }
+.icon svg { width: 40px; height: 40px; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgb(0 0 0 / .4)); transition: transform .1s; }
+.icon:hover svg { transform: translateY(-3px); }
+.icon:focus-visible span, .icon.sel span { background: var(--title); outline: 1px dotted #fff; }
+
+.win { position: absolute; z-index: 5; min-width: 260px; background: var(--win); border: 2px solid var(--ink); box-shadow: inset 2px 2px 0 var(--win-hi), inset -2px -2px 0 var(--win-lo), 6px 6px 0 rgb(0 0 0 / .45); }
+.win.front { z-index: 10; }
+.win[hidden] { display: none; }
+.win.opening { animation: win-open .22s steps(5) both; }
+@keyframes win-open { from { transform: scale(.2); opacity: .3; } }
+.titlebar { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 6px; cursor: grab; user-select: none; touch-action: none;
+  background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 3px), var(--win-hi); }
+.win.front .titlebar { background: repeating-linear-gradient(#fff 0 1px, transparent 1px 3px), var(--title); color: #fff; }
+.titlebar b { font: 700 .8rem var(--mono); padding: 0 6px; background: inherit; background: var(--win-hi); color: var(--ink); }
+.win.front .titlebar b { background: var(--title); color: #fff; }
+.close { width: 16px; height: 16px; border: 2px solid currentColor; background: var(--win-hi); cursor: pointer; padding: 0; }
+.close:hover { background: var(--title2); }
+.titlebar .grow { flex: 1; }
+.win-body { padding: 14px 16px; background: var(--win-hi); margin: 4px; border: 2px solid var(--win-lo); border-right-color: #fff; border-bottom-color: #fff; max-height: 360px; overflow: auto; }
+
+.profile { left: 26px; top: 50px; width: 470px; }
+.profile .win-body { display: grid; grid-template-columns: 130px 1fr; gap: 16px; }
+.portrait { position: relative; background: #e9e1c9; border: 2px solid var(--ink); height: 160px; overflow: hidden; cursor: pointer; }
+.portrait img { position: absolute; bottom: -10px; left: 50%; width: 150px; height: auto; margin-left: -75px; }
+.portrait .wave { visibility: hidden; }
+.portrait:hover .wave { visibility: visible; } .portrait:hover .front { visibility: hidden; }
+.prompt { font: .82rem/1.7 var(--mono); margin: 0; }
+.prompt b { color: var(--title2); }
+.prompt .big { display: block; font: 800 1.5rem/1.3 var(--sans); letter-spacing: .1em; margin: 2px 0 6px; color: var(--ink); }
+.caret { display: inline-block; width: .6em; height: 1em; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.works { left: 330px; top: 230px; width: 470px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+.file { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; background: none; cursor: pointer; font: 600 .72rem/1.3 var(--sans); text-align: center; }
+.file i { width: 44px; height: 36px; border: 2px solid var(--ink); background: var(--c, #fff); position: relative; box-shadow: 2px 2px 0 var(--ink); transition: transform .1s; }
+.file i::before { content: ""; position: absolute; left: 4px; right: 4px; top: 4px; height: 4px; background: var(--ink); opacity: .8; }
+.file:hover i { transform: translate(-1px, -2px); box-shadow: 3px 4px 0 var(--ink); }
+.file:focus-visible span { background: var(--title); color: #fff; }
+
+.detail { left: 120px; top: 110px; width: 520px; }
+.detail img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 2px solid var(--ink); display: block; }
+.detail p { margin: 10px 0 0; font-size: .86rem; line-height: 1.7; }
+.detail .tags { font: .75rem var(--mono); color: #555; }
+.status { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 6px; padding: 4px 8px; background: var(--win); border-top: 2px solid var(--ink); font: .74rem var(--mono); }
+.status span { padding: 1px 8px; border: 1px solid var(--win-lo); border-right-color: #fff; border-bottom-color: #fff; }
+
+@media (max-width: 760px) {
+  body { padding: 50px 8px 20px; }
+  .crt { padding: 14px 14px 52px; border-radius: 18px; }
+  .brand { left: 20px; bottom: 18px; } .vents { display: none; } .power { right: 18px; bottom: 10px; }
+  .screen-shell { padding: 8px; }
+  .screen { height: auto; min-height: 640px; padding-bottom: 40px; }
+  .icons { position: static; grid-template-columns: repeat(4, 1fr); padding: 10px 4px 0; gap: 4px; }
+  .icon { width: auto; }
+  .win { position: relative; left: auto !important; top: auto !important; width: auto !important; margin: 12px 8px; min-width: 0; }
+  .profile .win-body { grid-template-columns: 96px 1fr; }
+  .portrait { height: 120px; } .portrait img { width: 112px; margin-left: -56px; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="crt" data-crt>
+  <div class="screen-shell"><div class="screen">
+    <div class="menubar">
+      <span class="logo" aria-hidden="true"></span>
+      <div class="menu"><button type="button">ファイル</button><ul><li><button type="button" data-open="works">作品フォルダを開く</button></li><li><button type="button" data-open="profile">プロフィールを開く</button></li></ul></div>
+      <div class="menu"><button type="button">移動</button><ul><li><a href="#">歩み（経歴）</a></li><li><a href="#">スキル</a></li><li><a href="#">連絡先</a></li></ul></div>
+      <div class="menu"><button type="button">特別</button><ul><li><button type="button" data-off>画面を消す</button></li></ul></div>
+      <span class="clock" data-clock>--:--</span>
+    </div>
+
+    <div class="icons">
+      <button type="button" class="icon" data-open="profile"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="4" y="4" width="8" height="1"/><rect x="4" y="6" width="8" height="1"/><rect x="4" y="8" width="6" height="1"/><rect x="4" y="10" width="7" height="1"/></svg><span>自己紹介.TXT</span></button>
+      <button type="button" class="icon" data-open="works"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="M1 4h5l1 1h8v9H1z" fill="#f2c14e" stroke="#000"/><rect x="1" y="6" width="14" height="1" fill="#000" opacity=".3"/></svg><span>作品</span></button>
+      <a class="icon" href="#" style="text-decoration:none"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#3b4aa0" stroke="#000"/><rect x="4" y="1" width="8" height="5" fill="#ddd"/><rect x="9" y="2" width="2" height="3" fill="#3b4aa0"/><rect x="3" y="9" width="10" height="6" fill="#fff"/></svg><span>経歴.FD</span></a>
+      <a class="icon" href="#" style="text-decoration:none"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#fff" stroke="#000"/><path d="M1 3l7 6 7-6" fill="none" stroke="#000"/></svg><span>連絡先</span></a>
+    </div>
+
+    <section class="win profile front" data-win="profile" aria-label="自己紹介">
+      <div class="titlebar"><button type="button" class="close" aria-label="閉じる"></button><span class="grow"></span><b>自己紹介.TXT</b><span class="grow"></span></div>
+      <div class="win-body">
+        <div class="portrait" title="カーソルを合わせると手を振ります"><img class="front" src="/assets/workshop/front.webp" alt="" width="689" height="887"><img class="wave" src="/assets/workshop/wave.webp" alt="北岡英磨のイラスト" width="689" height="887"></div>
+        <p class="prompt"><b>A:\&gt;</b> whoami<span class="big">北岡 英磨</span>立命館大学 情報理工学部<br>MxD研究室 ／ 就職活動中<br><b>A:\&gt;</b> type motto.txt<br>「社会の役に立ってから死ぬ」<br>夢：2112年にドラえもんをつくる<br><b>A:\&gt;</b> <span class="caret"></span></p>
+      </div>
+    </section>
+
+    <section class="win works" data-win="works" aria-label="作品フォルダ">
+      <div class="titlebar"><button type="button" class="close" aria-label="閉じる"></button><span class="grow"></span><b>作品 ─ 8 項目</b><span class="grow"></span></div>
+      <div class="win-body"><div class="grid" data-files></div></div>
+    </section>
+
+    <section class="win detail" data-win="detail" hidden aria-label="作品の詳細">
+      <div class="titlebar"><button type="button" class="close" aria-label="閉じる"></button><span class="grow"></span><b data-d-title>作品</b><span class="grow"></span></div>
+      <div class="win-body"><img data-d-img src="" alt=""><p data-d-text></p><p class="tags" data-d-tags></p></div>
+    </section>
+
+    <div class="status"><span>YOMA-OS 2.1</span><span>メモリ 640KB</span><span>作品アイコンを押すと開きます・タイトルバーで移動できます</span></div>
+  </div></div>
+  <span class="brand">KITAOKA<small>PERSONAL COMPUTER</small></span>
+  <span class="vents" aria-hidden="true"></span>
+  <div class="power"><small>POWER</small><span class="led" aria-hidden="true"></span><button type="button" class="knob" data-power aria-label="電源を切り替える"></button></div>
+</main>
+<script src="../candidates.js"></script>
+<script>
+(() => {
+  const works = [
+    ['まにあう', '#f6d36b', '/assets/works/mania.webp', '「今出たら、何時何分の電車に乗れる？」を確かめるアプリ。いつもの駅の時刻表と、駅まで歩く時間から、次に乗れる電車の目安を表示します。', 'React / TypeScript / Vite'],
+    ['しゅうかつ手帳', '#f29a7d', '/assets/works/career.webp', '就活の締切と選考日程を、一つのカレンダーにまとめるWebアプリ。ほかの人が公開した募集を、自分の予定に取り込めます。', 'Next.js / TypeScript / Supabase'],
+    ['Streaming Screen', '#9ed0c4', '/assets/works/stream.webp', 'テキスト・画像・時計を並べて、OBSの配信画面を組み立てられるエディター。', 'JavaScript / Node.js / OBS'],
+    ['Yomiage Bot', '#a9c4f0', '/interaction-demos/media/voice.jpg', 'Discordで打った文章を、ボイスチャットで読み上げるBot。話しかけた相手に合わせて翻訳もします。', 'TypeScript / VOICEVOX / DeepL'],
+    ['Shindo Bot', '#c5e3a1', '/assets/works/weather.webp', '地震・津波・気象の情報を、Discordに通知するBot。', 'TypeScript / WebSocket'],
+    ['Moral Architecture', '#d7b7ea', '/recordings/media/moral.jpg', 'AIが行動する前に、その行動が周りに与える影響を予測し、判断に使う仕組み。個人研究。', 'Python'],
+    ['Inspection Proxy', '#e8e3d0', '/recordings/media/proxy.jpg', 'HTTP / HTTPSの通信を中継して中身を確認するツール。個人情報らしき文字列の検出と、接続先の制限ができます。', 'JavaScript / Node.js / Docker'],
+    ['SSL Robot AI', '#8fd18a', '/recordings/media/soccer.jpg', 'ロボットサッカーの位置取りを比べるための2Dシミュレーター。', 'Java'],
+  ];
+  const grid = document.querySelector('[data-files]');
+  works.forEach((w, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'file'; b.style.setProperty('--c', w[1]);
+    b.innerHTML = `<i aria-hidden="true"></i><span>${w[0]}</span>`;
+    b.addEventListener('click', () => openDetail(i)); grid.append(b);
+  });
+  const wins = document.querySelectorAll('[data-win]');
+  const front = win => { wins.forEach(w => w.classList.toggle('front', w === win)); };
+  const open = name => { const win = document.querySelector(`[data-win="${name}"]`); win.hidden = false; front(win); win.classList.remove('opening'); void win.offsetWidth; win.classList.add('opening'); };
+  function openDetail(i) {
+    const [t, , img, text, tags] = works[i];
+    document.querySelector('[data-d-title]').textContent = t + '.APP';
+    const im = document.querySelector('[data-d-img]'); im.src = img; im.alt = t + 'の画面';
+    document.querySelector('[data-d-text]').textContent = text;
+    document.querySelector('[data-d-tags]').textContent = tags;
+    open('detail');
+  }
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => open(b.dataset.open)));
+  wins.forEach(win => {
+    win.addEventListener('pointerdown', () => front(win));
+    win.querySelector('.close').addEventListener('click', e => { e.stopPropagation(); win.hidden = true; });
+    const bar = win.querySelector('.titlebar');
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || matchMedia('(max-width: 760px)').matches) return;
+      const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const move = ev => { win.style.left = ev.clientX - sx + 'px'; win.style.top = Math.max(28, ev.clientY - sy) + 'px'; };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', () => bar.removeEventListener('pointermove', move), { once: true });
+    });
+  });
+  // power knob: CRT switch-off / switch-on
+  const crt = document.querySelector('[data-crt]');
+  const power = () => {
+    if (crt.classList.contains('off')) { crt.classList.remove('off'); crt.classList.add('booting'); setTimeout(() => crt.classList.remove('booting'), 420); }
+    else { crt.classList.add('turning'); setTimeout(() => { crt.classList.remove('turning'); crt.classList.add('off'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360); }
+  };
+  document.querySelector('[data-power]').addEventListener('click', power);
+  document.querySelector('[data-off]').addEventListener('click', power);
+  const clock = document.querySelector('[data-clock]');
+  const tick = () => { const d = new Date(); clock.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

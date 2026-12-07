@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>案C 純喫茶とジュークボックス ｜ 北岡 英磨（デザイン候補）</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../candidates.css">
+<style>
+:root {
+  --wood: #5a3a24; --wood-d: #3d2616; --cream: #f4e8cf; --brick: #a33a2a; --mustard: #d9a23a; --teal: #2f6f68; --chrome: #d9dde0;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--cream); background: var(--wood-d); }
+.cafe { position: relative; min-height: 100vh; overflow: hidden; padding: 70px 28px 40px;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 8%, rgb(255 200 120 / .35), transparent 70%),
+    linear-gradient(transparent 72%, #2a190d 72%, #2a190d 73.5%, #6e4a2d 73.5%),
+    repeating-linear-gradient(90deg, #5e3d26 0 88px, #553621 88px 90px, #63412a 90px 178px, #4f321e 178px 180px); }
+.pendant { position: absolute; left: 50%; top: 0; width: 2px; height: 30px; background: #222; }
+.pendant::after { content: ""; position: absolute; left: -38px; top: 30px; width: 78px; height: 38px; border-radius: 40px 40px 6px 6px; background: linear-gradient(#c9822e, #8a4f1a); box-shadow: 0 30px 90px 40px rgb(255 190 110 / .25); }
+.title { position: relative; text-align: center; margin: 46px 0 26px; }
+.title h1 { margin: 0; font: 700 clamp(1.7rem, 4vw, 2.6rem) var(--serif); letter-spacing: .3em; color: #ffe2a8; text-shadow: 0 0 10px rgb(255 160 60 / .55), 0 0 2px #fff; }
+.title p { margin: 6px 0 0; font: 600 .8rem var(--sans); letter-spacing: .4em; color: #e8c891; }
+.room { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 290px minmax(0, 1fr) 270px; gap: 34px; align-items: start; }
+
+/* letter board menu */
+.menu { padding: 16px 18px 20px; background: repeating-linear-gradient(#1b1b1b 0 9px, #111 9px 11px); border: 10px solid #7a5232; border-radius: 4px; box-shadow: 0 16px 26px rgb(0 0 0 / .45); font-family: var(--mono); }
+.menu h2 { margin: 0 0 10px; text-align: center; font: 700 1rem var(--mono); letter-spacing: .5em; color: #fff; }
+.menu ol { list-style: none; margin: 0; padding: 0; }
+.menu button { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 4px 4px; border: 0; background: none; cursor: pointer; color: #f1f1f1; font: 600 .82rem/1.6 var(--sans); letter-spacing: .08em; text-align: left; }
+.menu button span:last-child { color: #c9c9c9; font-family: var(--mono); font-size: .72rem; }
+.menu button:hover, .menu button.on { color: var(--mustard); }
+.menu hr { border: 0; border-top: 1px dashed #555; margin: 10px 0; }
+.menu a { display: block; color: #f1f1f1; font: 600 .82rem/1.9 var(--sans); text-decoration: none; letter-spacing: .1em; }
+.menu a:hover { color: var(--mustard); }
+
+/* jukebox */
+.jukebox { position: relative; justify-self: center; width: min(430px, 100%); padding: 26px 26px 30px; border-radius: 200px 200px 20px 20px;
+  background: linear-gradient(90deg, #6a2018, #a3392a 18%, #c95a33 50%, #a3392a 82%, #6a2018);
+  box-shadow: inset 0 0 0 8px #3b120c, inset 0 0 0 12px var(--chrome), 0 22px 40px rgb(0 0 0 / .55); }
+.arch { position: relative; height: 200px; border-radius: 180px 180px 0 0; overflow: hidden;
+  background: conic-gradient(from 180deg at 50% 100%, #f7c948, #f08a3e, #e2513d, #b84a9e, #4a7fd1, #3fb3a6, #8fd16a, #f7c948);
+  box-shadow: inset 0 0 0 6px var(--chrome), inset 0 0 30px rgb(255 255 255 / .6); }
+.arch::before { content: ""; position: absolute; inset: 18px 18px 0; border-radius: 160px 160px 0 0; background: repeating-conic-gradient(from 180deg at 50% 100%, rgb(255 255 255 / .35) 0 3deg, transparent 3deg 12deg); }
+.arch::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 210px; height: 105px; margin-left: -105px; border-radius: 105px 105px 0 0; background: radial-gradient(circle at 50% 100%, #2a1610 0 60%, #48251a 61%); box-shadow: inset 0 0 0 4px var(--chrome); }
+.record { position: absolute; left: 50%; bottom: -84px; z-index: 2; width: 168px; height: 168px; margin-left: -84px; border-radius: 50%;
+  background: radial-gradient(circle, var(--label, var(--mustard)) 0 18%, #111 18.5% 20%, transparent 20.5%), repeating-radial-gradient(circle, #111 0 2px, #1f1f1f 2px 3px);
+  box-shadow: 0 0 0 2px #000; transition: transform .4s ease; }
+.record::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 0 20%, rgb(255 255 255 / .12) 25%, transparent 30% 70%, rgb(255 255 255 / .12) 75%, transparent 80%); }
+.jukebox.playing .record { animation: spin 1.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.window { position: relative; margin-top: 0; padding: 14px; background: #2a1610; border: 4px solid var(--chrome); border-top: 0; }
+.sel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.sel button { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 3px; cursor: pointer; text-align: left;
+  background: var(--cream); color: #3b2414; font: 700 .76rem/1.25 var(--sans); box-shadow: 0 2px 0 #b89b6e; transition: transform .08s, background-color .12s; }
+.sel button b { flex: none; width: 26px; padding: 2px 0; text-align: center; border-radius: 2px; background: var(--brick); color: #fff; font: 700 .68rem var(--mono); }
+.sel button:hover { background: #fff6dc; transform: translateY(-1px); }
+.sel button[aria-pressed="true"] { background: var(--mustard); transform: translateY(2px); box-shadow: none; }
+.grille { height: 54px; margin-top: 14px; border-radius: 8px; background: repeating-linear-gradient(90deg, var(--chrome) 0 4px, #3b120c 4px 12px); box-shadow: inset 0 0 0 3px var(--chrome); }
+.jb-foot { display: flex; justify-content: center; gap: 10px; margin-top: 12px; font: 700 .7rem var(--mono); letter-spacing: .3em; color: #ffd9a0; }
+
+.notes { margin-top: 22px; padding: 18px 20px; background: var(--cream); color: #3b2414; border-radius: 3px; box-shadow: 0 14px 22px rgb(0 0 0 / .4); transform-origin: top; }
+.notes.show { animation: slip .3s ease-out; }
+@keyframes slip { from { transform: translateY(-14px) rotate(-1deg); opacity: 0; } }
+.notes small { font: 700 .68rem var(--mono); letter-spacing: .3em; color: var(--brick); }
+.notes h3 { margin: 2px 0 6px; font: 700 1.3rem var(--serif); }
+.notes p { margin: 0; font-size: .86rem; line-height: 1.8; }
+.notes .tags { margin-top: 8px; font: .72rem var(--mono); color: #7a6043; }
+.notes a { display: inline-block; margin-top: 10px; font-weight: 700; font-size: .82rem; color: var(--brick); }
+
+/* right: framed photo, coffee, matchbox */
+.right { display: grid; gap: 26px; justify-items: center; }
+.frame { width: 200px; padding: 12px; background: #e9dcc0; border: 10px solid #2f1d10; box-shadow: 0 12px 20px rgb(0 0 0 / .45), inset 0 0 0 1px #c5b48e; transform: rotate(-2deg); }
+.frame .pic { position: relative; height: 210px; overflow: hidden; background: radial-gradient(circle at 50% 30%, #f4d9a6, #c99a62); filter: sepia(.35); transition: filter .25s; }
+.frame:hover .pic { filter: none; }
+.frame img { position: absolute; bottom: -8px; left: 50%; width: 170px; height: auto; margin-left: -85px; }
+.frame .wave { visibility: hidden; } .frame:hover .wave { visibility: visible; } .frame:hover .front { visibility: hidden; }
+.frame figcaption { margin-top: 8px; text-align: center; color: #3b2414; font: 700 .9rem var(--serif); letter-spacing: .2em; }
+.frame figcaption small { display: block; font: 600 .68rem var(--sans); letter-spacing: .05em; color: #6b5034; }
+
+.cup { position: relative; width: 120px; height: 110px; cursor: pointer; }
+.cup .body { position: absolute; left: 14px; bottom: 14px; width: 74px; height: 58px; border-radius: 4px 4px 34px 34px; background: linear-gradient(90deg, #e8e2d4, #fff 40%, #d6cfbf); box-shadow: inset 0 6px 0 #3b2414; }
+.cup .body::after { content: ""; position: absolute; right: -20px; top: 10px; width: 22px; height: 26px; border: 6px solid #e8e2d4; border-left: 0; border-radius: 0 16px 16px 0; }
+.cup .saucer { position: absolute; left: 0; bottom: 6px; width: 104px; height: 14px; border-radius: 50%; background: linear-gradient(#fff, #cfc8b8); }
+.steam { position: absolute; left: 36px; bottom: 76px; width: 30px; height: 40px; opacity: 0; }
+.steam i { position: absolute; bottom: 0; width: 6px; height: 30px; border-radius: 6px; background: rgb(255 255 255 / .55); filter: blur(2px); }
+.steam i:nth-child(1) { left: 0; } .steam i:nth-child(2) { left: 12px; height: 38px; } .steam i:nth-child(3) { left: 24px; }
+.cup:hover .steam, .cup:focus-visible .steam { opacity: 1; animation: rise 1.4s ease-out infinite; }
+@keyframes rise { from { transform: translateY(8px) scaleY(.6); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+.cup-note { margin: 6px 0 0; font-size: .72rem; color: #e8c891; text-align: center; }
+
+.match { position: relative; width: 230px; height: 130px; perspective: 700px; border: 0; padding: 0; background: none; cursor: pointer; font: inherit; }
+.match .face, .match .inside { position: absolute; inset: 0; border-radius: 4px; display: grid; place-content: center; text-align: center; backface-visibility: hidden; transition: transform .45s ease; box-shadow: 0 10px 18px rgb(0 0 0 / .4); }
+.match .face { background: repeating-linear-gradient(135deg, var(--teal) 0 14px, #285c56 14px 28px); color: #ffe7b8; border: 3px solid #ffe7b8; outline: 4px solid var(--teal); }
+.match .face b { font: 700 1.25rem var(--serif); letter-spacing: .25em; } .match .face small { font: 700 .62rem var(--mono); letter-spacing: .3em; }
+.match .inside { background: var(--cream); color: #3b2414; transform: rotateY(180deg); padding: 10px; font-size: .78rem; line-height: 1.7; }
+.match .inside strong { color: var(--brick); }
+.match.open .face { transform: rotateY(-180deg); } .match.open .inside { transform: rotateY(0); }
+.match-note { margin: -10px 0 0; font-size: .72rem; color: #e8c891; }
+
+@media (max-width: 980px) {
+  .room { grid-template-columns: 1fr; }
+  .jukebox { order: -1; }
+  .right { grid-template-columns: auto auto; align-items: center; }
+  .match, .match-note { grid-column: 1 / -1; justify-self: center; }
+  .frame { width: 160px; } .frame .pic { height: 160px; } .frame img { width: 130px; margin-left: -65px; }
+}
+@media (max-width: 600px) { .cafe { padding: 60px 12px 30px; } .arch { height: 160px; } .arch::after { width: 170px; height: 85px; margin-left: -85px; } .record { width: 136px; height: 136px; margin-left: -68px; bottom: -68px; } .jukebox { padding: 18px 16px 22px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="cafe">
+  <span class="pendant" aria-hidden="true"></span>
+  <header class="title"><h1>喫茶 きたおか</h1><p>北岡 英磨 ・ 立命館大学 情報理工学部</p></header>
+  <div class="room">
+    <nav class="menu" aria-label="メニュー">
+      <h2>MENU</h2>
+      <ol data-menu></ol>
+      <hr>
+      <a href="#">本日のおすすめ ─ 歩み</a>
+      <a href="#">仕込み ─ スキル</a>
+      <a href="#">ご予約 ─ 連絡先</a>
+    </nav>
+
+    <section class="jukebox" data-jukebox aria-label="作品のジュークボックス">
+      <div class="arch"><span class="record" aria-hidden="true"></span></div>
+      <div class="window"><div class="sel" data-sel></div><div class="grille" aria-hidden="true"></div></div>
+      <p class="jb-foot"><span>SELECT</span><span>A1─A8</span><span>¥0</span></p>
+      <article class="notes" data-notes aria-live="polite">
+        <small>LINER NOTES</small>
+        <h3>曲を選んでください</h3>
+        <p>ジュークボックスのボタンを押すと、作品のレコードがかかり、解説が出ます。</p>
+      </article>
+    </section>
+
+    <aside class="right">
+      <figure class="frame" style="margin:0"><div class="pic"><img class="front" src="/assets/workshop/front.webp" alt="" width="689" height="887"><img class="wave" src="/assets/workshop/wave.webp" alt="手を振る北岡英磨のイラスト" width="689" height="887"></div>
+        <figcaption>マスター<small>「社会の役に立ってから死ぬ」</small></figcaption></figure>
+      <div>
+        <div class="cup" tabindex="0" role="img" aria-label="コーヒー。カーソルを合わせると湯気が立ちます"><span class="steam"><i></i><i></i><i></i></span><span class="body"></span><span class="saucer"></span></div>
+        <p class="cup-note">夢は、2112年にドラえもんをつくること</p>
+      </div>
+      <button type="button" class="match" data-match aria-pressed="false" aria-label="マッチ箱を開いて連絡先を見る">
+        <span class="face"><b>きたおか</b><small>SINCE 2005 · HYOGO</small></span>
+        <span class="inside"><strong>ご連絡はこちら</strong><br>yomasan55@gmail.com<br>GitHub ／ AMZ-jpcslr</span>
+      </button>
+      <p class="match-note">マッチ箱を押すと開きます</p>
+    </aside>
+  </div>
+</main>
+<script src="../candidates.js"></script>
+<script>
+(() => {
+  const works = [
+    ['まにあう', '#f7c948', 'React / TypeScript / Vite', '「今出たら、何時何分の電車に乗れる？」を確かめるアプリ。いつもの駅の時刻表と駅まで歩く時間から、次に乗れる電車の目安を出します。20人近くに使ってもらっています。'],
+    ['しゅうかつ手帳', '#f08a3e', 'Next.js / TypeScript / Supabase', '就活の締切と選考日程を一つのカレンダーにまとめるWebアプリ。ほかの人が公開した募集を、自分の予定に取り込めます。'],
+    ['Streaming Screen', '#3fb3a6', 'JavaScript / Node.js / OBS', '配信者からの依頼で制作した、OBSの配信画面を組み立てるエディター。専門知識がなくてもレイアウトを調整できます。'],
+    ['Yomiage Bot', '#4a7fd1', 'TypeScript / VOICEVOX / DeepL', '声を出せない友人も会話に加われるように。Discordの文章をボイスチャットで読み上げるBotです。約1年半使われています。'],
+    ['Shindo Bot', '#8fd16a', 'TypeScript / WebSocket', '作業中でも普段開いているDiscordで地震や気象の速報に気づけるよう、通知を届けるBotです。'],
+    ['Moral Architecture', '#b84a9e', 'Python', 'AIが行動する前に、周りへの影響を予測して判断に使う仕組み。個人研究として試作しています。'],
+    ['Inspection Proxy', '#e2513d', 'JavaScript / Node.js / Docker', '母と営む会社で、見えない通信の中身を確かめるためにつくった通信検査ツールです。'],
+    ['SSL Robot AI', '#9ad0ff', 'Java', 'ロボットサッカーの位置取りを比べる2Dシミュレーター。Ri-oneへの導入用プロトタイプとして使ってもらいました。'],
+  ];
+  const sel = document.querySelector('[data-sel]'), menu = document.querySelector('[data-menu]');
+  const box = document.querySelector('[data-jukebox]'), notes = document.querySelector('[data-notes]');
+  const buttons = [], items = [];
+  works.forEach((w, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<b>A${i + 1}</b><span>${w[0]}</span>`; b.addEventListener('click', () => play(i));
+    sel.append(b); buttons.push(b);
+    const li = document.createElement('li'); const m = document.createElement('button'); m.type = 'button';
+    m.innerHTML = `<span>${w[0]}</span><span>A${i + 1}</span>`; m.addEventListener('click', () => play(i));
+    li.append(m); menu.append(li); items.push(m);
+  });
+  function play(i) {
+    const again = buttons[i].getAttribute('aria-pressed') === 'true';
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i && !again)));
+    items.forEach((m, k) => m.classList.toggle('on', k === i && !again));
+    box.classList.toggle('playing', !again);
+    if (again) return;
+    const [t, color, tags, text] = works[i];
+    box.style.setProperty('--label', color);
+    notes.innerHTML = `<small>LINER NOTES ・ A${i + 1}</small><h3>${t}</h3><p>${text}</p><p class="tags">${tags}</p><a href="#">作品の詳細へ →</a>`;
+    notes.classList.remove('show'); void notes.offsetWidth; notes.classList.add('show');
+  }
+  const match = document.querySelector('[data-match]');
+  match.addEventListener('click', () => { const on = match.classList.toggle('open'); match.setAttribute('aria-pressed', String(on)); });
+})();
+</script>
+</body>
+</html>

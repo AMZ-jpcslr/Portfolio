@@ -1,0 +1,5 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.picker { position: fixed; z-index: 50; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgb(20 20 20 / .82); box-shadow: 0 4px 14px rgb(0 0 0 / .3); font: 700 12px/1 system-ui, sans-serif; }
+.picker a { color: #ddd; text-decoration: none; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.picker a[aria-current] { background: #f5b53f; color: #111; }
+.picker a:hover { color: #fff; }
