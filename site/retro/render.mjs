@@ -72,7 +72,7 @@ function tabs(id, items) {
     ${items.map(([key, label, html], i) => `<div class="tab-panel" role="tabpanel" id="${id}-${key}" aria-labelledby="${id}-tab-${key}"${i ? ' data-off' : ''}>${html}</div>`).join('')}`;
 }
 
-/* ── results board on the desktop: one line per work, readable without opening anything ──
+/* ── one line per work for the readme: a figure and an outcome ──
    Figures and phrases are shortened from narratives[kind].audience / impact; nothing new is claimed. */
 const highlights = [
   ['voice', '約1年半', '運用期間', '約10人のサーバーで使われ続けている'],
@@ -84,26 +84,6 @@ const highlights = [
   ['weather', '運用中', '通知', '友人のDiscordサーバーで速報を届けている'],
   ['moral', '研究', '検証中', '行動前の判断の流れをDry Runで検証している'],
 ];
-function resultsBoard() {
-  const byKind = Object.fromEntries(projectList.map(p => [p.kind, p]));
-  const firstOther = highlights.find(([k]) => !byKind[k]?.featured)?.[0];
-  const rows = highlights.map(([kind, fig, unit, line]) => {
-    const p = byKind[kind];
-    if (!p) return '';
-    const divider = kind === firstOther ? '<li class="board-sep" aria-hidden="true">その他の作品</li>' : '';
-    const k = kinds[kind] || {};
-    return `${divider}<li><a class="hl" href="#work-${kind}" data-open="work-${kind}" style="--c:${k.color || '#c8432f'}">
-      <span class="hl-fig" aria-hidden="true"><b>${esc(fig)}</b><small>${esc(unit)}</small></span>
-      <span class="hl-body"><span class="hl-line"><strong>${esc(p.title)}</strong><span class="sr-only">（${esc(unit)} ${esc(fig)}）</span>${esc(line)}</span>
-      <span class="hl-think"><em>考え方</em>${esc(insights[kind]?.reflectionTitle || '')}</span></span></a></li>`;
-  }).join('');
-  return `<section class="board" aria-labelledby="board-title">
-          <header class="board-head"><h2 id="board-title">成果ボード</h2><span class="board-led">${highlights.length}件</span></header>
-          <p class="board-motto"><em>私の考え方</em>誰のどんな課題を解決するのか、何を優先してつくるのかを考える。利用者の声と実際の使われ方を確かめ、使われ続けるプロダクトに育てる。</p>
-          <ol class="board-list">${rows}</ol>
-          <p class="board-foot">行を押すと、その作品のウィンドウが開きます</p>
-        </section>`;
-}
 
 /* ── windows ──────────────────────────────────────── */
 function profileWindow() {
@@ -357,8 +337,7 @@ export function renderRetroPages() {
           <span class="menubar-clock" data-clock>--:--</span>
         </header>
         <nav class="desktop" aria-label="デスクトップ">
-          <div class="widget"><p class="widget-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></p><p>立命館大学 情報理工学部</p><p class="widget-hint">アイコンをタップすると開きます。下には作品ごとの成果があります</p></div>
-          ${resultsBoard()}
+          <div class="widget"><p class="widget-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></p><p>立命館大学 情報理工学部</p><p class="widget-hint">アイコンをタップすると開きます</p></div>
           <ul class="dicons">
             ${desktopIcon('readme', '最初にお読みください.TXT', 'text')}
             ${desktopIcon('profile', '自己紹介.TXT', 'text')}

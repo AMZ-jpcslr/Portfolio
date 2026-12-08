@@ -363,33 +363,7 @@ html:not(.js) .term-keys { display: none; }
 .ov-spec div { display: contents; }
 .ov-spec dt { font-family: var(--px); color: var(--title); }
 .ov-spec dd { margin: 0; }
-.board-sep { margin-top: 8px; padding: 4px 4px 2px; font: .68rem var(--px); color: #8b887c; border-top: 1px solid #4b4a42; letter-spacing: .1em; }
-/* ── results board: a split-flap style panel behind the windows ── */
 .desktop { bottom: 40px; display: flex; flex-direction: column; }
-.board { position: absolute; top: 0; right: calc(100% + 18px); width: 380px; max-height: 100%; overflow: auto; overscroll-behavior: contain; padding: 10px 12px 8px; color: #e9e4d4; background: #161714; border: 2px solid var(--ink); border-radius: 4px; box-shadow: inset 0 0 0 2px #2a2b26, 6px 6px 0 rgb(0 0 0 / .45); scrollbar-width: thin; scrollbar-color: #555 #161714; }
-.board-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
-.board-head h2 { margin: 0; font: 400 1rem var(--px); color: #ffd56b; letter-spacing: .12em; }
-.board-led { font: .72rem var(--px); color: #ff7a5c; }
-.board-motto { margin: 0 0 6px; padding: 6px 8px; font-size: .76rem; line-height: 1.6; color: #eee8d6; border: 1px dashed #4b4a42; }
-.board-motto em, .hl-think em { font-style: normal; font-family: var(--px); color: #161714; background: #8fd59a; padding: 0 4px; margin-right: 6px; font-size: .7rem; }
-.board-motto em { background: #ffd56b; }
-.board-list { list-style: none; margin: 0; padding: 0; }
-.hl { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: center; padding: 5px 4px; color: inherit; text-decoration: none; border-top: 1px dashed #34352f; }
-.hl:hover, .hl:focus-visible { background: #22231f; outline: none; }
-.hl:focus-visible { box-shadow: inset 0 0 0 2px #ffd56b; }
-.hl-fig { display: grid; justify-items: stretch; gap: 1px; perspective: 240px; }
-.hl-fig b { display: block; padding: 3px 2px; font: 400 .84rem/1.2 var(--px); color: #ffd56b; text-align: center; white-space: nowrap; background: linear-gradient(#2c2d28 0 49%, #0d0d0b 49% 53%, #23241f 53%); border-radius: 3px; box-shadow: 0 1px 0 #000, inset 0 0 0 1px #3a3b34; transform-origin: 50% 50%; }
-.hl-fig small { font: .62rem var(--px); color: #8b887c; text-align: center; }
-.hl-body { display: grid; gap: 2px; min-width: 0; }
-.hl-line { font-size: .76rem; line-height: 1.45; color: #d4cfbf; }
-.hl-line strong { font: 400 .84rem var(--px); color: #fff; margin-right: 8px; }
-.hl-think { font-size: .7rem; line-height: 1.45; color: #a8dcae; }
-.board-foot { margin: 6px 0 0; font: .68rem var(--px); color: #77756b; text-align: right; }
-@media (hover: hover) {
-  .hl:hover .hl-fig b { animation: flap .3s steps(4); }
-}
-@keyframes flap { 50% { transform: rotateX(90deg); } }
-@media (min-width: 1101px) and (max-width: 1360px) { .board { width: 336px; } }
 
 /* ── tablets and small laptops ──────────────────────── */
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -399,7 +373,6 @@ html:not(.js) .term-keys { display: none; }
   .vents { display: none; }
   .screen { height: clamp(440px, calc(100dvh - 140px), 860px); }
   .dicon { width: 84px; }
-  .board { top: auto; bottom: 0; right: calc(100% + 16px); width: min(500px, calc(100vw - 300px)); max-height: calc(100% - 340px); }
 }
 @media (min-width: 761px) and (max-height: 700px) {
   .room { padding-top: 6px; padding-bottom: 6px; }
@@ -408,8 +381,6 @@ html:not(.js) .term-keys { display: none; }
   .bezel-bottom { height: 40px; }
   .screen { height: max(420px, calc(100dvh - 98px)); }
   .dicons { gap: 0; }
-  .board-foot { display: none; }
-  .hl { padding: 4px; }
 }
 
 /* ── phones: bigger targets, full-screen fit ────────── */
@@ -430,10 +401,6 @@ html:not(.js) .term-keys { display: none; }
   .tb-os .logo { width: 20px; height: 20px; }
   .task { height: 40px; padding: 0 12px; max-width: 46vw; }
   .desktop { inset: calc(58px + env(safe-area-inset-top)) 0 calc(54px + env(safe-area-inset-bottom)); padding: 0 12px 20px; overflow-y: auto; overscroll-behavior: contain; }
-  .desktop .widget { order: 0; } .desktop .dicons { order: 1; } .desktop .board { order: 2; }
-  .board { position: static; width: auto; max-height: none; overflow: visible; margin-top: 22px; flex: none; }
-  .hl { grid-template-columns: 80px 1fr; padding: 9px 4px; }
-  .hl-line { font-size: .82rem; } .hl-think { font-size: .76rem; } .board-motto { font-size: .82rem; }
   .widget { display: block; margin-bottom: 18px; padding: 12px 14px; background: var(--win-hi); border: 2px solid var(--ink); box-shadow: 4px 4px 0 rgb(0 0 0 / .45); }
   .widget p { margin: 0; font-size: .86rem; }
   .widget-name { font: 1.3rem var(--px) !important; }
