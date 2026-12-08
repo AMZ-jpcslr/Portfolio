@@ -30,7 +30,7 @@ function escape(value) {
 export function socialMetadata(origin, page = {}) {
   const title = page.title || siteName;
   const description = page.description || homeDescription;
-  const image = `${origin}/og-image.png?v=workshop-20261124`;
+  const image = `${origin}/og-image.png?v=paper-20261208`;
   const alt = 'AMZ-jpcslr（北岡 英磨）のポートフォリオ。からくり修理屋のイラスト。';
   const url = origin + (page.path || '/');
   const og = { title, description, type: 'website', site_name: siteName, locale: 'ja_JP', url, image, 'image:type': 'image/png', 'image:width': '1200', 'image:height': '630', 'image:alt': alt };
