@@ -250,9 +250,12 @@
   const ring = $('[data-coach-ring]');
   const card = $('.coach-card', coach);
   const steps = [
-    { target: '.dicons', prep: () => showDesktop(), title: 'デスクトップのアイコン',
+    { target: '.dicons', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: 'デスクトップのアイコン',
       pc: 'アイコンをクリックすると、その内容がウィンドウで開きます。作品・歩み・スキル・連絡先がそれぞれ別のウィンドウです。',
       sp: 'アイコンをタップすると、その内容が画面いっぱいに開きます。作品・歩み・スキル・連絡先がそれぞれ別の画面です。' },
+    { target: '.board', spTarget: '.board-motto', prep: () => { showDesktop(); $('.board').scrollIntoView({ block: 'start' }); }, title: '成果ボード',
+      pc: '作品ごとの成果と考え方を一覧にしています。行を押すと、その作品のウィンドウが開きます。数字の板にカーソルを合わせると、パタパタとめくれます。',
+      sp: '作品ごとの成果と考え方を一覧にしています。行をタップすると、その作品が開きます。' },
     { target: '#profile .titlebar', prep: () => open('profile', { hash: false, animate: false }), title: 'ウィンドウの操作',
       pc: 'タイトルバーをつかむとウィンドウを動かせます。右上のボタンで最小化と閉じるができます。',
       sp: '右上の「＿」でしまう、「×」で閉じます。スマホの戻る操作でも閉じられます。' },
@@ -265,14 +268,15 @@
     { target: '.menubar', title: 'メニュー',
       pc: '「移動」から各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。',
       sp: '「移動」をタップすると各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。' },
-    { target: '.dicons li:nth-child(2)', prep: () => showDesktop(), title: '準備完了です', last: true,
+    { target: '.dicons li:nth-child(2)', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: '準備完了です', last: true,
       pc: 'まずは作品フォルダから見るのがおすすめです。',
       sp: 'まずは作品フォルダから見るのがおすすめです。' },
   ];
   let stepIndex = 0;
   let lastFocus = null;
   function placeCoach() {
-    const target = $(steps[stepIndex].target);
+    const step = steps[stepIndex];
+    const target = $(phone() && step.spTarget || step.target);
     if (!target) return;
     const box = screen.getBoundingClientRect();
     const r = target.getBoundingClientRect();
