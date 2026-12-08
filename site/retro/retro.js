@@ -137,6 +137,15 @@
   /* ── menu bar extras ────────────────────────────── */
   const screen = $('[data-screen]');
   let wall = 0;
+  /* ── 表示サイズ (text size): 小 / 中 / 大, remembered on this device ── */
+  const zoomBtns = $$('[data-zoom-set]');
+  const setZoom = (z, save = true) => {
+    if (z === 'm') delete document.documentElement.dataset.zoom; else document.documentElement.dataset.zoom = z;
+    zoomBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zoomSet === z)));
+    if (save) { try { localStorage.setItem('yoma-zoom', z); } catch { /* private mode */ } }
+  };
+  setZoom(document.documentElement.dataset.zoom || 'm', false);
+  zoomBtns.forEach(b => b.addEventListener('click', () => setZoom(b.dataset.zoomSet)));
   $('[data-wallpaper]').addEventListener('click', () => { wall = (wall + 1) % 3; screen.dataset.wall = wall; });
   $('[data-tidy]').addEventListener('click', () => {
     wins.filter(visible).sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0)).forEach((w, i) => {

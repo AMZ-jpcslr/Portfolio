@@ -355,7 +355,7 @@ export function renderRetroPages() {
   <link rel="preload" href="${base}/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/retro.css">
   <link rel="stylesheet" href="${base}/quick.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var z=localStorage.getItem('yoma-zoom');if(z==='s'||z==='l')document.documentElement.dataset.zoom=z}catch(e){}</script>
   <script src="${base}/retro.js" defer></script>
 </head>
 <body>
@@ -373,6 +373,8 @@ export function renderRetroPages() {
             <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#research" data-open="research">研究</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">特別</button>
             <ul class="menu-list"><li><button type="button" data-wallpaper>壁紙を変える</button></li><li><button type="button" data-tidy>ウィンドウを整列</button></li><li><button type="button" data-power>画面を消す</button></li></ul></div>
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">表示</button>
+            <ul class="menu-list" role="group" aria-label="文字の大きさ"><li><button type="button" data-zoom-set="s" aria-pressed="false">文字：小</button></li><li><button type="button" data-zoom-set="m" aria-pressed="true">文字：中（標準）</button></li><li><button type="button" data-zoom-set="l" aria-pressed="false">文字：大</button></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ヘルプ</button>
             <ul class="menu-list"><li><button type="button" data-tour>使い方（チュートリアル）</button></li><li><button type="button" data-reboot>起動画面をもう一度見る</button></li></ul></div>
           <span class="menubar-clock" data-clock>--:--</span>
