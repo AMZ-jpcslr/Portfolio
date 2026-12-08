@@ -151,7 +151,26 @@ function renderProjectImage(project) {
 // A step with no recorded facts is left out rather than filled in; Before/After images appear only when supplied.
 // priority: the author's own answers (2026-12-08) on what came first and what was postponed or left out.
 // beforeAfter: { before: {src, alt, caption}, after: {...} } once the author provides them.
+const shot = name => `/assets/works/mania-process/${name}.webp`;
 const caseExtras = {
+  // Working prototype screens supplied by the author (taken 2026-10-23 and 2026-10-26, not the public build).
+  mania: {
+    evolution: {
+      note: '2026年10月23日に撮った、動く試作の最初の画面です。',
+      before: { src: shot('1023-before'), caption: '改善前：最初に「現在地から徒歩時間を計算」が大きく出る', alt: 'まにあう改善前の最初の画面。現在地から徒歩時間を計算するボタンが大きく表示され、電車の時刻はまだ出ていない' },
+      after: { src: shot('1023-after'), caption: '改善後：最初に、駅・方面と次の電車の発車時刻が出る', alt: 'まにあう改善後の最初の画面。出発判断の欄に駅と方面、次の電車の発車時刻が先に表示されている' },
+    },
+    options: {
+      note: '2026年10月26日、見せ方を3案つくって比べました。比較しやすいよう、時刻と徒歩時間を固定して撮っています。',
+      chosen: 'B',
+      items: [
+        { key: '現行', label: 'このときの画面', src: shot('1026-current'), alt: '比較の基準にした、このときの画面' },
+        { key: 'A', label: '時刻案内：発車案内の一覧から電車を選ぶ', src: shot('1026-a'), alt: '案A。駅を選ぶと発車案内の一覧が並び、乗る電車を選ぶ画面' },
+        { key: 'B', label: '出発目安：選んだ電車と「ここを出る目安」を大きく出す', src: shot('1026-b'), alt: '案B。選んだ電車の発車時刻の下に、ここを出る目安の時刻と残り時間が大きく表示される画面' },
+        { key: 'C', label: 'いつもの駅：登録した駅の一覧から選ぶ', src: shot('1026-c'), alt: '案C。いつもの駅として登録した駅が一覧で並び、そこから選ぶ画面' },
+      ],
+    },
+  },
   weather: { priority: {
     first: '地震情報を取得して、Botがテキストで送ってくるだけのプロトタイプから作りました。',
     cut: '地図の表示は後回しにしました。', cutReason: '一番仕様が複雑になりそうだったためです。' } },
@@ -180,10 +199,13 @@ function renderNotes(project, copy) {
   }
   const process = insight.process ? `<ol class="case-process">${insight.process.map(step => `<li><strong>${esc(step.title)}</strong><span>${esc(step.body)}</span></li>`).join('')}</ol>` : '';
   const flow = copy.flow ? `<p class="case-flow" aria-label="使う流れ">${copy.flow.map(step => `<span>${esc(step)}</span>`).join('<b aria-hidden="true">→</b>')}</p>` : '';
-  const extra = caseExtras[project.kind]?.beforeAfter;
-  const beforeAfter = extra ? `<div class="case-before-after">${['before', 'after'].map(key => `<figure><figcaption>${key === 'before' ? '改善前' : '改善後'}　${esc(extra[key].caption)}</figcaption><img src="${extra[key].src}" alt="${esc(extra[key].alt)}" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '';
+  const evo = caseExtras[project.kind]?.evolution;
+  const beforeAfter = evo ? `<h3 class="case-sub">画面の変遷</h3><p>${esc(evo.note)}</p><div class="case-before-after">${['before', 'after'].map(key => `<figure class="case-shot case-shot--${key}"><a href="${evo[key].src}" aria-label="${key === 'before' ? '改善前' : '改善後'}の画面を大きく開く"><img src="${evo[key].src}" alt="${esc(evo[key].alt)}" width="600" height="1022" loading="lazy" decoding="async"></a><figcaption>${esc(evo[key].caption)}</figcaption></figure>`).join('<span class="case-arrow" aria-hidden="true">→</span>')}</div>` : '';
+  const opt = caseExtras[project.kind]?.options;
+  const options = opt ? `<h3 class="case-sub">見せ方の3案</h3><p>${esc(opt.note)}</p><ul class="case-options">${opt.items.map(item => `<li class="${item.key === opt.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="${esc(item.key === '現行' ? '比較の基準' : '案' + item.key)}の画面を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="600" height="1298" loading="lazy" decoding="async"></a><figcaption><b>${item.key === '現行' ? '比較の基準' : '案' + item.key}${item.key === opt.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul>` +
+    (insight.decision ? `<p class="case-why"><span>案Bを選んだ考え方</span>${esc(insight.decision.reason)}</p>` : '') : '';
   steps.push(['設計と改善', '画面や仕組みをどう決め、どう見直したか',
-    flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter]);
+    flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter + options]);
   steps.push(['検証結果と学び', 'どう使われ、何が分かったか',
     p(copy.impact) + (insight.reflectionTitle ? `<p class="case-lesson"><span>学んだこと</span><strong>${esc(insight.reflectionTitle)}</strong>${esc(insight.reflection)}</p>` : '') +
     (copy.limits ? `<p class="case-limits"><span>まだ確かめられていないこと・限界</span>${esc(copy.limits)}</p>` : '')]);
