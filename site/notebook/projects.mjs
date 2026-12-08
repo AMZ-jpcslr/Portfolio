@@ -170,8 +170,10 @@ const caseExtras = {
         { key: 'C', label: 'いつもの駅：登録した駅の一覧から選ぶ', src: shot('1026-c'), alt: '案C。いつもの駅として登録した駅が一覧で並び、そこから選ぶ画面' },
       ],
     },
-    // 2026-11-02 design mocks (not implementation screens); which one was adopted is not recorded yet.
+    // 2026-11-02 design mocks (not implementation screens). The author chose B (2026-12-08 answer).
     looks: {
+      chosen: 'B',
+      why: '3案とも基本的なレイアウトはほぼ同じだったため、見やすさと自分の好みからBをベースにしました。今のまにあうは、この案Bをもとにできています。',
       note: '2026年11月2日には、見た目の方向性を3つのデザインモックで比べました。どれも実装画面ではなく、表示内容はサンプルです。',
       rules: '3案に共通する方針：駅の選択と位置の更新は上部に固定する／2タップではなく1つの時刻表にまとめる／乗れるかどうかを色と文字の両方で表す',
       items: [
@@ -215,7 +217,7 @@ function renderNotes(project, copy) {
   const options = opt ? `<h3 class="case-sub">見せ方の3案</h3><p>${esc(opt.note)}</p><ul class="case-options">${opt.items.map(item => `<li class="${item.key === opt.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="${esc(item.key === '現行' ? '比較の基準' : '案' + item.key)}の画面を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="600" height="1298" loading="lazy" decoding="async"></a><figcaption><b>${item.key === '現行' ? '比較の基準' : '案' + item.key}${item.key === opt.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul>` +
     (insight.decision ? `<p class="case-why"><span>案Bを選んだ考え方</span>${esc(insight.decision.reason)}</p>` : '') : '';
   const looks = caseExtras[project.kind]?.looks;
-  const lookList = looks ? `<h3 class="case-sub">見た目の3案</h3><p>${esc(looks.note)}</p><ul class="case-looks">${looks.items.map(item => `<li><figure><a href="${item.src}" aria-label="デザイン案${item.key}を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="1000" height="919" loading="lazy" decoding="async"></a><figcaption><b>デザイン案${item.key}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul><p class="case-rules">${esc(looks.rules)}</p>` : '';
+  const lookList = looks ? `<h3 class="case-sub">見た目の3案</h3><p>${esc(looks.note)}</p><ul class="case-looks">${looks.items.map(item => `<li class="${item.key === looks.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="デザイン案${item.key}を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="1000" height="919" loading="lazy" decoding="async"></a><figcaption><b>デザイン案${item.key}${item.key === looks.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul><p class="case-rules">${esc(looks.rules)}</p>${looks.why ? `<p class="case-why"><span>デザイン案Bを選んだ理由</span>${esc(looks.why)}</p>` : ''}` : '';
   steps.push(['設計と改善', '画面や仕組みをどう決め、どう見直したか',
     flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter + options + lookList]);
   steps.push(['検証結果と学び', 'どう使われ、何が分かったか',

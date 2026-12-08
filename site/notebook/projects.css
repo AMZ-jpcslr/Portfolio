@@ -211,3 +211,4 @@
 .case-looks b { display: block; font-size: .82rem; color: var(--rust, #985333); }
 .case-rules { margin-top: .8rem !important; font-size: .88rem !important; color: #4f4741; }
 @media (max-width: 700px) { .case-looks { grid-template-columns: 1fr; } }
+.case-looks .is-chosen img { outline: 3px solid var(--green, #405a50); outline-offset: 2px; }
