@@ -193,3 +193,34 @@ main#main:has(> .welcome:first-child) { padding-top: 0; }
 
 /* The header paper bleeds to the window edges; never let that bleed scroll sideways. */
 html, body { overflow-x: clip; }
+
+/* ---------- Home: 次に見るページ (one recommended page large, the rest in a row) ---------- */
+.rooms--next { padding-top: clamp(1.6rem, 4vw, 2.6rem); border-top: 1px solid var(--line); }
+.rooms--next .rooms-heading span { font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.4 var(--hand); color: var(--green); letter-spacing: .04em; }
+.welcome + .work-gallery--preview { padding-top: 0; }
+.welcome + .work-gallery--preview .work-gallery-header { border-top: 0; padding-top: .4rem; }
+.room-card--feature {
+  grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.3rem; height: auto;
+  padding: clamp(1.3rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 2rem); border: 2px solid #b99357; border-left-width: 6px;
+  background: linear-gradient(#fffaf0, #f4e9cf);
+}
+.room-card--feature .room-medal { width: 4.4rem; height: 4.4rem; }
+.room-card--feature .room-icon { width: 2.3rem; height: 2.3rem; }
+.room-card--feature .room-text strong { font-size: clamp(1.45rem, 2.6vw, 1.8rem); }
+.room-card--feature .room-text small { font-size: .95rem; margin-top: .3rem; color: #4f4741; }
+.room-card--feature .room-arrow { width: auto; height: auto; font-size: .95rem; white-space: nowrap; padding: .5rem 1rem; border-radius: 999px; border-color: #2f4139; background: var(--green); color: #fbf6ea; box-shadow: 0 2px 0 #2f413966; }
+:root[data-workshop="night"] .room-card--feature .room-arrow { background: #4f6758; border-color: #6f8a76; color: #fbf6ea; }
+.room-feature-badge {
+  position: absolute; top: -.8rem; left: 1.1rem; padding: .15rem .7rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: #fff8e6; background: var(--rust); box-shadow: 0 2px 0 #6f513b55;
+}
+.rooms-next-sub { margin: 1.5rem 0 .7rem; font-size: .9rem; font-weight: 700; color: #5b524b; letter-spacing: .04em; }
+:root[data-workshop="night"] .room-card--feature { background: linear-gradient(#3a312a, #2f2823); border-color: var(--brass); }
+:root[data-workshop="night"] .room-card--feature .room-text small, :root[data-workshop="night"] .rooms-next-sub { color: #cfc5b6; }
+@media (max-width: 700px) {
+  .room-card--feature { grid-template-columns: auto minmax(0, 1fr); gap: .9rem; padding: 1.3rem 1rem 1rem; }
+  .room-card--feature .room-medal { width: 3.4rem; height: 3.4rem; }
+  .room-card--feature .room-icon { width: 1.8rem; height: 1.8rem; }
+  .room-card--feature .room-arrow { position: static; grid-column: 1 / -1; justify-self: end; }
+}
+@media (forced-colors: active) { .room-feature-badge { border: 1px solid CanvasText; } }

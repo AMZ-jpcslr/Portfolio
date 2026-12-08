@@ -102,18 +102,23 @@
 .site-nav .github-link::before { display: none; }
 .site-nav .github-link img { width: 14px; height: 14px; }
 @media (prefers-reduced-motion: no-preference) {
-  .site-nav a::before { transition: rotate .35s var(--tick); }
-  .site-nav a:is(:hover, :focus-visible)::before { rotate: 90deg; }
+  .site-nav a::before { transition: rotate .25s var(--tick), scale .25s var(--tick); }
+  .site-nav a:is(:hover, :focus-visible)::before { rotate: -8deg; scale: 1.1; }
   .site-nav a:active { translate: 0 1px; box-shadow: inset 0 1px #fff6d6aa; }
 }
 @media (max-width: 700px) {
   .wordmark { white-space: nowrap; }
   .site-nav { gap: .3rem; }
   .site-nav a { min-height: 34px; padding: 0 .45rem; gap: .25rem; font-size: .72rem; }
-  .site-nav a::before { width: 11px; height: 11px; }
+  .site-nav a::before { --nav-icon-size: 12px; }
   .site-nav .github-link img { width: 12px; height: 12px; }
 }
-@media (max-width: 360px) { .site-nav a::before { display: none; } }
+/* Small phones keep the pictograms by tightening the plates; only the narrowest screens drop them. */
+@media (min-width: 340px) and (max-width: 360px) {
+  .site-nav a { padding: 0 .3rem; gap: .2rem; }
+  .site-nav a::before { --nav-icon-size: 11px; }
+}
+@media (max-width: 339px) { .site-nav a::before { display: none; } }
 @media (forced-colors: active) { .site-nav a { border-color: LinkText; } }
 
 /* ---------- Split-flap lettering: labels are tiles on a departures board ---------- */
