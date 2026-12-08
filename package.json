@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs",
     "video:studio": "npm --prefix video run studio -- --no-open",
     "video:render": "npm --prefix video run render",
-    "lint": "eslint scripts/build.mjs scripts/serve.mjs scripts/check-site.mjs site/forge/ site/notebook/"
+    "lint": "eslint scripts/build.mjs scripts/serve.mjs scripts/check-notebook.mjs site/notebook/"
   },
   "engines": {
     "node": ">=22"

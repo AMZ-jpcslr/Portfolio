@@ -3,55 +3,6 @@
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* reading meter: slides with the scroll position, swings like a weight on a chain, drag to scroll */
-  const meter = document.querySelector('[data-meter]');
-  if (meter) {
-    const hang = meter.querySelector('[data-meter-hang]');
-    const swingEl = meter.querySelector('[data-meter-swing]');
-    const drums = [...meter.querySelectorAll('[data-meter-digits] b')];
-    const scroller = document.scrollingElement;
-    let ticking = false, last = scrollY, angle = 0, speed = 0, frame = 0;
-    const update = () => {
-      ticking = false;
-      const max = scroller.scrollHeight - scroller.clientHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      const pct = Math.round(ratio * 100);
-      meter.style.setProperty('--p', ratio.toFixed(4));
-      meter.setAttribute('aria-valuenow', String(pct));
-      String(pct).padStart(3, '0').split('').forEach((d, i) => { if (drums[i].textContent !== d) drums[i].textContent = d; });
-    };
-    const swing = () => {
-      speed = speed * .86 - angle * .07;
-      angle += speed;
-      swingEl.style.setProperty('--swing', angle.toFixed(2) + 'deg');
-      frame = Math.abs(angle) > .05 || Math.abs(speed) > .05 ? requestAnimationFrame(swing) : 0;
-    };
-    addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      if (still) return;
-      const delta = scrollY - last; last = scrollY;
-      speed += Math.max(-3, Math.min(3, delta * .05));
-      if (!frame) frame = requestAnimationFrame(swing);
-    }, { passive: true });
-    addEventListener('resize', update);
-    update();
-    hang.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      hang.setPointerCapture(e.pointerId);
-      meter.classList.add('dragging');
-      const move = ev => {
-        const r = meter.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (ev.clientX - r.left - 48) / (r.width - 120)));
-        scroller.scrollTop = ratio * (scroller.scrollHeight - scroller.clientHeight);
-      };
-      const release = () => { meter.classList.remove('dragging'); hang.removeEventListener('pointermove', move); };
-      hang.addEventListener('pointermove', move);
-      hang.addEventListener('pointerup', release, { once: true });
-      hang.addEventListener('pointercancel', release, { once: true });
-    });
-  }
-
   /* 要点だけ lever */
   const lever = document.querySelector('[data-brief-toggle]');
   const state = document.querySelector('[data-brief-state]');
@@ -116,7 +67,7 @@
       if (still) { finish(); return; }
       let n = 0, last = 0;
       const step = t => {
-        if (t - last > 18) { n++; last = t; draw(n); if (n === faultAt) out.textContent = '故障データに切り替え'; if (n === alarmAt) { box.classList.add('alarm'); out.textContent = '警報 ─ 故障から約43ms'; } }
+        if (t - last > 18) { n++; last = t; draw(n); if (n === faultAt) out.textContent = '故障を注入'; if (n === alarmAt) { box.classList.add('alarm'); out.textContent = '警報 ─ 故障から約43ms'; } }
         if (n < N) requestAnimationFrame(step); else finish();
       };
       requestAnimationFrame(step);
@@ -134,7 +85,7 @@
       key.classList.add('pressed'); setTimeout(() => key.classList.remove('pressed'), 160);
       const code = [...mail.toLowerCase()].map(ch => morse[ch] || '').join(' ');
       if (tape) tape.textContent = code.slice(0, 64);
-      try { await navigator.clipboard.writeText(mail); status.textContent = `${mail} をコピーしました。`; }
+      try { await navigator.clipboard.writeText(mail); status.textContent = `打電しました。${mail} をコピーしました。`; }
       catch (e) { status.textContent = `コピーできませんでした。${mail} を選択してお使いください。`; }
     });
   }
