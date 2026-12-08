@@ -1,7 +1,9 @@
-// Prototype: a retro "old station & office" portfolio, split into pages under /retro/.
-// It reuses the current site's data. Gimmicks fire on hover, focus or click, not on page change.
+// "YOMA-OS": the retro computer version of the portfolio, served at /retro/.
+// Every section is an app window on one desktop. Content is plain HTML (readable without JS);
+// retro.js turns it into draggable windows. Motion only happens after a click or hover.
 import { projectList } from '../notebook/projects.mjs';
 import { narratives } from '../data/author-narratives.js';
+import { insights } from '../data/case-insights.js';
 import { aboutTools } from '../notebook/about.mjs';
 import { contactEmail, githubUrl } from '../notebook/contact.mjs';
 
@@ -11,266 +13,261 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
 
 const base = '/retro';
 
-// Board columns: line type (種別), short destination (行先), and service state (状態).
-const boardRows = {
-  mania: { type: 'app', typeLabel: 'アプリ', dest: '次の電車がすぐ分かる', state: '運行中' },
-  career: { type: 'app', typeLabel: 'アプリ', dest: '就活の日程をひとつに', state: '運行中' },
-  stream: { type: 'tool', typeLabel: 'ツール', dest: '配信画面を自分で組む', state: '運行中' },
-  voice: { type: 'bot', typeLabel: 'Bot', dest: '声が出せなくても会話へ', state: '運行中' },
-  weather: { type: 'bot', typeLabel: 'Bot', dest: '作業中も速報に気づく', state: '運行中' },
-  moral: { type: 'lab', typeLabel: '研究', dest: '行動の前に影響を考えるAI', state: '試運転' },
-  proxy: { type: 'tool', typeLabel: 'ツール', dest: '見えない通信を見える化', state: '運行中' },
-  soccer: { type: 'lab', typeLabel: '研究', dest: '位置取りを比べて試す', state: '試運転' },
+const kinds = {
+  mania: { type: 'app', label: 'アプリ', color: '#f2c14e', state: '運用中' },
+  career: { type: 'app', label: 'アプリ', color: '#f29a7d', state: '運用中' },
+  stream: { type: 'tool', label: 'ツール', color: '#9ed0c4', state: '運用中' },
+  voice: { type: 'bot', label: 'Bot', color: '#a9c4f0', state: '運用中' },
+  weather: { type: 'bot', label: 'Bot', color: '#c5e3a1', state: '運用中' },
+  moral: { type: 'lab', label: '研究', color: '#d7b7ea', state: '試作中' },
+  proxy: { type: 'tool', label: 'ツール', color: '#e8e3d0', state: '運用中' },
+  soccer: { type: 'lab', label: '研究', color: '#8fd18a', state: '試作中' },
 };
 
 const message = [
   '「社会の役に立ってから死ぬ」。これは、私が大切にしている人生の抱負です。自分がつくったもので誰かの困りごとを減らす。その小さな貢献を、積み重ねていきたいです。',
-  '私の夢は、2112年にドラえもんをつくることです。困ったときや、一人ではうまくいかないときに、その人に寄り添い、挑戦を支えられる存在を技術で実現したいと考えています。',
-  'つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめながら、使われ続けるプロダクトに育てていきたいです。',
+  '私の夢は、2112年にドラえもんをつくることです。世界中の「のび太」を助けたい。困ったときや、一人ではうまくいかないときに、その人に寄り添い、挑戦を支えられる存在を技術で実現したいと考えています。',
+  '私は、つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめ、異なる専門性を持つ方々と協力しながら、使われ続けるプロダクトに育てていきたいです。',
 ];
 
-const route = [
-  { key: 'school', period: '2021.04', name: '須磨学園高校', kana: 'すまがくえん', note: '授業の外でも個人開発を続けていました。学校のシステムを電子化しようとしたものの、うまくいかず、人生で初めて挫折を味わった時期です。' },
-  { key: 'university', period: '2024.04', name: '立命館大学', kana: 'りつめいかん', note: '情報理工学部に入学し、ロボットサッカーの団体でRoboCup SSLに取り組みました。新しい趣味としてイラストも描き始め、いろいろなピッチコンテストにも足を運びました。' },
-  { key: 'ubc', period: '2025.09', name: 'UBC', kana: 'ゆーびーしー', note: 'カナダのブリティッシュコロンビア大学で社会学と経営学を学びました。現地のビジネスプランコンテストにも挑戦しましたが、結果は振るわず、力不足を痛感しました。' },
-  { key: 'present', period: '現在', name: 'MxD研究室', kana: 'げんざいち', note: 'MxD研究室に所属しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。', current: true },
-  { key: 'dream', period: '2112', name: 'ドラえもん', kana: 'しゅうてん', note: '世界中の「のび太」を助けたい。困ったときに寄り添い、挑戦を支えられる存在を、技術で実現することが終点です。', terminal: true },
+const chapters = [
+  { key: 'school', period: '2021.04 — 2024.03', title: '個人開発に没頭した高校時代', alt: 'パソコンの前で頭をかく制服姿のイラスト', text: ['須磨学園高等学校では、授業の外でも個人開発を続けていました。学校のシステムを電子化しようとしたものの、うまくいきませんでした。自分でつくったもので何かを変えようとして、人生で初めて挫折を味わった時期です。'] },
+  { key: 'university', period: '2024.04 入学', title: '大学で広がった興味', alt: 'スケッチブックを抱え、手のひらにサッカーロボットを載せたイラスト', text: ['立命館大学の情報理工学部に入学し、ロボットサッカーの団体でRoboCupのSmall Size League（SSL）に取り組みました。個人開発を続けながら、新しい趣味としてイラストも描き始めました。いろいろなピッチコンテストにも足を運びました。'] },
+  { key: 'ubc', period: '2025.09 — 2026.04', title: 'カナダで学び、挑戦した日々', alt: 'マフラーを巻き、開いた本から顔を上げるイラスト', text: ['カナダのブリティッシュコロンビア大学（UBC）では、社会学と経営学を学びました。着いて2日目の夜、ホームシックで泣いたのも今ではいい思い出です。', '情報理工学とは違う学問に触れるのは新鮮で、楽しい経験でした。現地のビジネスプランコンテストにも挑戦しましたが、結果は振るわず、力不足を痛感しました。'] },
+  { key: 'present', period: '現在', title: '就職活動中のいま', alt: 'スーツを着て、手帳を読むイラスト', text: ['大学ではMxD研究室に所属しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。'] },
 ];
 
 const skills = [
-  { title: 'Webアプリと画面設計', tech: 'TypeScript / Next.js / JavaScript', text: '使う人が最初に何を知りたいかを聞き、いつ、どの画面で操作するかを考えて設計しています。', color: 'app' },
-  { title: '音声とリアルタイム通知', tech: 'VOICEVOX / Discord / WebSocket', text: '文字や外部の情報を、音声や通知としてDiscord上の会話へ届けています。', color: 'bot' },
-  { title: 'AIの行動判断と検証', tech: 'Python / シミュレーション', text: 'AIが行動を選ぶ前に周囲への影響を評価する仕組みを研究し、戦略をシミュレーションで試しています。', color: 'lab' },
+  { title: 'Webアプリと画面設計', tech: 'TypeScript / Next.js / JavaScript', text: '応募の締切や選考予定を管理するカレンダーと、配信画面を編集するツールをつくりました。使う人が最初に何を知りたいかを聞き、いつ、どの画面で操作するかを考えて設計しています。' },
+  { title: '音声とリアルタイム通知', tech: 'VOICEVOX / Discord / WebSocket', text: 'Discordに入力した文章を通話中に読み上げるBotと、地震や気象の情報を届ける通知Botを開発しました。文字や外部の情報を、音声や通知としてDiscord上の会話へ届けています。' },
+  { title: 'AIの行動判断と検証', tech: 'Python / シミュレーション', text: 'AIが行動を選ぶ前に、周囲への影響を評価する仕組みを個人で研究しています。ロボットサッカーでは選手の位置を評価し、戦略をシミュレーションで試しています。' },
 ];
 
 const qualifications = [
-  { name: 'TOEIC L&amp;R', value: '905点', date: '2026.10' },
-  { name: 'TOEFL iBT', value: '72点', date: '2025.07' },
-  { name: '実用英語技能検定', value: '準1級', date: '' },
-  { name: '日商簿記検定', value: '3級', date: '' },
+  ['TOEIC Listening &amp; Reading 公開テスト', '905点', '2026年10月25日受験'],
+  ['TOEFL iBT', '72点', '2025年7月受験'],
+  ['実用英語技能検定', '準1級', ''],
+  ['日商簿記検定', '3級', ''],
 ];
 
-const pages = [
-  { key: 'home', path: '/', label: 'ホーム' },
-  { key: 'works', path: '/works/', label: '作品' },
-  { key: 'route', path: '/route/', label: '歩み' },
-  { key: 'skills', path: '/skills/', label: 'スキル' },
-  { key: 'contact', path: '/contact/', label: '連絡先' },
-];
+/* ── pieces ───────────────────────────────────────── */
+const icons = {
+  text: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h9l3 3v11H2z" fill="#fff" stroke="#000"/><path d="M11 1v3h3" fill="#ddd" stroke="#000"/><path d="M4 6h8M4 8h8M4 10h6M4 12h7" stroke="#000"/></svg>',
+  folder: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h5l1 1h8v10H1z" fill="#f2c14e" stroke="#000"/><path d="M1 6h14" stroke="#b8862a"/></svg>',
+  disk: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h13l1 1v13H1z" fill="#3b4aa0" stroke="#000"/><path d="M4 1h8v5H4z" fill="#ddd"/><path d="M9 2h2v3H9z" fill="#3b4aa0"/><path d="M3 9h10v6H3z" fill="#fff"/><path d="M5 11h6M5 13h4" stroke="#999"/></svg>',
+  gear: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h12v12H2z" fill="#c9c3b4" stroke="#000"/><path d="M4 4h8v5H4z" fill="#2f6f73" stroke="#000"/><path d="M5 11h2v1H5zM9 11h2v1H9z"/><path d="M5 7l2-2 2 2 2-1" fill="none" stroke="#9fe0a8"/></svg>',
+  mail: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h14v10H1z" fill="#fff" stroke="#000"/><path d="M1 3l7 6 7-6" fill="none" stroke="#000"/><path d="M11 10h3v2h-3z" fill="#c8432f"/></svg>',
+  trash: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 4h10l-1 11H4z" fill="#d8d8d8" stroke="#000"/><path d="M2 3h12v1H2zM6 1h4v2H6z" fill="#999" stroke="#000"/><path d="M6 6v7M8 6v7M10 6v7" stroke="#777"/><path d="M5 2h3v3H5z" fill="#fff" stroke="#000"/></svg>',
+};
 
-// Split-flap cells: each character sits on its own flap. Japanese strings use one wide flap (幕).
-const flapChars = (text, cls = '') => `<span class="flaps ${cls}" data-flap="${esc(text)}" aria-hidden="true">${[...text].map(ch => `<span class="flap"><i>${ch === ' ' ? '&nbsp;' : esc(ch)}</i></span>`).join('')}</span>`;
-const flapStrip = (text, pool) => `<span class="strip" data-strip="${esc(text)}" data-pool="${esc(pool.join('|'))}" aria-hidden="true"><span class="strip-face">${esc(text)}</span></span>`;
-const destinations = Object.values(boardRows).map(row => row.dest);
+function win(id, title, body, { cls = '', icon = 'text', closed = true } = {}) {
+  return `<section class="win ${cls}" id="${id}" data-win data-title="${esc(title)}" data-icon="${icon}" aria-labelledby="${id}-title"${closed ? ' data-closed' : ''}>
+    <header class="titlebar"><button type="button" class="tb-btn tb-close" data-close aria-label="${esc(title)}を閉じる"></button><h2 id="${id}-title" class="tb-title"><span>${esc(title)}</span></h2><button type="button" class="tb-btn tb-min" data-min aria-label="${esc(title)}をしまう"></button></header>
+    <div class="win-body">${body}</div>
+  </section>`;
+}
 
-function layout(page, title, body, description) {
-  const nav = pages.map(item => `<a href="${base}${item.path}"${item.key === page ? ' aria-current="page"' : ''}>${item.label}</a>`).join('');
-  return `<!doctype html>
+function tabs(id, items) {
+  return `<div class="tabs" role="tablist" aria-label="項目">${items.map(([key, label], i) => `<button type="button" role="tab" id="${id}-tab-${key}" aria-controls="${id}-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${label}</button>`).join('')}</div>
+    ${items.map(([key, label, html], i) => `<div class="tab-panel" role="tabpanel" id="${id}-${key}" aria-labelledby="${id}-tab-${key}"${i ? ' data-off' : ''}>${html}</div>`).join('')}`;
+}
+
+/* ── windows ──────────────────────────────────────── */
+function profileWindow() {
+  const commands = {
+    motto: ['type motto.txt', message[0]],
+    dream: ['type dream.txt', message[1]],
+    work: ['type style.txt', message[2]],
+    bio: ['type bio.txt', '2005年生まれ、兵庫県出身です。小学3年生のとき、初めてプログラミングに触れました。昔から人助けが好きで、誰かの力になれるとうれしくなります。今は、技術を使って人の困りごとを解決する仕事に就くため、就職活動に取り組んでいます。'],
+  };
+  const labels = { motto: '抱負', dream: '夢', work: '考え方', bio: '生い立ち' };
+  return win('profile', '自己紹介.TXT', `<div class="term">
+      <button type="button" class="portrait" data-portrait aria-label="イラストに手を振ってもらう" aria-pressed="false">
+        <img class="p-front" src="/assets/workshop/front.webp" alt="北岡英磨のイラスト" width="689" height="887">
+        <img class="p-wave" src="/assets/workshop/wave.webp" alt="" width="689" height="887">
+      </button>
+      <div class="term-screen" data-term aria-live="polite">
+        <p><b>A:\&gt;</b> whoami</p>
+        <p class="term-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></p>
+        <p>立命館大学 情報理工学部 ／ MxD研究室</p>
+        <p>社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
+        <p><b>A:\&gt;</b> <span class="caret" aria-hidden="true"></span></p>
+      </div>
+    </div>
+    <div class="term-keys" role="group" aria-label="コマンドを実行">${Object.entries(commands).map(([key, [cmd, text]]) => `<button type="button" class="btn" data-cmd="${esc(cmd)}" data-out="${esc(text)}">${labels[key]}<small>${cmd}</small></button>`).join('')}</div>
+    <noscript>${Object.values(commands).map(([, text]) => `<p>${text}</p>`).join('')}</noscript>`, { cls: 'win--profile', closed: false });
+}
+
+function worksWindow() {
+  const items = projectList.map(project => {
+    const k = kinds[project.kind];
+    return `<li data-type="${k.type}"><a class="file" href="#work-${project.kind}" data-open="work-${project.kind}" style="--c:${k.color}">
+        <span class="file-thumb" aria-hidden="true"><img src="${project.image}" alt="" width="120" height="75" loading="lazy" decoding="async"></span>
+        <span class="file-name">${esc(project.title)}</span>
+        <span class="file-meta"><span>${k.label}</span><span>${project.tags.join(' / ')}</span><span>${k.state}</span></span>
+      </a></li>`;
+  }).join('');
+  return win('works', '作品', `<div class="toolbar">
+      <div class="seg" role="group" aria-label="種別で絞り込む">
+        <button type="button" class="btn" data-filter="all" aria-pressed="true">すべて</button><button type="button" class="btn" data-filter="app" aria-pressed="false">アプリ</button><button type="button" class="btn" data-filter="bot" aria-pressed="false">Bot</button><button type="button" class="btn" data-filter="tool" aria-pressed="false">ツール</button><button type="button" class="btn" data-filter="lab" aria-pressed="false">研究</button>
+      </div>
+      <div class="seg" role="group" aria-label="表示">
+        <button type="button" class="btn" data-view="icons" aria-pressed="true">アイコン</button><button type="button" class="btn" data-view="list" aria-pressed="false">一覧</button>
+      </div>
+    </div>
+    <div class="list-head" aria-hidden="true"><span>名前</span><span>種別</span><span>技術</span><span>状態</span></div>
+    <ul class="files" data-files>${items}</ul>
+    <p class="win-status" data-count>8 項目 ・ アイコンを押すと開きます</p>`, { cls: 'win--works', icon: 'folder' });
+}
+
+function workWindow(project) {
+  const copy = narratives[project.kind];
+  const insight = insights[project.kind];
+  const k = kinds[project.kind];
+  const recorded = !['voice', 'weather'].includes(project.kind);
+  const media = recorded ? 'recordings' : 'interaction-demos';
+  const links = [
+    project.live ? `<a class="btn btn--primary" href="${project.live}" rel="noopener">公開版を開く ↗</a>` : '',
+    `<a class="btn" href="${project.repository}" rel="noopener">GitHub ↗</a>`,
+  ].join('');
+  const overview = `<div class="overview">
+      <figure class="viewer"><button type="button" class="viewer-frame" data-zoom aria-pressed="false" aria-label="画像を拡大する"><img src="${project.image}" alt="${esc(project.alt)}" width="800" height="500" loading="lazy" decoding="async"></button><figcaption>${esc(project.caption)}</figcaption></figure>
+      <div class="ov-text">
+        <p class="ov-meta"><span class="chip" style="--c:${k.color}">${k.label}</span><span>${k.state}</span>${project.mediaType ? `<span>${esc(project.mediaType)}</span>` : ''}</p>
+        <p class="ov-summary">${esc(copy.summary)}</p>
+        <ol class="flow" aria-label="使い方の流れ">${copy.flow.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+        <p class="ov-tags">${project.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</p>
+        <p class="ov-links">${links}</p>
+      </div>
+    </div>`;
+  const prose = (heading, text) => `<div class="prose"><h3>${heading}</h3><p>${esc(text)}</p></div>`;
+  const video = `<div class="prose"><p>${esc(project.clipCaption)}</p>
+      <video controls playsinline preload="none" poster="/${media}/media/${project.kind}.jpg" aria-label="${esc(project.title)}の${recorded ? '操作記録' : '再現デモ'}"><source src="/${media}/media/${project.kind}.mp4" type="video/mp4"></video>
+      <p class="note">${recorded ? '実際のアプリを操作して録画したものです。' : 'Discord上の操作を再現した動画です。ユーザー名や会話は架空です。'}</p></div>`;
+  return win(`work-${project.kind}`, `${project.title}.APP`, tabs(`w-${project.kind}`, [
+    ['ov', '概要', overview],
+    ['why', 'きっかけ', prose('なぜつくったか', copy.trigger) + prose('目指したこと', copy.purpose)],
+    ['role', '担当', prose('自分の担当', copy.collaboration) + prose('使っている人', copy.audience)],
+    ['craft', '工夫', prose('設計で工夫したこと', copy.engineering) + (insight.decision ? prose(`判断：${insight.decision.choice}`, insight.decision.reason) : '')],
+    ['result', '結果', prose('使ってもらった結果', copy.impact) + prose(insight.reflectionTitle || '分かったこと', insight.reflection)],
+    ['limit', '課題', prose('まだできていないこと', copy.limits) + (copy.outlook ? prose('これから', copy.outlook) : '')],
+    ['film', '動画', video],
+  ]), { cls: 'win--work', icon: 'text' });
+}
+
+function routeWindow() {
+  const pages = [
+    `<h3>人生セットアップへようこそ</h3>${message.map(p => `<p>${p}</p>`).join('')}<p class="sign">北岡 英磨</p>`,
+    ...chapters.map(ch => `<div class="chapter"><img src="/assets/workshop/${ch.key}.webp" alt="${ch.alt}" width="320" height="320" loading="lazy" decoding="async"><div><p class="period">${ch.period}</p><h3>${ch.title}</h3>${ch.text.map(p => `<p>${p}</p>`).join('')}</div></div>`),
+    `<h3>インストール先：2112年</h3><p>最後のステップは、まだ終わっていません。世界中の「のび太」に寄り添い、挑戦を支えられる存在を、技術で実現すること。2112年にドラえもんをつくるのが、このセットアップのゴールです。</p>
+     <div class="install"><div class="install-bar" data-install style="--p:4%"><span></span></div><p class="note">進捗 4％ ・ 残り約86年</p></div>`,
+  ];
+  const steps = ['ようこそ', '高校', '大学', 'UBC', '現在', '2112年'];
+  return win('route', '歩み ─ セットアップ', `<div class="wizard" data-wizard>
+      <ol class="wz-steps" aria-label="ステップ">${steps.map((s, i) => `<li${i === 0 ? ' aria-current="step"' : ''}><button type="button" data-step="${i}">${s}</button></li>`).join('')}</ol>
+      <div class="wz-main">
+        ${pages.map((p, i) => `<div class="wz-page" data-page="${i}"${i ? ' data-off' : ''}>${p}</div>`).join('')}
+        <div class="wz-nav"><span class="wz-count" data-count>1 / ${pages.length}</span><button type="button" class="btn" data-prev disabled>&lt; 戻る</button><button type="button" class="btn btn--primary" data-next>次へ &gt;</button></div>
+      </div>
+    </div>`, { cls: 'win--route', icon: 'disk' });
+}
+
+function skillsWindow() {
+  const general = `<ul class="skill-list">${skills.map(s => `<li><h3>${s.title}</h3><p class="mono">${s.tech}</p><p>${s.text}</p></li>`).join('')}</ul>`;
+  const tools = `<ul class="meters" data-meters>${aboutTools.map(t => `<li><span class="m-name"><img src="/notebook/icons/${t.icon}.svg" alt="" width="18" height="18" loading="lazy">${t.name}</span><span class="m-bar"><span style="--w:${(t.months / 60 * 100).toFixed(1)}%"></span></span><span class="m-val">${t.duration}</span><span class="m-use">${t.use}</span></li>`).join('')}</ul><p class="note">バーの長さは5年を最大にしています。</p>`;
+  const quals = `<ul class="certs">${qualifications.map(([name, value, date]) => `<li><span class="seal" aria-hidden="true">合格</span><span class="c-name">${name}</span><span class="c-val">${value}</span>${date ? `<span class="c-date">${date}</span>` : ''}</li>`).join('')}</ul>`;
+  return win('skills', 'スキル ─ システム情報', tabs('sk', [['gen', '得意分野', general], ['tools', 'ツール使用歴', tools], ['quals', '資格', quals]]), { cls: 'win--skills', icon: 'gear' });
+}
+
+function contactWindow() {
+  return win('contact', '連絡先 ─ 新規メッセージ', `<form class="mail" data-mail action="mailto:${contactEmail}" method="get">
+      <p class="mail-lead">選考や制作についてのご連絡は、メールでお気軽にどうぞ。</p>
+      <label class="mail-row"><span>宛先</span><input type="text" value="${contactEmail}" readonly></label>
+      <label class="mail-row"><span>件名</span><input type="text" name="subject" value="ポートフォリオを拝見しました"></label>
+      <label class="mail-row mail-row--body"><span>本文</span><textarea name="body" rows="5" placeholder="ここに本文を書いて「送信」を押すと、お使いのメールソフトが開きます。"></textarea></label>
+      <div class="mail-actions"><button type="submit" class="btn btn--primary">送信（メールソフトを開く）</button><a class="btn" href="${githubUrl}" rel="noopener">GitHub ／ AMZ-jpcslr ↗</a></div>
+    </form>`, { cls: 'win--contact', icon: 'mail' });
+}
+
+function trashWindow() {
+  return win('trash', 'ゴミ箱', `<ul class="files files--trash"><li><button type="button" class="file" data-open="dialog-school"><span class="file-icon">${icons.text}</span><span class="file-name">学校システム電子化.OLD</span></button></li></ul><p class="win-status">1 項目</p>`, { cls: 'win--trash', icon: 'trash' });
+}
+
+function dialogWindow() {
+  return win('dialog-school', '学校システム電子化.OLD', `<div class="dialog"><span class="dialog-icon" aria-hidden="true">!</span><div><p>高校時代、学校のシステムを電子化しようとして、うまくいかなかったプロジェクトです。人生で初めての挫折でした。</p><p>それでも個人開発は続けています。「つくったもので何かを変える」の原点として、捨てずに残しています。</p><div class="dialog-actions"><button type="button" class="btn" data-open="route" data-goto-step="1">歩みで読む</button><button type="button" class="btn btn--primary" data-close-self>OK</button></div></div></div>`, { cls: 'win--dialog', icon: 'text' });
+}
+
+function aboutWindow() {
+  return win('about-os', 'このコンピュータについて', `<div class="about-os"><span class="logo logo--big" aria-hidden="true"></span><div>
+      <h3>YOMA-OS 2.1</h3>
+      <dl><div><dt>持ち主</dt><dd>北岡 英磨</dd></div><div><dt>つくり</dt><dd>素のHTML・CSS・JavaScript（フレームワークなし）</dd></div><div><dt>動き</dt><dd>押したとき・カーソルを合わせたときだけ動きます。端末で視差効果を減らす設定にしていると、動きを止めます。</dd></div><div><dt>動画</dt><dd>Yomiage BotとShindo Botの動画は、Discord上の操作を再現したものです。ほかは実際の操作の記録です。</dd></div></dl>
+      <p class="note">見出しのフォント：DotGothic16（SIL Open Font License）</p>
+      <p><a href="/">現在のポートフォリオへ</a></p></div></div>`, { cls: 'win--about', icon: 'gear' });
+}
+
+/* ── page ─────────────────────────────────────────── */
+function desktopIcon(target, label, icon) {
+  return `<li><a class="dicon" href="#${target}" data-open="${target}">${icons[icon]}<span>${label}</span></a></li>`;
+}
+
+export function renderRetroPages() {
+  const windows = [profileWindow(), worksWindow(), ...projectList.map(workWindow), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
+  const html = `<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#efe6d2">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2a211b">
   <meta name="robots" content="noindex">
-  <title>${title} ｜ 北岡 英磨（試作）</title>
-  <meta name="description" content="${esc(description)}">
+  <title>YOMA-OS ｜ 北岡 英磨のポートフォリオ（試作）</title>
+  <meta name="description" content="架空のレトロなパソコンをモチーフにした、北岡 英磨のポートフォリオの試作です。">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${base}/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/retro.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="${base}/retro.js" defer></script>
 </head>
-<body data-page="${page}">
-  <a class="skip" href="#main">本文へ移動</a>
-  <header class="top">
-    <a class="sign" href="${base}/"><span class="sign-jp">きたおか</span><span class="sign-en" lang="en">KITAOKA</span></a>
-    <nav class="tabs" aria-label="ページ">${nav}</nav>
-  </header>
-  <main id="main" class="main main--${page}">
-${body}
+<body>
+  <a class="skip" href="#profile">本文へ移動</a>
+  <main class="room">
+    <div class="crt" data-crt>
+      <div class="screen-shell"><div class="screen" data-screen>
+        <header class="menubar">
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true" aria-label="システムメニュー"><span class="logo" aria-hidden="true"></span></button>
+            <ul class="menu-list"><li><a href="#about-os" data-open="about-os">このコンピュータについて</a></li><li><a href="/">現在のポートフォリオへ</a></li></ul></div>
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ファイル</button>
+            <ul class="menu-list"><li><a href="#profile" data-open="profile">自己紹介を開く</a></li><li><a href="#works" data-open="works">作品フォルダを開く</a></li><li><button type="button" data-close-all>すべて閉じる</button></li></ul></div>
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">移動</button>
+            <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">特別</button>
+            <ul class="menu-list"><li><button type="button" data-wallpaper>壁紙を変える</button></li><li><button type="button" data-tidy>ウィンドウを整列</button></li><li><button type="button" data-power>画面を消す</button></li></ul></div>
+          <span class="menubar-clock" data-clock>--:--</span>
+        </header>
+        <nav class="desktop" aria-label="デスクトップ">
+          <ul class="dicons">
+            ${desktopIcon('profile', '自己紹介.TXT', 'text')}
+            ${desktopIcon('works', '作品', 'folder')}
+            ${desktopIcon('route', '歩み.FD', 'disk')}
+            ${desktopIcon('skills', 'スキル.SYS', 'gear')}
+            ${desktopIcon('contact', '連絡先', 'mail')}
+            ${desktopIcon('trash', 'ゴミ箱', 'trash')}
+          </ul>
+        </nav>
+        <div class="windows" data-windows>
+${windows}
+        </div>
+        <footer class="taskbar"><span class="tb-os">YOMA-OS</span><div class="tasks" data-tasks aria-label="開いているウィンドウ"></div><span class="tb-hint" data-hint>アイコンを押すと開きます</span></footer>
+        <div class="poweroff" aria-hidden="true"><button type="button" data-power tabindex="-1">電源を入れる</button></div>
+      </div></div>
+      <div class="bezel-bottom">
+        <span class="brand">KITAOKA<small>PERSONAL COMPUTER</small></span>
+        <span class="vents" aria-hidden="true"></span>
+        <span class="power"><small>POWER</small><span class="led" aria-hidden="true"></span><button type="button" class="knob" data-power aria-label="画面の電源を切り替える"></button></span>
+      </div>
+    </div>
   </main>
-  <footer class="foot"><p>新しいデザインの試作です。<a href="/">現在のポートフォリオへ</a></p></footer>
 </body>
 </html>
 `;
-}
-
-/* ── Home ─────────────────────────────────────────── */
-function renderHome() {
-  const leds = ['「社会の役に立ってから死ぬ」', '2112年にドラえもんをつくる', '8本の作品が出発をお待ちしています'];
-  const buttons = [
-    { href: '/works/', label: '作品', sub: '8本', price: '01' },
-    { href: '/route/', label: '歩み', sub: 'メッセージと経歴', price: '02' },
-    { href: '/skills/', label: 'スキル', sub: '技術・資格', price: '03' },
-    { href: '/contact/', label: '連絡先', sub: 'メール・GitHub', price: '04' },
-  ];
-  return `<section class="board board--hero" aria-labelledby="hero-title">
-      <div class="board-head"><span>出発案内</span><span lang="en">DEPARTURES</span><span class="board-clock" data-clock>${flapChars('00:00', 'flaps--digits flaps--clock')}</span></div>
-      <h1 id="hero-title" class="hero-name" data-shuffle><span class="sr-only">北岡 英磨 / YOMA KITAOKA</span>${flapChars('YOMA', 'flaps--hero')}${flapChars('KITAOKA', 'flaps--hero')}</h1>
-      <p class="hero-line"><span class="hero-label">所属</span>立命館大学 情報理工学部</p>
-      <p class="hero-line"><span class="hero-label">行先</span>社会や身近な困りごとを、技術で減らす</p>
-      <button type="button" class="led" data-led='${esc(JSON.stringify(leds))}' aria-label="電光掲示の文言を切り替える"><span class="led-text" aria-live="polite">${leds[0]}</span><span class="led-hint" aria-hidden="true">押す</span></button>
-      <p class="hint hint--dark">文字盤にカーソルを合わせると、1枚ずつめくれます。</p>
-    </section>
-    <section class="vending" aria-labelledby="vending-title">
-      <h2 id="vending-title" class="vending-title"><span>きっぷうりば</span>行き先をえらんでください</h2>
-      <ul class="vending-buttons">${buttons.map(b => `<li><a class="vend" href="${base}${b.href}"><span class="vend-lamp" aria-hidden="true"></span><span class="vend-label">${b.label}</span><span class="vend-sub">${b.sub}</span><span class="vend-price" aria-hidden="true">${b.price}</span></a></li>`).join('')}</ul>
-    </section>`;
-}
-
-/* ── Works ────────────────────────────────────────── */
-function renderRow(project, index) {
-  const row = boardRows[project.kind];
-  const no = String(index + 1).padStart(2, '0');
-  return `<li class="dep" data-type="${row.type}">
-      <a class="dep-link" href="${base}/works/${project.kind}/">
-        <span class="dep-no">${flapChars(no, 'flaps--digits')}<span class="sr-only">${no}番線</span></span>
-        <span class="dep-type dep-type--${row.type}">${row.typeLabel}</span>
-        <span class="dep-title"><span class="sr-only">${esc(project.title)}：</span>${flapStrip(project.title, projectList.map(p => p.title))}</span>
-        <span class="dep-dest"><span class="sr-only">${esc(row.dest)}（${row.state}）</span>${flapStrip(row.dest, destinations)}</span>
-        <span class="dep-state dep-state--${row.state === '運行中' ? 'run' : 'trial'}" aria-hidden="true">${row.state}</span>
-      </a>
-    </li>`;
-}
-
-function renderWorks() {
-  return `<section class="board board--works" aria-labelledby="works-title">
-      <div class="board-head"><h1 id="works-title">作品 出発案内</h1><span lang="en">WORKS</span></div>
-      <div class="filter" role="group" aria-label="種別で絞り込む">
-        <button type="button" aria-pressed="true" data-filter="all">すべて</button>
-        <button type="button" aria-pressed="false" data-filter="app">アプリ</button>
-        <button type="button" aria-pressed="false" data-filter="bot">Bot</button>
-        <button type="button" aria-pressed="false" data-filter="tool">ツール</button>
-        <button type="button" aria-pressed="false" data-filter="lab">研究</button>
-      </div>
-      <div class="dep-head" aria-hidden="true"><span>番線</span><span>種別</span><span>作品</span><span>行先</span><span>状態</span></div>
-      <ol class="deps">${projectList.map(renderRow).join('')}</ol>
-      <p class="board-foot">行にカーソルを合わせると表示がめくれ、押すと作品の案内へ進みます。</p>
-    </section>`;
-}
-
-function renderWork(project, index) {
-  const row = boardRows[project.kind];
-  const copy = narratives[project.kind];
-  const prev = projectList[(index + projectList.length - 1) % projectList.length];
-  const next = projectList[(index + 1) % projectList.length];
-  const notes = [
-    ['trigger', 'きっかけ', copy.trigger],
-    ['role', '担当', copy.collaboration],
-    ['craft', '工夫', copy.engineering],
-    ['result', '結果', copy.impact],
-    ['limit', '課題', copy.limits],
-  ];
-  const links = [
-    project.live ? `<a class="btn" href="${project.live}" rel="noopener">公開版を開く <span aria-hidden="true">↗</span></a>` : '',
-    `<a class="btn btn--line" href="${project.repository}" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`,
-  ].join('');
-  return `<nav class="crumb" aria-label="現在地"><a href="${base}/works/">← 作品 出発案内</a></nav>
-    <article class="work">
-      <header class="work-head">
-        <p class="work-meta"><span class="dep-type dep-type--${row.type}">${row.typeLabel}</span><span class="work-no">${String(index + 1).padStart(2, '0')}番線</span><span class="dep-state dep-state--${row.state === '運行中' ? 'run' : 'trial'}">${row.state}</span></p>
-        <h1>${esc(project.title)}</h1>
-        <p class="work-dest">行先　${esc(row.dest)}</p>
-        <p class="work-summary">${esc(copy.summary)}</p>
-        <ol class="mini-route" aria-label="使い方の流れ">${copy.flow.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-        <p class="work-tags">${project.tags.map(tag => `<span>${esc(tag)}</span>`).join('')}</p>
-        <p class="work-links">${links}</p>
-      </header>
-      <figure class="slide" data-slide>
-        <button type="button" class="slide-frame" aria-label="スライドを映写機に差し込んで拡大する" aria-pressed="false">
-          <span class="slide-mount"><img src="${project.image}" alt="${esc(project.alt)}" width="800" height="500" decoding="async"></span>
-          <span class="slide-label" aria-hidden="true">${esc(project.title)}</span>
-        </button>
-        <figcaption>${esc(project.caption)}</figcaption>
-      </figure>
-      <section class="cards" aria-label="作品の説明">
-        <div class="card-tabs" role="tablist" aria-label="説明の項目">${notes.map(([key, label], i) => `<button type="button" role="tab" id="tab-${key}" aria-controls="card-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${label}</button>`).join('')}</div>
-        ${notes.map(([key, label, text], i) => `<div class="card" role="tabpanel" id="card-${key}" aria-labelledby="tab-${key}"${i === 0 ? '' : ' data-inactive'}><h2>${label}</h2><p>${esc(text)}</p></div>`).join('')}
-      </section>
-      <nav class="trains" aria-label="ほかの作品">
-        <a href="${base}/works/${prev.kind}/"><small>前の列車</small>${esc(prev.title)}</a>
-        <a href="${base}/works/${next.kind}/"><small>次の列車</small>${esc(next.title)}</a>
-      </nav>
-    </article>`;
-}
-
-/* ── Route (message + history) ────────────────────── */
-function renderRoute() {
-  const active = route.findIndex(stop => stop.current);
-  return `<h1 class="page-title"><span lang="en">ROUTE</span>歩み</h1>
-    <section class="notice" aria-labelledby="notice-title">
-      <h2 id="notice-title" class="notice-title"><span>お知らせ</span>一緒につくりたいこと</h2>
-      ${message.map(p => `<p>${p}</p>`).join('')}
-      <p class="notice-sign">北岡 英磨</p>
-    </section>
-    <section class="line" aria-labelledby="line-title">
-      <h2 id="line-title" class="sub-title">これまでの停車駅</h2>
-      <p class="hint">駅にカーソルを合わせるか、押すと駅名標が出ます。</p>
-      <ol class="line-map">${route.map((stop, i) => `<li class="line-stop${stop.current ? ' is-current' : ''}${stop.terminal ? ' is-terminal' : ''}">
-          <button type="button" class="line-btn" data-stop="${i}" aria-controls="stop-${stop.key}" aria-expanded="${i === active}"><span class="line-dot" aria-hidden="true"></span><span class="line-period">${stop.period}</span><span class="line-name">${stop.name}</span></button>
-        </li>`).join('')}</ol>
-      <div class="station-signs">${route.map((stop, i) => {
-        const prev = route[i - 1]?.name ?? '';
-        const next = route[i + 1]?.name ?? '';
-        return `<div class="station" id="stop-${stop.key}"${i === active ? '' : ' data-inactive'}>
-          <div class="station-plate">
-            <span class="station-kana">${stop.kana}</span>
-            <span class="station-name">${stop.name}${stop.current ? '<small>現在地</small>' : ''}${stop.terminal ? '<small>終点</small>' : ''}</span>
-            <span class="station-bar"><span>${prev ? '← ' + prev : ''}</span><span>${stop.period}</span><span>${next ? next + ' →' : ''}</span></span>
-          </div>
-          <p>${stop.note}</p>
-        </div>`;
-      }).join('')}</div>
-    </section>`;
-}
-
-/* ── Skills ───────────────────────────────────────── */
-function renderSkills() {
-  return `<h1 class="page-title"><span lang="en">MILEAGE</span>スキル</h1>
-    <section aria-labelledby="skills-title">
-      <h2 id="skills-title" class="sub-title">得意なこと</h2>
-      <ul class="skill-cards">${skills.map(skill => `<li class="skill-card skill-card--${skill.color}"><b>${skill.title}</b><span class="skill-tech">${skill.tech}</span><span class="skill-text">${skill.text}</span></li>`).join('')}</ul>
-    </section>
-    <section class="board board--small" aria-labelledby="tools-title">
-      <div class="board-head"><h2 id="tools-title">ツール使用歴</h2><span lang="en">ODOMETER</span></div>
-      <p class="hint hint--dark">行にカーソルを合わせるか押すと、メーターが回ります。</p>
-      <ul class="tools">${aboutTools.map(tool => {
-        const [, number, unit] = tool.duration.match(/^(\d+)(.*)$/);
-        return `<li class="tool" tabindex="0"><span class="tool-name">${tool.name}</span><span class="tool-count"><span class="sr-only">${tool.duration}</span>${flapChars(number.padStart(2, '0'), 'flaps--digits')}<span class="tool-unit" aria-hidden="true">${unit}</span></span><span class="tool-use">${tool.use}</span></li>`;
-      }).join('')}</ul>
-    </section>
-    <section aria-labelledby="quals-title">
-      <h2 id="quals-title" class="sub-title">資格 ─ スタンプ帳</h2>
-      <p class="hint">台紙を押すと、駅スタンプが押されます。</p>
-      <ul class="stamps">${qualifications.map((q, i) => `<li><button type="button" class="stamp-card" aria-pressed="false"><span class="stamp-name">${q.name}</span><span class="stamp-text">${q.value}${q.date ? `（${q.date}）` : ''}</span><span class="stamp" aria-hidden="true" style="--tilt:${[-8, 6, -4, 9][i]}deg"><b>${q.value}</b><small>${q.date || '取得'}</small></span></button></li>`).join('')}</ul>
-    </section>`;
-}
-
-/* ── Contact ──────────────────────────────────────── */
-function renderContact() {
-  return `<h1 class="page-title"><span lang="en">TICKET</span>連絡先</h1>
-    <p class="lead">選考や制作についてのご連絡は、メールでお気軽にどうぞ。</p>
-    <div class="ticket" data-ticket>
-      <p class="ticket-route"><span>北岡 英磨</span><b aria-hidden="true">→</b><span>あなたの会社</span></p>
-      <p class="ticket-kind">片道乗車券 ／ 選考・制作のご連絡</p>
-      <ul class="ticket-links">
-        <li><a href="mailto:${contactEmail}"><span>メール</span>${contactEmail}</a></li>
-        <li><a href="${githubUrl}" rel="noopener"><span>GitHub</span>AMZ-jpcslr ↗</a></li>
-      </ul>
-      <p class="ticket-foot"><span>有効 発売日共 無期限</span><span>No. 2112</span></p>
-    </div>
-    <button type="button" class="gate" data-punch aria-pressed="false"><span class="gate-slot" aria-hidden="true"></span><span class="gate-text">切符を改札にとおす</span></button>`;
-}
-
-export function renderRetroPages() {
-  return [
-    { path: '/', html: layout('home', '出発案内', renderHome(), '昔の駅をモチーフにした、北岡 英磨のポートフォリオの試作です。') },
-    { path: '/works/', html: layout('works', '作品', renderWorks(), '8つの作品を発車標の形で紹介します。') },
-    ...projectList.map((project, index) => ({
-      path: `/works/${project.kind}/`,
-      html: layout('works', project.title, renderWork(project, index), project.summary),
-    })),
-    { path: '/route/', html: layout('route', '歩み', renderRoute(), 'メッセージと、これまでの経歴です。') },
-    { path: '/skills/', html: layout('skills', 'スキル', renderSkills(), '得意なこと、ツール使用歴、資格です。') },
-    { path: '/contact/', html: layout('contact', '連絡先', renderContact(), '選考や制作についてのご連絡先です。') },
-  ];
+  return [{ path: '/', html }];
 }

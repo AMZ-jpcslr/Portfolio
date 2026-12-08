@@ -1,185 +1,208 @@
-// Retro prototype gimmicks. Everything starts from a hover, focus or click; nothing runs on page change.
+// YOMA-OS window manager and gimmicks. Everything reacts to a click, a key or a hover.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LETTERS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const DIGITS = '0123456789';
-  const STEP = 55; // ms per flap
-  const jobs = [];
-  let running = false;
-
+  const phone = () => matchMedia('(max-width: 760px)').matches;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
-  function loop(now) {
-    for (let i = jobs.length - 1; i >= 0; i--) {
-      const job = jobs[i];
-      if (now < job.at) continue;
-      job.set(job.seq[job.i++]);
-      restart(job.el, 'is-tick');
-      if (job.i >= job.seq.length) jobs.splice(i, 1);
-      else job.at = now + STEP;
-    }
-    if (jobs.length) requestAnimationFrame(loop);
-    else running = false;
+  const wins = $$('[data-win]');
+  const tasks = $('[data-tasks]');
+  let z = 20;
+
+  /* ── windows ────────────────────────────────────── */
+  function front(win, hash = true) {
+    wins.forEach(w => w.classList.toggle('is-front', w === win));
+    win.style.zIndex = ++z;
+    if (hash && location.hash !== '#' + win.id) history.replaceState(null, '', '#' + win.id);
+    renderTasks();
+  }
+  function open(id, { animate = true } = {}) {
+    const win = document.getElementById(id);
+    if (!win || !win.hasAttribute('data-win')) return;
+    const wasClosed = win.hasAttribute('data-closed') || win.hasAttribute('data-min');
+    win.removeAttribute('data-closed'); win.removeAttribute('data-min');
+    front(win);
+    if (wasClosed && animate && !reduced) restart(win, 'is-opening');
+    $('.titlebar button', win)?.focus({ preventScroll: true });
+  }
+  function close(win) {
+    win.setAttribute('data-closed', '');
+    win.classList.remove('is-front');
+    const next = topOpen();
+    if (next) front(next); else { history.replaceState(null, '', location.pathname); renderTasks(); }
+  }
+  function minimize(win) {
+    win.setAttribute('data-min', '');
+    win.classList.remove('is-front');
+    const next = topOpen();
+    if (next) front(next); else renderTasks();
+  }
+  const visible = w => !w.hasAttribute('data-closed') && !w.hasAttribute('data-min');
+  const topOpen = () => wins.filter(visible).sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
+
+  function renderTasks() {
+    tasks.replaceChildren(...wins.filter(w => !w.hasAttribute('data-closed')).map(w => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'task'; b.textContent = w.dataset.title;
+      b.setAttribute('aria-pressed', String(w.classList.contains('is-front')));
+      b.classList.toggle('is-min', w.hasAttribute('data-min'));
+      b.addEventListener('click', () => (w.classList.contains('is-front') ? minimize(w) : open(w.id)));
+      return b;
+    }));
   }
 
-  function queue(el, seq, set, delay = 0) {
-    const old = jobs.findIndex(job => job.el === el);
-    if (old >= 0) jobs.splice(old, 1);
-    if (reduced) { set(seq[seq.length - 1]); return; }
-    jobs.push({ el, seq, set, i: 0, at: performance.now() + delay });
-    if (!running) { running = true; requestAnimationFrame(loop); }
-  }
-
-  // Run from a random start up to the target character, so the flap visibly cycles.
-  function charRun(to, steps) {
-    const set = DIGITS.includes(to) ? DIGITS : LETTERS.includes(to) ? LETTERS : null;
-    if (!set) return [to];
-    const end = set.indexOf(to);
-    const run = [];
-    for (let k = steps; k > 0; k--) run.push(set[(end - k + set.length * 4) % set.length]);
-    run.push(to);
-    return run;
-  }
-
-  function spinCell(cell, delay = 0, steps = 6) {
-    if (jobs.some(job => job.el === cell)) return;
-    const face = cell.firstElementChild;
-    const to = cell.dataset.to ?? face.textContent.replace(' ', ' ');
-    cell.dataset.to = to;
-    queue(cell, charRun(to, steps), ch => { face.textContent = ch === ' ' ? ' ' : ch; }, delay);
-  }
-
-  const spinGroup = (group, delay = 0, steps = 6) =>
-    group.querySelectorAll('.flap').forEach((cell, i) => spinCell(cell, delay + i * 40, steps));
-
-  function spinStrip(strip, delay = 0) {
-    if (jobs.some(job => job.el === strip)) return;
-    const face = strip.firstElementChild;
-    const pool = strip.dataset.pool.split('|').filter(text => text !== strip.dataset.strip);
-    const seq = [];
-    for (let n = 0; n < 2 && pool.length; n++) seq.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    seq.push(strip.dataset.strip);
-    queue(strip, seq, text => { face.textContent = text; }, delay);
-  }
-
-  // Home: each letter flips on hover; tapping the name flips the whole board.
-  const hero = document.querySelector('[data-shuffle]');
-  if (hero) {
-    hero.querySelectorAll('.flap').forEach(cell => cell.addEventListener('pointerenter', () => spinCell(cell, 0, 8)));
-    hero.addEventListener('click', () => hero.querySelectorAll('[data-flap]').forEach((g, i) => spinGroup(g, i * 160, 10)));
-  }
-
-  // Home: board clock, only changed digits flip.
-  const clock = document.querySelector('[data-clock] [data-flap]');
-  function updateClock() {
-    const now = new Date();
-    const text = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    clock.querySelectorAll('.flap').forEach((cell, i) => {
-      if (cell.dataset.to !== text[i]) { cell.dataset.to = text[i]; spinCell(cell, i * 40, 2); }
+  wins.forEach(win => {
+    win.addEventListener('pointerdown', () => { if (!win.classList.contains('is-front')) front(win); });
+    $('[data-close]', win).addEventListener('click', () => close(win));
+    $('[data-min]', win).addEventListener('click', () => minimize(win));
+    // drag by the title bar (desktop only)
+    const bar = $('.titlebar', win);
+    bar.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || phone() || e.button !== 0) return;
+      const area = win.parentElement.getBoundingClientRect();
+      const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const move = ev => {
+        win.style.left = Math.min(Math.max(ev.clientX - sx, -win.offsetWidth + 80), area.width - 80) + 'px';
+        win.style.top = Math.min(Math.max(ev.clientY - sy, 0), area.height - 30) + 'px';
+      };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', () => bar.removeEventListener('pointermove', move), { once: true });
     });
-    setTimeout(updateClock, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 20);
-  }
-  if (clock) updateClock();
-
-  // Home: LED board changes its message on click.
-  const led = document.querySelector('[data-led]');
-  if (led) {
-    const lines = JSON.parse(led.dataset.led);
-    let n = 0;
-    led.addEventListener('click', () => {
-      n = (n + 1) % lines.length;
-      led.querySelector('.led-text').textContent = lines[n];
-      restart(led, 'is-swap');
-    });
-  }
-
-  // Works: hovering or focusing a row flips its signs; the filter refreshes the board.
-  document.querySelectorAll('.dep-link').forEach(link => {
-    const flip = () => {
-      link.querySelectorAll('[data-strip]').forEach((s, i) => spinStrip(s, i * 80));
-      link.querySelectorAll('.dep-no [data-flap]').forEach(g => spinGroup(g, 0, 4));
-    };
-    link.addEventListener('pointerenter', flip);
-    link.addEventListener('focus', flip);
   });
-  const filters = document.querySelectorAll('[data-filter]');
-  filters.forEach(button => button.addEventListener('click', () => {
-    const type = button.dataset.filter;
-    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    let shown = 0;
-    document.querySelectorAll('.dep').forEach(row => {
-      const match = type === 'all' || row.dataset.type === type;
-      row.hidden = !match;
-      if (match) row.querySelectorAll('[data-strip]').forEach(s => spinStrip(s, shown * 70));
-      if (match) shown++;
+
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) {
+      e.preventDefault();
+      open(opener.dataset.open);
+      if (opener.dataset.gotoStep) wizardGo(+opener.dataset.gotoStep);
+      opener.closest('.menu')?.querySelector('.menu-btn')?.blur();
+      return;
+    }
+    if (e.target.closest('[data-close-self]')) close(e.target.closest('[data-win]'));
+    if (e.target.closest('[data-close-all]')) wins.forEach(w => w.setAttribute('data-closed', '')), renderTasks(), history.replaceState(null, '', location.pathname);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const zoomed = $('.viewer-frame[aria-pressed="true"]');
+    if (zoomed) { zoomed.setAttribute('aria-pressed', 'false'); return; }
+    const top = topOpen();
+    if (top && top.id !== 'profile') close(top);
+  });
+  window.addEventListener('hashchange', () => open(location.hash.slice(1)));
+
+  /* ── menu bar extras ────────────────────────────── */
+  const screen = $('[data-screen]');
+  let wall = 0;
+  $('[data-wallpaper]').addEventListener('click', () => { wall = (wall + 1) % 3; screen.dataset.wall = wall; });
+  $('[data-tidy]').addEventListener('click', () => {
+    wins.filter(visible).sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0)).forEach((w, i) => {
+      w.style.left = 24 + i * 28 + 'px'; w.style.top = 16 + i * 28 + 'px';
     });
+  });
+  const clock = $('[data-clock]');
+  const tick = () => { const d = new Date(); clock.textContent = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  tick(); setInterval(tick, 20000);
+
+  // CRT power: collapse to a line, then show a dark screen; press again to switch on.
+  const crt = $('[data-crt]');
+  $$('[data-power]').forEach(b => b.addEventListener('click', () => {
+    if (crt.classList.contains('is-off')) {
+      crt.classList.remove('is-off'); restart(crt, 'is-booting');
+      setTimeout(() => crt.classList.remove('is-booting'), 420);
+    } else {
+      crt.classList.add('is-turning');
+      setTimeout(() => { crt.classList.remove('is-turning'); crt.classList.add('is-off'); }, reduced ? 0 : 330);
+    }
   }));
 
-  // Work detail: the slide projects (enlarges) on click; Esc puts it back.
-  document.querySelectorAll('[data-slide]').forEach(slide => {
-    const button = slide.querySelector('.slide-frame');
-    const set = on => { slide.classList.toggle('is-projected', on); button.setAttribute('aria-pressed', String(on)); };
-    button.addEventListener('click', () => set(!slide.classList.contains('is-projected')));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-  });
+  /* ── profile terminal ───────────────────────────── */
+  const term = $('[data-term]');
+  const caretLine = term.lastElementChild;
+  let typing = null;
+  $$('[data-cmd]').forEach(btn => btn.addEventListener('click', () => {
+    if (typing) { clearInterval(typing.id); typing.out.textContent = typing.text; typing = null; }
+    const cmd = document.createElement('p'); cmd.innerHTML = '<b>A:\\&gt;</b> '; cmd.append(btn.dataset.cmd);
+    const out = document.createElement('p'); out.className = 'term-out';
+    term.insertBefore(cmd, caretLine); term.insertBefore(out, caretLine);
+    const text = btn.dataset.out;
+    if (reduced) { out.textContent = text; term.scrollTop = term.scrollHeight; return; }
+    let i = 0;
+    typing = { out, text, id: setInterval(() => {
+      i = Math.min(text.length, i + 4); out.textContent = text.slice(0, i); term.scrollTop = term.scrollHeight;
+      if (i >= text.length) { clearInterval(typing.id); typing = null; }
+    }, 16) };
+  }));
+  const portrait = $('[data-portrait]');
+  portrait.addEventListener('click', () => portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true')));
 
-  // Work detail: index-card tabs.
-  document.querySelectorAll('[role="tablist"]').forEach(list => {
-    const tabs = [...list.querySelectorAll('[role="tab"]')];
+  /* ── works folder ───────────────────────────────── */
+  const files = $('[data-files]');
+  const head = $('.list-head');
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    files.classList.toggle('is-list', b.dataset.view === 'list');
+    head.classList.toggle('is-list', b.dataset.view === 'list');
+  }));
+  $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    $$('li', files).forEach(li => { const show = b.dataset.filter === 'all' || li.dataset.type === b.dataset.filter; li.hidden = !show; n += show; });
+    $('#works [data-count]').textContent = `${n} 項目 ・ アイコンを押すと開きます`;
+  }));
+
+  /* ── tabs ───────────────────────────────────────── */
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list);
     const select = tab => tabs.forEach(t => {
       const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.toggleAttribute('data-inactive', !on);
+      panel.toggleAttribute('data-off', !on);
       if (on) restart(panel, 'is-shown');
+      if (!on) panel.querySelectorAll('video').forEach(v => v.pause());
     });
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', e => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
-        const next = tabs[(i + d + tabs.length) % tabs.length];
-        next.focus(); select(next);
+        const next = tabs[(i + d + tabs.length) % tabs.length]; next.focus(); select(next);
       });
     });
   });
+  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
 
-  // Route: hovering or pressing a station shows its station sign.
-  const stops = document.querySelectorAll('[data-stop]');
-  const showStop = btn => stops.forEach(b => {
-    const on = b === btn;
-    if (on && b.getAttribute('aria-expanded') === 'true') return;
-    b.setAttribute('aria-expanded', String(on));
-    const sign = document.getElementById(b.getAttribute('aria-controls'));
-    sign.toggleAttribute('data-inactive', !on);
-    if (on) restart(sign, 'is-shown');
-  });
-  stops.forEach(btn => {
-    btn.addEventListener('click', () => showStop(btn));
-    btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showStop(btn); });
+  /* ── route wizard ───────────────────────────────── */
+  const wizard = $('[data-wizard]');
+  const pages = $$('.wz-page', wizard), stepItems = $$('.wz-steps li', wizard);
+  let step = 0;
+  function wizardGo(n) {
+    step = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((p, i) => { p.toggleAttribute('data-off', i !== step); if (i === step) restart(p, 'is-shown'); });
+    stepItems.forEach((li, i) => { li.classList.toggle('is-done', i < step); li.toggleAttribute('aria-current', i === step); if (i === step) li.setAttribute('aria-current', 'step'); });
+    $('[data-prev]', wizard).disabled = step === 0;
+    const next = $('[data-next]', wizard);
+    next.textContent = step === pages.length - 1 ? '完了' : '次へ >';
+    $('.wz-count', wizard).textContent = `${step + 1} / ${pages.length}`;
+  }
+  $('[data-prev]', wizard).addEventListener('click', () => wizardGo(step - 1));
+  $('[data-next]', wizard).addEventListener('click', () => (step === pages.length - 1 ? close($('#route')) : wizardGo(step + 1)));
+  $$('[data-step]', wizard).forEach(b => b.addEventListener('click', () => wizardGo(+b.dataset.step)));
+
+  /* ── contact form: open the mail app with the subject and body ── */
+  $('[data-mail]').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget;
+    const q = new URLSearchParams({ subject: f.subject.value, body: f.body.value }).toString().replace(/\+/g, '%20');
+    location.href = `${f.action}?${q}`;
   });
 
-  // Skills: the odometer rolls up when a tool row is hovered, focused or tapped.
-  document.querySelectorAll('.tool').forEach(row => {
-    const roll = () => row.querySelectorAll('[data-flap]').forEach(g => spinGroup(g, 0, 9));
-    row.addEventListener('pointerenter', roll);
-    row.addEventListener('focus', roll);
-    row.addEventListener('click', roll);
-  });
-
-  // Skills: press a station stamp onto each qualification card.
-  document.querySelectorAll('.stamp-card').forEach(card => card.addEventListener('click', () => {
-    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
-  }));
-
-  // Contact: pass the ticket through the gate to punch it.
-  const punch = document.querySelector('[data-punch]');
-  punch?.addEventListener('click', () => {
-    const ticket = document.querySelector('[data-ticket]');
-    const on = !ticket.classList.contains('is-punched');
-    ticket.classList.toggle('is-punched', on);
-    punch.setAttribute('aria-pressed', String(on));
-    punch.querySelector('.gate-text').textContent = on ? '入鋏済み。お通りください' : '切符を改札にとおす';
-  });
+  /* ── start: profile is open; a #hash opens that window ── */
+  $$('[data-win]:not([data-closed])').forEach(w => front(w, false));
+  const start = location.hash.slice(1);
+  if (start && document.getElementById(start)?.hasAttribute('data-win')) open(start, { animate: false });
+  renderTasks();
 })();
