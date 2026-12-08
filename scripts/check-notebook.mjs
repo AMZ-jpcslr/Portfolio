@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const dist = new URL('../dist/', import.meta.url);
 const notebookSource = new URL('../site/notebook/', import.meta.url);
 const kinds = ['mania', 'career', 'stream', 'voice', 'weather', 'moral', 'proxy', 'soccer'];
-const routes = ['/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
+const routes = ['/', '/works/', '/research/', '/contact/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
 const ids = new Map();
 const links = [];
 const pages = new Map();
@@ -49,9 +49,9 @@ for (const [page, target] of links) {
   checkedFiles.add(filename);
 }
 for (const kind of kinds) {
-  assert.ok(pages.get('/').includes(`id="work-${kind}" class="work-card" href="/projects/${kind}/"`), `Missing work card: ${kind}`);
+  assert.ok(pages.get('/works/').includes(`id="work-${kind}" class="work-card" href="/projects/${kind}/"`), `Missing work card: ${kind}`);
   const backLinks = [...pages.get(`/projects/${kind}/`).matchAll(/class="work-back" href="([^"]+)"/g)];
-  assert.deepEqual(backLinks.map(link => link[1]), Array(2).fill(`/#work-${kind}`), `Incorrect return destination for ${kind}`);
+  assert.deepEqual(backLinks.map(link => link[1]), Array(2).fill(`/works/#work-${kind}`), `Incorrect return destination for ${kind}`);
 }
 assert.doesNotMatch(pages.get('/'), /この夢に向けた一歩として/);
 for (const variant of ['pc', 'sp']) {

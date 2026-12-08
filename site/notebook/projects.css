@@ -7,7 +7,8 @@
 }
 .work-gallery { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); scroll-margin-top: 2rem; }
 .work-gallery-header { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: center; margin-bottom: clamp(1.2rem, 2.8vw, 2.2rem); border-top: 1px solid var(--line); padding-top: clamp(1.4rem, 3.5vw, 2.8rem); }
-.work-gallery-header h2 {
+.work-gallery:not(.work-gallery--preview) .work-gallery-header, .research-section .work-gallery-header { border-top: 0; padding-top: clamp(.6rem, 2vw, 1.4rem); }
+.work-gallery-header :is(h1, h2) {
   position: relative;
   width: fit-content;
   margin: 0;

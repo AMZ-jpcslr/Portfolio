@@ -1,9 +1,9 @@
-import { aboutTools, renderDuration, renderToolName } from './about.mjs';
 import { renderWorks } from './projects.mjs';
-import { renderResearch } from './research.mjs';
 import { renderOpening } from './opening.mjs';
 import { renderGearPair, renderGearRule } from './gears.mjs';
-import { renderHomeContact } from './contact.mjs';
+import { renderResearch } from './research.mjs';
+import { renderContactPage } from './contact.mjs';
+import { renderRoomIndex } from './rooms.mjs';
 
 const illustrations = '/assets/workshop';
 const message = [
@@ -65,32 +65,14 @@ function renderMessage() {
       ${renderGearRule()}
     </div>
     <div class="message-body">${message.map(p => '<p data-reveal>' + p + '</p>').join('')}</div>
-    <a class="works-guide" href="#works"><img src="${illustrations}/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <span><em>つくる、試す、直す。</em>作品一覧へ <b aria-hidden="true">↓</b></span>
-    </a>
   </section>`;
 }
 
-function renderAboutPreview() {
-  return `<section id="about" class="about-preview paper-width" aria-labelledby="about-title">
-    <div class="about-cover">
-      <div class="about-cover-heading"><h2 id="about-title" class="english-heading" lang="en">About Me</h2>${renderGearRule()}</div>
-      <div class="nameplate"><span class="nameplate-type" aria-hidden="true">Yoma<br>Kitaoka</span>
-        <span class="nameplate-jp">北岡 英磨<small>立命館大学 情報理工学部</small></span>
-        <img src="${illustrations}/guide.webp" alt="" width="920" height="885" loading="lazy">
-      </div>
-    </div>
-    <div class="about-info">
-      <h3>ツール使用歴</h3>
-      <ul class="tool-summary">${aboutTools.map(tool => `<li><div>${renderToolName(tool)}<small>${renderDuration(tool)}</small></div><i aria-hidden="true" style="--period:${100 * tool.months / 60}%"></i></li>`).join('')}</ul>
-      <h3>スキル</h3>
-      <ul class="skill-stamps"><li>画面設計</li><li>Bot開発</li><li>AI研究</li></ul>
-      <p>2005年生まれ、兵庫県出身です。小学3年生のとき、初めてプログラミングに触れました。昔から人助けが好きで、誰かの力になれるとうれしくなります。今は、技術を使って人の困りごとを解決する仕事に就くため、就職活動に取り組んでいます。</p>
-      <a class="chapter-link" href="/about/">経歴とスキルを見る <span aria-hidden="true">→</span></a>
-    </div>
-  </section>`;
-}
 
 export function renderHome() {
-  return renderOpening() + renderWelcome() + renderMessage() + renderWorks() + renderResearch() + renderAboutPreview() + renderHomeContact(renderGearRule());
+  return renderOpening() + renderWelcome() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
 }
+
+export const renderWorksPage = () => renderWorks();
+export const renderResearchPage = () => renderResearch();
+export const renderContact = () => renderContactPage(renderGearRule());

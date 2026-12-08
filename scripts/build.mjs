@@ -2,10 +2,11 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderAbout } from '../site/notebook/about.mjs';
-import { renderHome } from '../site/notebook/home.mjs';
+import { renderContact, renderHome, renderResearchPage, renderWorksPage } from '../site/notebook/home.mjs';
 import { projectList, renderProject } from '../site/notebook/projects.mjs';
 import { renderRetroPages } from '../site/retro/render.mjs';
 import { renderForgePages } from '../site/forge/render.mjs';
+import { renderRoomFooter } from '../site/notebook/rooms.mjs';
 
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -61,6 +62,9 @@ export async function buildSocialMetadata() {
   }
   const pages = [
     { path: '/', title: `北岡 英磨のポートフォリオ ｜ ${siteName}`, description: homeDescription, render: renderHome },
+    { path: '/works/', title: `作品一覧 ｜ ${siteName}`, description: '主要な4作品とその他の作品を、課題・担当・期間とあわせて紹介します。', render: renderWorksPage },
+    { path: '/research/', title: `研究 ｜ ${siteName}`, description: '正常な動きだけを学ぶ異常検知AI（PCRC）の研究。結果、考え方、実機での計測を紹介します。', render: renderResearchPage },
+    { path: '/contact/', title: `連絡先 ｜ ${siteName}`, description: '北岡 英磨への連絡先（メール・GitHub）です。', render: renderContact },
     { path: '/about/', title: `経歴とスキル ｜ ${siteName}`, description: '高校・大学・UBC交換留学・現在の4章から、北岡 英磨の歩みと制作に使っている技術、資格を紹介します。', render: renderAbout },
     ...projectList.map(project => ({
       path: project.path, title: `${project.title} ｜ ${siteName}`,
@@ -82,10 +86,13 @@ export async function buildSocialMetadata() {
     await writeFile(new URL('index.html', folder), page.html);
   }
   for (const page of pages) {
-    const body = await page.render();
+    let body = await page.render();
+    // Every page but the top ends with links to the other pages.
+    if (page.path !== '/') body += renderRoomFooter(page.path.startsWith('/projects/') ? '' : page.path);
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);
     let html = template.replace(meta, () => socialMetadata(origin, page)).replace(content, () => body);
-    if (page.path === '/about/') html = html.replace('<a href="/about/">About Me</a>', '<a href="/about/" aria-current="page">About Me</a>');
+    // Mark the navigation plate of the page being built.
+    html = html.replace(new RegExp(`(<a (?:class="[^"]*" )?href="${page.path}")>`), '$1 aria-current="page">');
     const folder = new URL('.' + page.path, output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), html.replace(/^[ \t]+(?=\r?$)/gm, ''));

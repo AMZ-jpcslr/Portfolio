@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="/notebook/style.css">
     <link rel="stylesheet" href="/notebook/icons.css">
     <link rel="stylesheet" href="/notebook/mechanism.css">
-    <script>try{if(localStorage.getItem('workshop-light')==='night')document.documentElement.dataset.workshop='night'}catch{}try{var c=sessionStorage.getItem('workshop-door');if(c){sessionStorage.removeItem('workshop-door');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('page-assembling')}}catch{}</script>
+    <link rel="stylesheet" href="/notebook/rooms.css">
+    <link rel="stylesheet" href="/notebook/materials.css">
+    <script>try{var o={'#works':'/works/','#research':'/research/','#about':'/about/','#contact':'/contact/'};if(location.pathname==='/'&&o[location.hash])location.replace(o[location.hash])}catch{}try{if(localStorage.getItem('workshop-light')==='night')document.documentElement.dataset.workshop='night'}catch{}try{var c=sessionStorage.getItem('workshop-door');if(c){sessionStorage.removeItem('workshop-door');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('page-assembling')}}catch{}</script>
     <script type="module" src="/notebook/interactions.js"></script>
   </head>
   <body>
@@ -22,10 +24,10 @@
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="AMZ-jpcslr ホーム"><img src="/notebook/workshop-mark.svg" width="34" height="34" alt=""><span class="wordmark-plate"><span class="wordmark-name" lang="en">AMZ-jpcslr</span><span class="wordmark-sub" lang="en" aria-hidden="true">PORTFOLIO</span></span></a>
       <nav class="site-nav" aria-label="サイト内">
-        <a href="/#works">作品</a>
-        <a href="/#research">研究</a>
+        <a href="/works/">作品</a>
+        <a href="/research/">研究</a>
         <a href="/about/">About Me</a>
-        <a class="nav-contact" href="/#contact">連絡先</a>
+        <a class="nav-contact" href="/contact/">連絡先</a>
         <a class="github-link" href="https://github.com/AMZ-jpcslr"><img src="/notebook/icons/github.svg" alt="" width="16" height="16">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>

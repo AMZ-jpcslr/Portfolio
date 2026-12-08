@@ -22,8 +22,8 @@ function pinCurrentPlate() {
     const target = new URL(link.href, location.href);
     if (target.origin !== location.origin) continue;
     if (target.pathname === path && !target.hash) link.setAttribute('aria-current', 'page');
-    // The works plate keeps its pin on the home page and on each work's own page.
-    else if (target.hash === '#works' && (path === '/' || path.startsWith('/projects/'))) link.dataset.current = '';
+    // The works plate keeps its pin on each work's own page.
+    else if (target.pathname === '/works/' && path.startsWith('/projects/')) link.dataset.current = '';
   }
 }
 

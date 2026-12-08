@@ -14,7 +14,7 @@ function openLegacyBookmark() {
 }
 
 function rememberWorkPosition() {
-  const gallery = document.getElementById('works');
+  const gallery = document.querySelector('.work-gallery');
   const key = 'notebook-work-position';
   try {
     const storage = window.sessionStorage;
@@ -22,7 +22,7 @@ function rememberWorkPosition() {
     if (!gallery) {
       // A direct visit should not inherit a position from an earlier visit.
       if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
-          (from?.origin !== location.origin || from.pathname !== '/')) storage.removeItem(key);
+          (from?.origin !== location.origin || !['/', '/works/'].includes(from.pathname))) storage.removeItem(key);
       return;
     }
     gallery.addEventListener('click', event => {
@@ -182,7 +182,25 @@ function animateNotebookEntries() {
   for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
 }
 
+// The header stays reachable: it tucks away while reading down and comes back on any scroll up.
+function followHeader() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  let last = scrollY, ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY);
+    header.classList.toggle('is-stuck', y > 4);
+    if (Math.abs(y - last) < 6) return;
+    header.classList.toggle('is-hidden', y > last && y > header.offsetHeight * 2);
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
 openLegacyBookmark();
+followHeader();
 rememberWorkPosition();
 trackReadingProgress();
 window.addEventListener('hashchange', openLegacyBookmark);

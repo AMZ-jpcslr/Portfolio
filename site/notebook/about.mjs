@@ -98,7 +98,7 @@ function renderTool(tool) {
 
 export function renderAbout() {
   return `<article class="bio-notebook" aria-labelledby="bio-title">
-    <a class="bio-back" href="/#about"><span aria-hidden="true">←</span> About Me に戻る</a>
+    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
     <header class="bio-header">
       <h1 id="bio-title">経歴とスキル</h1>
       <p>北岡 英磨 <span lang="en">/ Yoma Kitaoka</span></p>
@@ -126,6 +126,6 @@ export function renderAbout() {
       <ul class="bio-tools">${aboutTools.map(renderTool).join('')}</ul>
     </section>
     ${renderAboutContact()}
-    <a class="bio-back" href="/#about"><span aria-hidden="true">←</span> About Me に戻る</a>
+    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
   </article>`;
 }

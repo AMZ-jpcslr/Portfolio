@@ -123,13 +123,19 @@ function renderCard(project) {
     </div></a></li>`;
 }
 
-export function renderWorks() {
-  return `<section id="works" class="work-gallery" aria-labelledby="work-gallery-heading">
-    <header class="work-gallery-header"><h2 id="work-gallery-heading" lang="en">Works</h2><span>作品一覧</span>${renderGearRule()}</header>
-    <h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
-    <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>
-    <h3 class="work-group-title work-group-title--others">その他の作品</h3>
-    <ul class="work-grid work-grid--others">${projectList.filter(p => !p.featured).map(renderCard).join('')}</ul></section>`;
+// The works page lists every work; the home page shows only the featured four and links to the rest.
+export function renderWorks({ preview = false } = {}) {
+  const h = preview ? 'h2' : 'h1';
+  const featured = `<h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
+    <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>`;
+  const rest = preview
+    ? `<p class="work-more"><a class="chapter-link" href="/works/">その他の作品も見る <span aria-hidden="true">→</span></a></p>`
+    : `<h3 class="work-group-title work-group-title--others">その他の作品</h3>
+    <ul class="work-grid work-grid--others">${projectList.filter(p => !p.featured).map(renderCard).join('')}</ul>`;
+  return `<section id="${preview ? 'featured' : 'works'}" class="work-gallery${preview ? ' work-gallery--preview' : ''}" aria-labelledby="work-gallery-heading">
+    <header class="work-gallery-header"><${h} id="work-gallery-heading" lang="en">Works</${h}><span>作品一覧</span>${renderGearRule()}</header>
+    ${featured}
+    ${rest}</section>`;
 }
 
 function renderProjectImage(project) {
@@ -163,7 +169,7 @@ export function renderProject(kind) {
   if (!project) return '';
   const copy = narratives[kind];
   return `<article class="work-story work-story-${kind}">
-    <header class="work-story-head"><div class="work-story-nav"><a class="work-back" href="/#work-${kind}">← 作品一覧へ</a>${renderGearRule()}</div>
+    <header class="work-story-head"><div class="work-story-nav"><a class="work-back" href="/works/#work-${kind}">← 作品一覧へ</a>${renderGearRule()}</div>
       <p class="work-category">${esc(project.category)}</p><h1>${esc(project.title)}</h1>
       <p class="work-story-intro">${esc(kind === 'mania' ? '今出たら、何時の電車に乗れる？' : copy.summary)}</p>
       <dl class="work-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></header>
@@ -172,7 +178,7 @@ export function renderProject(kind) {
       <ul aria-label="使用技術">${project.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul></aside></div>
     <div class="work-notes">${renderNotes(project, copy)}${renderMedia(project)}</div>
     <nav class="work-links" aria-label="作品の関連リンク">
-      <a class="work-back" href="/#work-${kind}">← 作品一覧に戻る</a>
+      <a class="work-back" href="/works/#work-${kind}">← 作品一覧に戻る</a>
       ${project.live ? `<a href="${project.live}">公開アプリを開く ↗</a>` : ''}
       <a class="github-link" href="${project.repository}"><img src="/notebook/icons/github.svg" alt="" width="16" height="16">GitHubで作品を見る <span aria-hidden="true">↗</span></a></nav>
   </article>`;
