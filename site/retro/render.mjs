@@ -71,6 +71,13 @@ function tabs(id, items) {
     ${items.map(([key, label, html], i) => `<div class="tab-panel" role="tabpanel" id="${id}-${key}" aria-labelledby="${id}-tab-${key}"${i ? ' data-off' : ''}>${html}</div>`).join('')}`;
 }
 
+/* 開発で大事にしていること: wording approved by the author on 2026-12-08. Evidence comes from narratives / research data. */
+const principles = [
+  ['使う人の場面から考える', '誰のどんな場面で役立つのかを、自分の感覚ではなく利用者の話から確かめます。', 'まにあう。20人近くに使ってもらう中で「経路検索アプリで足りる」という声を聞き、つくる前提から見直しました。'],
+  ['良い数字が出ても、実際に通用するかを疑う', '一つの指標だけで判断せず、条件を変えて確かめます。', '異常検知AIの研究（PCRC）。ROC-AUCは0.997と高いままでも、別の負荷の正常データの約86％を異常と判定していました。学習条件を見直し、誤検知を約1％まで下げました。'],
+  ['つくったら、動かし続ける', '失敗や「分からない」状態も想定して、使われ続ける仕組みにします。', 'Shindo Botでは、情報を取得できないときに「警報なし」と表示しないようにしています。Inspection Proxyは家族の会社で運用し、検出結果をログで確かめられるようにしました。'],
+];
+
 /* ── one line per work for the readme: a figure and an outcome ──
    Figures and phrases are shortened from narratives[kind].audience / impact; nothing new is claimed. */
 const highlights = [
@@ -305,7 +312,7 @@ function readmeWindow() {
               <p class="q-actions"><a class="btn btn--primary" href="mailto:${contactEmail}">メールで連絡する</a><a class="btn" href="${githubUrl}" rel="noopener">GitHub ↗</a></p>
             </div>
           </header>
-          <section class="q-motto" aria-labelledby="q-motto-title"><h2 id="q-motto-title">私の考え方</h2><p>${message[2]}</p></section>
+          <section class="q-motto" aria-labelledby="q-motto-title"><h2 id="q-motto-title">開発で大事にしていること</h2><ol class="q-principles">${principles.map(([t, d, proof]) => `<li><h3>${t}</h3><p>${d}</p><p class="q-proof"><em>根拠</em>${proof}</p></li>`).join('')}</ol></section>
           <section id="q-works" aria-labelledby="q-works-title"><h2 class="q-h" id="q-works-title">主要な作品<small>まず見てほしい4作品</small></h2>${featured}</section>
           ${researchBlock}
           <section id="q-others" aria-labelledby="q-others-title"><h2 class="q-h" id="q-others-title">その他の作品</h2><ul class="q-others">${others}</ul></section>

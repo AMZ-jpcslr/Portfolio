@@ -88,3 +88,11 @@
 }
 .q-thumb--chart img { aspect-ratio: auto; object-fit: contain; }
 @media (min-width: 761px) and (max-width: 1100px) { .win--readme { --w: min(940px, calc(100% - 150px)); } }
+.q-principles { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: pr; }
+.q-principles li { counter-increment: pr; padding: 8px 10px 10px; background: #fff; border: 1px solid var(--win-lo); }
+.q-principles h3 { margin: 0 0 4px; font-size: 1rem; line-height: 1.45; }
+.q-principles h3::before { content: counter(pr) ". "; color: var(--accent); font-family: var(--px); }
+.q-principles p { margin: 0; font-size: .86rem; line-height: 1.7; }
+.q-principles .q-proof { margin-top: 6px; color: #444; font-size: .8rem; }
+.q-proof em { font-style: normal; font: .72rem var(--px); padding: 1px 6px; margin-right: 6px; background: #8fd59a; color: #161714; }
+@media (max-width: 900px) { .q-principles { grid-template-columns: 1fr; } }
