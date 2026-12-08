@@ -14,12 +14,15 @@ const icons = {
   research: icon(`<path class="fill" d="M7.7 14.4h8.6l2.7 4.6a1 1 0 0 1-.9 1.5H5.9a1 1 0 0 1-.9-1.5z"/><path d="M9.3 3.5h5.4M10.3 3.5v6.2L5 19a1 1 0 0 0 .9 1.5h12.2a1 1 0 0 0 .9-1.5l-5.3-9.3V3.5"/>${fine('M7.7 14.4h8.6M8.8 18.1l1.5-1.5 1.5 1.5 1.7-2.1 1.7 2.1M12.6 11.6h.01M11.3 8.4h.01')}`),
   // A portrait locket hanging from its ring.
   about: icon(`<circle class="fill" cx="12" cy="13.2" r="7.3"/><circle cx="12" cy="13.2" r="7.3"/><circle cx="12" cy="11.3" r="2.3"/><path d="M8 18.2c.8-2 2.3-3 4-3s3.2 1 4 3"/>${fine('M12 5.9V4.6M12 4.6a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z')}`),
+  // An open notebook with a pencil: the page of thinking.
+  thinking: icon(`<path class="fill" d="M4 6.2c2.6-.9 5.2-.6 8 .9 2.8-1.5 5.4-1.8 8-.9v12c-2.6-.9-5.2-.6-8 .9-2.8-1.5-5.4-1.8-8-.9z"/><path d="M4 6.2c2.6-.9 5.2-.6 8 .9 2.8-1.5 5.4-1.8 8-.9v12c-2.6-.9-5.2-.6-8 .9-2.8-1.5-5.4-1.8-8-.9zM12 7.1v12"/>${fine('M6.2 9.6c1.4-.3 2.8-.2 4 .4M6.2 12.4c1.4-.3 2.8-.2 4 .4M13.8 10c1.2-.6 2.6-.7 4-.4M13.8 12.8c1.2-.6 2.6-.7 4-.4')}`),
   // A sealed envelope.
   contact: icon(`<rect class="fill" x="3" y="5.5" width="18" height="13" rx="1.5"/><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.6 6.4 8.4 6.6 8.4-6.6"/>${fine('M3.7 17.8l5.4-5M20.3 17.8l-5.4-5')}<circle class="seal" cx="12" cy="13.4" r="2.2"/>`),
 };
 
 export const rooms = [
   { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・読む順番・メッセージ' },
+  { path: '/thinking/', key: 'thinking', label: '考え方', en: 'Thinking', note: '大事にしていることと学んだこと' },
   { path: '/works/', key: 'works', label: '作品', en: 'Works', note: '主要4作品とその他の作品' },
   { path: '/research/', key: 'research', label: '研究', en: 'Research', note: '異常検知AI（PCRC）' },
   { path: '/about/', key: 'about', label: '経歴とスキル', en: 'About Me', note: '歩み・得意なこと・資格' },
@@ -33,9 +36,9 @@ const card = room => `<li><a class="room-card" href="${room.path}">
     </a></li>`;
 
 // The suggested reading order for a busy reader. The top page lists it; every other page ends with its next step.
-// The top page holds two steps (strengths, then principles), so later pages are numbered from 3.
 export const readingRoute = [
-  { path: '/', label: 'トップ', what: '強み・取り組みのハイライト・開発で大事にしていること' },
+  { path: '/', label: 'トップ', what: '強み・取り組みのハイライト' },
+  { path: '/thinking/', label: '考え方', what: '開発で大事にしていることと、作品や研究から学んだこと' },
   { path: '/projects/mania/', label: '主要作品「まにあう」', what: '利用者の声を聞いて画面を見直した交通アプリ' },
   { path: '/research/', label: '大学の研究', what: '正常な動きだけを学ぶ異常検知AI' },
   { path: '/works/', label: 'ほかの作品', what: '主要4作品とその他の作品' },
@@ -45,7 +48,7 @@ export const readingRoute = [
 
 function nextStep(path) {
   const index = readingRoute.findIndex(step => step.path === path);
-  if (index >= 0) return readingRoute[index + 1] ? { ...readingRoute[index + 1], step: index + 3 } : null;
+  if (index >= 0) return readingRoute[index + 1] ? { ...readingRoute[index + 1], step: index + 2 } : null;
   // Any other work page leads back to the list of works.
   if (path.startsWith('/projects/')) return { path: '/works/', label: '作品一覧', what: 'ほかの作品も見る' };
   return null;
@@ -54,7 +57,7 @@ function nextStep(path) {
 function renderNext(path) {
   const next = nextStep(path);
   if (!next) return '';
-  const order = next.step ? `<span class="next-step-order">読む順番 ${next.step} / ${readingRoute.length + 1}</span>` : '';
+  const order = next.step ? `<span class="next-step-order">読む順番 ${next.step} / ${readingRoute.length}</span>` : '';
   return `<a class="next-step" href="${next.path}">${order}<span class="next-step-label">次に読むページ</span>
       <strong>${next.label}</strong><small>${next.what}</small><span class="next-step-arrow" aria-hidden="true">→</span></a>`;
 }

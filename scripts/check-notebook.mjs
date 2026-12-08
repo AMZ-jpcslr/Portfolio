@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const dist = new URL('../dist/', import.meta.url);
 const notebookSource = new URL('../site/notebook/', import.meta.url);
 const kinds = ['mania', 'career', 'stream', 'voice', 'weather', 'moral', 'proxy', 'soccer'];
-const routes = ['/', '/works/', '/research/', '/contact/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
+const routes = ['/', '/thinking/', '/works/', '/research/', '/contact/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
 const ids = new Map();
 const links = [];
 const pages = new Map();

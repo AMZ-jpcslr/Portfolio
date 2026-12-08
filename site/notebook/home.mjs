@@ -3,13 +3,9 @@ import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
 import { renderRoomIndex, readingRoute } from './rooms.mjs';
+import { principles, message } from './thinking.mjs';
 
 const illustrations = '/assets/workshop';
-const message = [
-  '「社会の役に立ってから死ぬ」。これは、私が大切にしている人生の抱負です。自分がつくったもので誰かの困りごとを減らす。その小さな貢献を、積み重ねていきたいです。',
-  '私の夢は、2112年にドラえもんをつくることです。世界中の「のび太」を助けたい。困ったときや、一人ではうまくいかないときに、その人に寄り添い、挑戦を支えられる存在を技術で実現したいと考えています。',
-  '私は、つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめ、異なる専門性を持つ方々と協力しながら、使われ続けるプロダクトに育てていきたいです。',
-];
 
 // Three short stories on the top page: which work, what happened, and what changed.
 // Figures only appear inside the sentences, verbatim from site/data (author-narratives.js, research.js).
@@ -66,19 +62,10 @@ function renderWelcome() {
   </section>`;
 }
 
-// 開発で大事にしていること: wording approved by the author on 2026-12-08 (same as YOMA-OS and FORGE).
-const principles = [
-  ['使う人の場面から考える', '誰のどんな場面で役立つのかを、自分の感覚ではなく利用者の話から確かめます。', 'まにあう。20人近くに使ってもらう中で「経路検索アプリで足りる」という声を聞き、つくる前提から見直しました。', '/projects/mania/'],
-  ['良い数字が出ても、実際に通用するかを疑う', '一つの指標だけで判断せず、条件を変えて確かめます。', '異常検知AIの研究（PCRC）。ROC-AUCは0.997と高いままでも、別の負荷の正常データの約86％を異常と判定していました。学習条件を見直し、誤検知を約1％まで下げました。', '/research/'],
-  ['つくったら、動かし続ける', '失敗や「分からない」状態も想定して、使われ続ける仕組みにします。', 'Shindo Botでは、情報を取得できないときに「警報なし」と表示しないようにしています。Inspection Proxyは家族の会社で運用し、検出結果をログで確かめられるようにしました。', '/projects/weather/'],
-  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', '', ''],
-];
-
-// For a reader short on time: what to read first, and in which order. Steps 1 and 2 are on this page.
+// For a reader short on time: what to read first, and in which order. Step 1 is this page.
 const guide = [
   { href: '#welcome-title', label: '強みと取り組みのハイライト', what: 'どんな人で、何をしてきたか', where: 'このページ' },
-  { href: '#principles', label: '開発で大事にしていること', what: '4つの考え方と、その根拠になった作品', where: 'このページ' },
-  ...readingRoute.slice(1, 3).map(step => ({ href: step.path, label: step.label, what: step.what, where: '別のページ' })),
+  ...readingRoute.slice(1, 4).map(step => ({ href: step.path, label: step.label, what: step.what, where: '別のページ' })),
 ];
 
 function renderGuide() {
@@ -96,6 +83,7 @@ function renderGuide() {
   </section>`;
 }
 
+// A short version of the principles; the full text and evidence live on /thinking/.
 function renderPrinciples() {
   return `<section id="principles" class="principles paper-width" aria-labelledby="principles-title" tabindex="-1">
     <div class="message-heading">
@@ -103,10 +91,11 @@ function renderPrinciples() {
       <h2 class="ink-heading" id="principles-title">開発で大事にしていること</h2>
       ${renderGearRule()}
     </div>
-    <ol class="principle-list">${principles.map(([title, text, proof, href], index) => `<li>
+    <ol class="principle-list principle-list--short">${principles.map(([title, text], index) => `<li>
       <span class="principle-no" aria-hidden="true">${index + 1}</span>
-      <div><h3>${title}</h3><p>${text}</p>${proof ? `<p class="principle-proof"><span>根拠になった取り組み</span>${proof} <a href="${href}">詳しく見る →</a></p>` : ''}</div>
+      <div><h3>${title}</h3><p>${text}</p></div>
     </li>`).join('')}</ol>
+    <p class="principles-more"><a href="/thinking/">根拠になった作品や、学んだことは「考え方」のページへ →</a></p>
   </section>`;
 }
 

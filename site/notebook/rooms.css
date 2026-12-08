@@ -162,3 +162,34 @@ main#main:has(> .welcome:first-child) { padding-top: 0; }
 @media (max-width: 520px) {
   .reading-steps { grid-template-columns: 1fr; gap: .5rem; }
 }
+
+/* ---------- 考え方 page ---------- */
+.principle-list--short { gap: .4rem 1.6rem; }
+.principle-list--short li { padding-top: .8rem; }
+.principles-more { margin: 1.2rem 0 0; font-size: .92rem; }
+.principles-more a { color: var(--green); font-weight: 700; }
+.thinking { padding-block: clamp(.6rem, 2vw, 1.4rem) clamp(2rem, 5vw, 3rem); }
+.thinking .work-gallery-header { border-top: 0; padding-top: clamp(.6rem, 2vw, 1.4rem); margin-bottom: .8rem; }
+.thinking-lead { margin: 0 0 1rem; font-size: 1rem; line-height: 1.8; }
+.thinking-index { margin-bottom: .5rem; }
+.thinking-section { padding-top: clamp(1.6rem, 4vw, 2.6rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.thinking-section > h2 { margin: 0 0 .4rem; font: 500 clamp(1.35rem, 2.4vw, 1.8rem)/1.45 var(--hand); color: var(--green); }
+.lesson-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.lesson-list li { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; background: #fbf7ec; border: 1px solid var(--line); border-top: 3px solid var(--brass, #b48c52); border-radius: .25rem; }
+.lesson-work { margin: 0; font-size: .82rem; font-weight: 700; color: var(--rust); }
+.lesson-work span { margin-left: .6rem; font-weight: 400; color: #6b625a; }
+.lesson-list h3 { margin: 0; font: 700 1.05rem/1.5 var(--hand); color: var(--green); }
+.lesson-list p:not(.lesson-work) { margin: 0; font-size: .9rem; line-height: 1.8; }
+.lesson-list a { margin-top: auto; padding-top: .3rem; font-size: .84rem; color: var(--green); }
+.vision-list { margin: 1rem 0 0; display: grid; gap: 1rem; }
+.vision-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.vision-list dt { font: 700 1rem/1.6 var(--hand); color: var(--green); }
+.vision-list dd { margin: 0; line-height: 1.9; }
+:root[data-workshop="night"] .lesson-list li { background: #312a25; }
+@media (max-width: 700px) {
+  .lesson-list { grid-template-columns: 1fr; }
+  .vision-list div { grid-template-columns: 1fr; gap: .3rem; }
+}
+
+/* The header paper bleeds to the window edges; never let that bleed scroll sideways. */
+html, body { overflow-x: clip; }
