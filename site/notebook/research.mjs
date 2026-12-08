@@ -16,7 +16,7 @@ export function renderResearch() {
       <div>
         <p class="research-category">${r.category}</p>
         <h3>${r.title}<small>（${r.short}）</small></h3>
-        <dl class="work-spec"><div><dt>所属</dt><dd>${r.lab}</dd></div><div><dt>期間</dt><dd>${r.period}</dd></div><div><dt>技術</dt><dd>${r.tags.join(' / ')}</dd></div></dl>
+        <dl class="work-spec"><div><dt>所属</dt><dd>${r.lab}</dd></div><div><dt>期間</dt><dd>${r.period}</dd></div><div><dt>人数</dt><dd>${r.team}</dd></div><div><dt>担当</dt><dd>${r.role}</dd></div><div><dt>指導</dt><dd>${r.advisors}</dd></div><div><dt>技術</dt><dd>${r.tags.join(' / ')}</dd></div></dl>
         <p class="research-lead">${r.lead}</p>
         <p>${r.summary}</p>
       </div>

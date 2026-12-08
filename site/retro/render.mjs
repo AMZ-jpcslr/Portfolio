@@ -195,7 +195,7 @@ function researchWindow() {
       ${chart(early)}
       <div class="ov-text">
         <p class="ov-meta"><span class="chip" style="--c:#d7b7ea">研究</span><span>${r.lab}</span><span>進行中</span></p>
-        <dl class="ov-spec"><div><dt>期間</dt><dd>${r.period}</dd></div><div><dt>所属</dt><dd>${r.lab}</dd></div></dl>
+        <dl class="ov-spec"><div><dt>期間</dt><dd>${r.period}</dd></div><div><dt>所属</dt><dd>${r.lab}</dd></div><div><dt>人数</dt><dd>${r.team}</dd></div><div><dt>担当</dt><dd>${r.role}</dd></div><div><dt>指導</dt><dd>${r.advisors}</dd></div></dl>
         <p class="ov-summary">${esc(r.lead)}</p>
         <p>${esc(r.summary)}</p>
         <p class="ov-tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
@@ -281,7 +281,7 @@ function readmeWindow() {
               <div class="q-work-body">
                 <p class="q-cat"><span class="q-no">LAB</span>${esc(rs.category)}</p>
                 <h3>${esc(rs.title)}（${rs.short}）</h3>
-                <dl class="q-spec"><div><dt>期間</dt><dd>${rs.period}</dd></div><div><dt>所属</dt><dd>${rs.lab}</dd></div></dl>
+                <dl class="q-spec"><div><dt>期間</dt><dd>${rs.period}</dd></div><div><dt>所属</dt><dd>${rs.lab}</dd></div><div><dt>人数</dt><dd>${rs.team}</dd></div><div><dt>担当</dt><dd>${rs.role}</dd></div><div><dt>指導</dt><dd>${rs.advisors}</dd></div></dl>
                 ${rs.results.map(x => `<p class="q-result"><b class="q-fig">${esc(x.fig)}</b><span>${esc(x.line)}</span></p>`).join('')}
                 <p class="q-summary">${esc(rs.lead)}</p>
                 <p class="q-think"><em>考え方</em>${esc(rs.thinkingTitle)}</p>
