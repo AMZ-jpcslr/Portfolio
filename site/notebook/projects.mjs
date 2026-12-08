@@ -149,8 +149,17 @@ function renderProjectImage(project) {
 // Case study in four steps: 課題と背景 → 優先順位の判断 → 設計と改善 → 検証結果と学び.
 // Every sentence comes from author-narratives.js / case-insights.js (or the approved まにあう text above).
 // A step with no recorded facts is left out rather than filled in; Before/After images appear only when supplied.
+// priority: the author's own answers (2026-12-08) on what came first and what was postponed or left out.
+// beforeAfter: { before: {src, alt, caption}, after: {...} } once the author provides them.
 const caseExtras = {
-  // before/after: { before: {src, alt, caption}, after: {...} } once the author provides them.
+  weather: { priority: {
+    first: '地震情報を取得して、Botがテキストで送ってくるだけのプロトタイプから作りました。',
+    cut: '地図の表示は後回しにしました。', cutReason: '一番仕様が複雑になりそうだったためです。' } },
+  soccer: { priority: {
+    first: '既存のSSL用ソフトウェアをベースにした、簡単なシミュレーションソフトから作りました。',
+    cut: 'ほかのチームとの対戦機能は作りませんでした。', cutReason: '一番大事なのは、自分たちのチームの動きを検証することだったためです。' } },
+  proxy: { priority: {
+    first: 'まず、SSLを使った通信を取得する部分をプロトタイプとして作りました。' } },
 };
 
 function renderNotes(project, copy) {
@@ -160,9 +169,14 @@ function renderNotes(project, copy) {
   const steps = [];
   steps.push(['課題と背景', 'どんな人の、どんな場面の困りごとから始まったか',
     p(mania ? maniaText[0] : copy.trigger) + p(mania ? '' : copy.purpose) + (copy.audience && !copy.impact?.startsWith(copy.audience) ? `<p class="case-who"><span>使っている人</span>${esc(copy.audience)}</p>` : '')]);
+  const priority = caseExtras[project.kind]?.priority;
   if (insight.decision) {
     steps.push(['優先順位の判断', 'なぜここから作ったか',
       `<p class="case-choice"><span>決めたこと</span>${esc(insight.decision.choice)}</p>` + p(insight.decision.reason)]);
+  } else if (priority) {
+    steps.push(['優先順位の判断', '何から作り、何を後回しにしたか',
+      `<p class="case-choice"><span>最初に作ったもの</span>${esc(priority.first)}</p>` +
+      (priority.cut ? `<p class="case-cut"><span>後回しにした・作らなかったもの</span><strong>${esc(priority.cut)}</strong>${esc(priority.cutReason || '')}</p>` : '')]);
   }
   const process = insight.process ? `<ol class="case-process">${insight.process.map(step => `<li><strong>${esc(step.title)}</strong><span>${esc(step.body)}</span></li>`).join('')}</ol>` : '';
   const flow = copy.flow ? `<p class="case-flow" aria-label="使う流れ">${copy.flow.map(step => `<span>${esc(step)}</span>`).join('<b aria-hidden="true">→</b>')}</p>` : '';

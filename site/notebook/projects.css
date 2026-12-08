@@ -184,3 +184,6 @@
 :root[data-workshop="night"] :is(.case-choice, .case-flow span) { background: #312a25; }
 :root[data-workshop="night"] .case-lesson { background: #26302a; }
 :root[data-workshop="night"] :is(.case-question, .case-limits) { color: #cfc5b6; }
+.case-cut { padding: .6rem .9rem; border: 1px dashed var(--line, #c9c0aa); }
+.case-cut span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--rust, #985333); }
+.case-cut strong { display: block; }
