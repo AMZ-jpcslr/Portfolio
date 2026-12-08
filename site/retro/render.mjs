@@ -271,7 +271,15 @@ function readmeWindow() {
     return `<li><a href="#work-${p.kind}" data-open="work-${p.kind}"><span class="q-other-head"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small></span>
         <span class="q-other-line">${esc(h.line || p.summary)}</span>${spec(p)}</a></li>`;
   }).join('');
-  const route = chapters.map(ch => `<li><span class="q-period">${ch.period}</span><span>${ch.title}</span></li>`).join('');
+  // 経歴として一行ずつ。事実は chapters の本文からのみ。
+  const career = [
+    ['2021年4月', '須磨学園高等学校に入学。授業の外で個人開発を続け、学校のシステムの電子化にも挑戦'],
+    ['2024年3月', '須磨学園高等学校を卒業'],
+    ['2024年4月', '立命館大学 情報理工学部に入学。ロボットサッカーの団体でRoboCup SSLに取り組む'],
+    ['2025年9月', 'カナダのブリティッシュコロンビア大学（UBC）に留学（〜2026年4月）。社会学と経営学を学び、現地のビジネスプランコンテストに挑戦'],
+    ['現在', 'MxD研究室に所属し、AIを使った異常検知を研究。就職活動中'],
+  ];
+  const route = career.map(([when, what]) => `<li><span class="q-period">${when}</span><span>${what}</span></li>`).join('');
   const skillItems = skills.map(sk => `<li><h4>${sk.title}</h4><p class="q-mono">${sk.tech}</p></li>`).join('');
   const quals = qualifications.map(([name, value]) => `<li>${name}<b>${value}</b></li>`).join('');
   const rs = research;
@@ -304,7 +312,7 @@ function readmeWindow() {
           ${researchBlock}
           <section id="q-others" aria-labelledby="q-others-title"><h2 class="q-h" id="q-others-title">その他の作品</h2><ul class="q-others">${others}</ul></section>
           <div class="q-cols">
-            <section id="q-route" aria-labelledby="q-route-title"><h2 class="q-h" id="q-route-title">歩み</h2><ol class="q-route">${route}</ol></section>
+            <section id="q-route" aria-labelledby="q-route-title"><h2 class="q-h" id="q-route-title">経歴</h2><ol class="q-route">${route}</ol></section>
             <section id="q-skills" aria-labelledby="q-skills-title"><h2 class="q-h" id="q-skills-title">得意分野と資格</h2><ul class="q-skills">${skillItems}</ul><ul class="q-quals">${quals}</ul></section>
           </div>
           <section id="q-contact" class="q-contact" aria-labelledby="q-contact-title"><h2 class="q-h" id="q-contact-title">連絡先</h2>
