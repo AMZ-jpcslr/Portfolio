@@ -19,14 +19,14 @@ a { color: var(--title); }
 :focus-visible { outline: 2px dashed #ffd56b; outline-offset: 2px; }
 
 /* ── the computer ───────────────────────────────────── */
-.room { min-height: 100vh; display: grid; place-items: center; padding: 26px 18px 40px; position: relative; }
+.room { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 14px 18px 30px; position: relative; }
 .room::after { content: ""; position: fixed; inset: auto 0 0; height: 16vh; z-index: -1; background: linear-gradient(#6b4f37, #4a3524); box-shadow: 0 -2px 0 #7f6146; }
 .crt { position: relative; width: min(1280px, 100%); padding: 30px 34px 0; border-radius: 26px 26px 30px 30px;
   background: linear-gradient(160deg, var(--beige-hi), var(--beige) 45%, var(--beige-lo));
   box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), inset 0 -6px 0 rgb(0 0 0 / .12), 0 30px 50px rgb(0 0 0 / .5); }
-.crt::after { content: ""; position: absolute; left: 50%; bottom: -40px; width: 320px; height: 40px; margin-left: -160px; z-index: -1; border-radius: 0 0 20px 20px; background: linear-gradient(var(--beige-lo), #8e856d); }
+.crt::after { content: ""; position: absolute; left: 50%; bottom: -28px; width: 320px; height: 28px; margin-left: -160px; z-index: -1; border-radius: 0 0 20px 20px; background: linear-gradient(var(--beige-lo), #8e856d); }
 .screen-shell { padding: 16px; border-radius: 20px; background: #24221d; box-shadow: inset 0 0 0 3px #181713, inset 0 6px 14px #000; }
-.screen { position: relative; height: clamp(560px, 80vh, 820px); overflow: hidden; border-radius: 16px / 22px; background-color: var(--desk);
+.screen { position: relative; height: clamp(440px, calc(100vh - 180px), 860px); height: clamp(440px, calc(100dvh - 180px), 860px); overflow: hidden; border-radius: 16px / 22px; background-color: var(--desk);
   background-image: radial-gradient(circle, rgb(255 255 255 / .07) 1px, transparent 1.3px); background-size: 4px 4px; }
 .screen[data-wall="1"] { background-color: #6b3f5e; background-image: linear-gradient(45deg, rgb(0 0 0 / .12) 25%, transparent 25% 75%, rgb(0 0 0 / .12) 75%), linear-gradient(45deg, rgb(0 0 0 / .12) 25%, transparent 25% 75%, rgb(0 0 0 / .12) 75%); background-size: 8px 8px; background-position: 0 0, 4px 4px; }
 .screen[data-wall="2"] { background-color: #3c4f2c; background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / .05) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 2px, transparent 2px 6px); background-size: auto; }
@@ -267,7 +267,9 @@ a { color: var(--title); }
 
 /* ── taskbar ────────────────────────────────────────── */
 .taskbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 40; height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: var(--win); border-top: 2px solid var(--ink); font: .8rem var(--px); }
-.tb-os { flex: none; padding: 2px 10px; background: var(--ink); color: var(--win-hi); }
+.tb-os { flex: none; display: flex; align-items: center; gap: 6px; padding: 2px 10px; border: 0; background: var(--ink); color: var(--win-hi); cursor: pointer; font: inherit; }
+.tb-os .logo { width: 14px; height: 14px; }
+.tb-os:hover { background: var(--title); }
 .tasks { flex: 1 1 auto; display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .task { flex: none; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; border: 2px solid var(--ink); background: var(--win-hi); cursor: pointer; font: inherit; box-shadow: inset -2px -2px 0 var(--win-lo); }
 .task[aria-pressed="true"] { background: #fff; box-shadow: inset 2px 2px 0 var(--win-lo); }
@@ -315,6 +317,105 @@ html:not(.js) .term-keys { display: none; }
   .meters li { grid-template-columns: 7em 1fr 3.8em; }
   .certs { grid-template-columns: 1fr; }
   .tb-hint { display: none; }
+}
+
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.widget { display: none; }
+
+/* ── boot / welcome screen ──────────────────────────── */
+.boot { position: absolute; inset: 0; z-index: 65; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 40%, #16302f, #070b0a 75%); color: #b6f5a6; cursor: pointer; transition: opacity .25s; }
+.boot[hidden] { display: none; }
+.boot.is-leaving { opacity: 0; pointer-events: none; }
+.boot-inner { display: grid; justify-items: center; gap: 14px; text-align: center; max-width: 640px; cursor: default; }
+.boot-log { justify-self: stretch; font: .82rem/1.7 var(--px); color: #6fbf7d; text-align: left; }
+.boot-log p { margin: 0; opacity: 0; animation: boot-line .01s linear forwards; }
+.boot-log p:nth-child(2) { animation-delay: .18s; } .boot-log p:nth-child(3) { animation-delay: .36s; } .boot-log p:nth-child(4) { animation-delay: .54s; }
+@keyframes boot-line { to { opacity: 1; } }
+.boot-title { margin: 6px 0 0; font: clamp(1.6rem, 5.4vw, 3.2rem)/1.25 var(--px); color: #eaffe4; text-shadow: 0 0 10px rgb(120 255 150 / .55), 0 0 2px #fff; }
+.boot-title span { display: inline-block; }
+.boot-title span:first-child { font-size: .55em; color: #9fe0a8; display: block; }
+.boot-title span:last-child { animation: boot-glow .7s steps(6) .7s both; }
+@keyframes boot-glow { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.boot-sub { margin: 0; font-size: .9rem; color: #8fd59a; }
+.boot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.boot .btn { font-size: 1rem; padding: 8px 20px; }
+.boot-hint { margin: 0; font: .76rem var(--px); color: #4f8a5a; }
+.boot-hint::after { content: "_"; animation: blink 1s steps(1) infinite; }
+
+/* ── tutorial coach marks ───────────────────────────── */
+.coach { position: absolute; inset: 0; z-index: 62; pointer-events: none; }
+.coach[hidden] { display: none; }
+.coach-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 3px dashed #ffd56b; border-radius: 6px; box-shadow: 0 0 0 9999px rgb(0 0 0 / .58); transition: transform .25s steps(5), width .25s steps(5), height .25s steps(5); }
+.coach-card { position: absolute; width: min(340px, calc(100% - 24px)); padding: 14px 16px 12px; pointer-events: auto; background: var(--win-hi); border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgb(0 0 0 / .5); transition: transform .25s steps(5); left: 0; top: 0; }
+.coach-step { margin: 0; font: .74rem var(--px); color: var(--accent); }
+.coach-title { margin: 2px 0 6px; font: 400 1.05rem var(--px); }
+.coach-text { margin: 0 0 12px; font-size: .88rem; line-height: 1.7; }
+.coach-actions { display: flex; align-items: center; gap: 6px; }
+.coach-actions .btn { padding: 3px 12px; font-size: .82rem; }
+.coach-gap { flex: 1; }
+.menu.open .menu-btn { background: var(--ink); color: var(--win-hi); }
+.menu.open .menu-list { display: block; }
+
+/* ── tablets and small laptops ──────────────────────── */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .crt { padding: 18px 20px 0; border-radius: 20px; }
+  .screen-shell { padding: 10px; }
+  .bezel-bottom { height: 50px; }
+  .vents { display: none; }
+  .screen { height: clamp(440px, calc(100dvh - 140px), 860px); }
+  .dicon { width: 84px; }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .room { padding-top: 6px; padding-bottom: 6px; }
+  .crt::after { display: none; }
+  .crt { padding-top: 12px; }
+  .bezel-bottom { height: 40px; }
+  .screen { height: max(420px, calc(100dvh - 98px)); }
+  .dicons { gap: 0; }
+}
+
+/* ── phones: bigger targets, full-screen fit ────────── */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .crt { background: #24221d; }
+  .bezel-bottom { display: none; }
+  .screen { height: 100vh; height: 100dvh; min-height: 0; }
+  .menubar { height: 42px; line-height: 42px; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
+  .menu-btn { padding: 0 10px; }
+  .menu-list { position: fixed; left: 8px; right: 8px; top: calc(44px + env(safe-area-inset-top)); min-width: 0; }
+  .menu-list a, .menu-list button { padding: 11px 16px; font-size: 1rem; }
+  .menubar-clock { font-size: .78rem; }
+  .windows { inset: calc(44px + env(safe-area-inset-top)) 0 calc(54px + env(safe-area-inset-bottom)); }
+  .taskbar { height: calc(54px + env(safe-area-inset-bottom)); padding: 0 6px env(safe-area-inset-bottom); gap: 6px; }
+  .tb-os { height: 40px; padding: 0 12px; }
+  .tb-os-label { display: none; }
+  .tb-os .logo { width: 20px; height: 20px; }
+  .task { height: 40px; padding: 0 12px; max-width: 46vw; }
+  .desktop { inset: calc(58px + env(safe-area-inset-top)) 12px auto; }
+  .widget { display: block; margin-bottom: 18px; padding: 12px 14px; background: var(--win-hi); border: 2px solid var(--ink); box-shadow: 4px 4px 0 rgb(0 0 0 / .45); }
+  .widget p { margin: 0; font-size: .86rem; }
+  .widget-name { font: 1.3rem var(--px) !important; }
+  .widget-name span { font-size: .75rem; color: #666; }
+  .widget-hint { margin-top: 6px !important; font: .78rem var(--px) !important; color: var(--accent); }
+  .dicons { gap: 18px 6px; }
+  .dicon { font-size: .86rem; padding: 10px 2px; }
+  .dicon svg { width: 52px; height: 52px; }
+  .titlebar { height: 44px; padding: 0 8px; }
+  .tb-btn { width: 32px; height: 32px; }
+  .tb-min::after { left: 6px; right: 6px; bottom: 7px; height: 3px; }
+  .tb-title { font-size: 1rem; }
+  .win-body { padding: 14px 14px 20px; }
+  .btn { min-height: 40px; padding: 6px 14px; }
+  .seg .btn { min-height: 34px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0; }
+  .tabs [role="tab"] { flex: none; padding: 8px 14px; }
+  .term-keys .btn { flex: 1 1 calc(50% - 8px); }
+  .mail-row { grid-template-columns: 1fr; gap: 2px; }
+  .mail-row input, .mail-row textarea { font-size: 16px; }
+  .wz-nav .btn { min-width: 96px; }
+  .coach-card { left: 12px !important; right: 12px; width: auto; }
+  .boot-log { font-size: .74rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

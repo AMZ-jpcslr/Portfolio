@@ -11,21 +11,38 @@
   let z = 20;
 
   /* ── windows ────────────────────────────────────── */
-  function front(win, hash = true) {
+  // hash: 'replace' (default), 'push' (phones, so the back button closes the window) or false
+  function front(win, hash = 'replace') {
     wins.forEach(w => w.classList.toggle('is-front', w === win));
     win.style.zIndex = ++z;
-    if (hash && location.hash !== '#' + win.id) history.replaceState(null, '', '#' + win.id);
+    if (hash && location.hash !== '#' + win.id) history[hash === 'push' ? 'pushState' : 'replaceState'](null, '', '#' + win.id);
     renderTasks();
   }
-  function open(id, { animate = true } = {}) {
+  // keep a window inside the screen on desktop sizes
+  function fit(win) {
+    if (phone() || !win.offsetWidth) return;
+    const area = win.parentElement;
+    const left = Math.min(win.offsetLeft, Math.max(0, area.clientWidth - win.offsetWidth - 8));
+    const top = Math.min(win.offsetTop, Math.max(0, area.clientHeight - Math.min(win.offsetHeight, area.clientHeight) - 6));
+    if (left !== win.offsetLeft) win.style.left = left + 'px';
+    if (top !== win.offsetTop) win.style.top = top + 'px';
+  }
+  function open(id, { animate = true, hash = phone() ? 'push' : 'replace' } = {}) {
     const win = document.getElementById(id);
     if (!win || !win.hasAttribute('data-win')) return;
     const wasClosed = win.hasAttribute('data-closed') || win.hasAttribute('data-min');
     win.removeAttribute('data-closed'); win.removeAttribute('data-min');
-    front(win);
+    front(win, hash);
+    fit(win);
     if (wasClosed && animate && !reduced) restart(win, 'is-opening');
-    $('.titlebar button', win)?.focus({ preventScroll: true });
+    if (!tourOn) $('.titlebar button', win)?.focus({ preventScroll: true });
   }
+  function showDesktop() {
+    wins.filter(visible).forEach(w => { w.setAttribute('data-min', ''); w.classList.remove('is-front'); });
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    renderTasks();
+  }
+  let tourOn = false;
   function close(win) {
     win.setAttribute('data-closed', '');
     win.classList.remove('is-front');
@@ -86,12 +103,36 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
+    if (!boot.hidden) { leaveBoot(); return; }
+    if (tourOn) { endTour(); return; }
     const zoomed = $('.viewer-frame[aria-pressed="true"]');
     if (zoomed) { zoomed.setAttribute('aria-pressed', 'false'); return; }
     const top = topOpen();
     if (top && top.id !== 'profile') close(top);
   });
-  window.addEventListener('hashchange', () => open(location.hash.slice(1)));
+  // back/forward: a #hash opens that window; no hash shows the desktop (phones use this to "go back")
+  const followHash = () => {
+    const id = location.hash.slice(1);
+    if (id && document.getElementById(id)?.hasAttribute('data-win')) open(id, { hash: false });
+    else if (phone()) showDesktop();
+  };
+  window.addEventListener('popstate', followHash);
+  window.addEventListener('hashchange', followHash);
+  window.addEventListener('resize', () => { wins.filter(visible).forEach(fit); if (tourOn) placeCoach(); });
+
+  // menus: hover on desktop, tap to open/close on touch screens
+  const menus = $$('.menu');
+  menus.forEach(menu => $('.menu-btn', menu).addEventListener('click', e => {
+    e.stopPropagation();
+    const on = !menu.classList.contains('open');
+    menus.forEach(m => m.classList.remove('open'));
+    menu.classList.toggle('open', on);
+  }));
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.menu-btn')) menus.forEach(m => m.classList.remove('open'));
+    if (e.target.closest('.menu-list')) document.activeElement?.blur();
+  });
+  $('[data-home]').addEventListener('click', showDesktop);
 
   /* ── menu bar extras ────────────────────────────── */
   const screen = $('[data-screen]');
@@ -200,9 +241,139 @@
     location.href = `${f.action}?${q}`;
   });
 
+  /* ── tutorial: a ring around one part of the screen and a card that explains it ── */
+  const store = {
+    get: (k, s = localStorage) => { try { return s.getItem(k); } catch { return null; } },
+    set: (k, v, s = localStorage) => { try { s.setItem(k, v); } catch { /* private mode */ } },
+  };
+  const coach = $('[data-coach]');
+  const ring = $('[data-coach-ring]');
+  const card = $('.coach-card', coach);
+  const steps = [
+    { target: '.dicons', prep: () => showDesktop(), title: 'デスクトップのアイコン',
+      pc: 'アイコンをクリックすると、その内容がウィンドウで開きます。作品・歩み・スキル・連絡先がそれぞれ別のウィンドウです。',
+      sp: 'アイコンをタップすると、その内容が画面いっぱいに開きます。作品・歩み・スキル・連絡先がそれぞれ別の画面です。' },
+    { target: '#profile .titlebar', prep: () => open('profile', { hash: false, animate: false }), title: 'ウィンドウの操作',
+      pc: 'タイトルバーをつかむとウィンドウを動かせます。右上のボタンで最小化と閉じるができます。',
+      sp: '右上の「＿」でしまう、「×」で閉じます。スマホの戻る操作でも閉じられます。' },
+    { target: '#profile .term-keys', prep: () => open('profile', { hash: false, animate: false }), title: 'ボタンを押して遊ぶ',
+      pc: 'ボタンを押すとコマンドが打ち込まれ、答えが返ってきます。ほかのウィンドウにも、押すと動く仕掛けがあります。',
+      sp: 'ボタンを押すとコマンドが打ち込まれ、答えが返ってきます。ほかの画面にも、押すと動く仕掛けがあります。' },
+    { target: '.taskbar', title: 'タスクバー',
+      pc: '開いているウィンドウが並びます。押すと前面に出ます。左端の YOMA-OS を押すとデスクトップに戻ります。',
+      sp: '開いている画面が並び、押すと切り替わります。左端の YOMA-OS でデスクトップに戻ります。' },
+    { target: '.menubar', title: 'メニュー',
+      pc: '「移動」から各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。',
+      sp: '「移動」をタップすると各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。' },
+    { target: '.dicons li:nth-child(2)', prep: () => showDesktop(), title: '準備完了です', last: true,
+      pc: 'まずは作品フォルダから見るのがおすすめです。',
+      sp: 'まずは作品フォルダから見るのがおすすめです。' },
+  ];
+  let stepIndex = 0;
+  let lastFocus = null;
+  function placeCoach() {
+    const target = $(steps[stepIndex].target);
+    if (!target) return;
+    const box = screen.getBoundingClientRect();
+    const r = target.getBoundingClientRect();
+    const pad = 6;
+    const x = Math.max(2, r.left - box.left - pad), y = Math.max(2, r.top - box.top - pad);
+    const w = Math.min(r.width + pad * 2, box.width - x - 2), h = Math.min(r.height + pad * 2, box.height - y - 2);
+    ring.style.width = w + 'px'; ring.style.height = h + 'px';
+    ring.style.transform = `translate(${x}px, ${y}px)`;
+    // card: below the target if it fits, otherwise above, otherwise over the middle
+    const cw = card.offsetWidth, ch = card.offsetHeight;
+    const clampX = v => Math.min(Math.max(8, v), Math.max(8, box.width - cw - 8));
+    const clampY = v => Math.min(Math.max(8, v), Math.max(8, box.height - ch - 8));
+    let left = clampX(x), top;
+    if (y + h + 10 + ch <= box.height - 8) top = y + h + 10;
+    else if (y - ch - 10 >= 8) top = y - ch - 10;
+    else {
+      // tall target: put the card beside it, at its middle
+      top = clampY(y + h / 2 - ch / 2);
+      left = x - cw - 12 >= 8 ? x - cw - 12 : clampX(x + w + 12);
+    }
+    card.style.transform = `translate(${phone() ? 0 : left}px, ${top}px)`;
+  }
+  function showStep(i) {
+    stepIndex = i;
+    const s = steps[i];
+    s.prep?.();
+    $('[data-coach-step]').textContent = `使い方 ${i + 1} / ${steps.length}`;
+    $('[data-coach-title]').textContent = s.title;
+    $('[data-coach-text]').textContent = phone() ? s.sp : s.pc;
+    $('[data-coach-prev]').hidden = i === 0 || !!s.last;
+    $('[data-coach-next]').textContent = s.last ? '作品フォルダを開く' : '次へ';
+    $('[data-coach-skip]').textContent = s.last ? '閉じる' : 'スキップ';
+    requestAnimationFrame(() => requestAnimationFrame(placeCoach));
+    $('[data-coach-next]').focus({ preventScroll: true });
+  }
+  function startTour() {
+    menus.forEach(m => m.classList.remove('open'));
+    lastFocus = document.activeElement;
+    tourOn = true;
+    coach.hidden = false;
+    // first placement jumps straight to the target; later steps slide
+    ring.style.transition = card.style.transition = 'none';
+    setTimeout(() => { ring.style.transition = card.style.transition = ''; }, 80);
+    card.setAttribute('aria-labelledby', 'coach-title');
+    showStep(0);
+  }
+  function endTour() {
+    tourOn = false;
+    coach.hidden = true;
+    store.set('yoma-tour', 'done');
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+  $$('[data-tour]').forEach(b => b.addEventListener('click', startTour));
+  $('[data-coach-skip]').addEventListener('click', endTour);
+  $('[data-coach-prev]').addEventListener('click', () => showStep(Math.max(0, stepIndex - 1)));
+  $('[data-coach-next]').addEventListener('click', () => {
+    if (!steps[stepIndex].last) { showStep(stepIndex + 1); return; }
+    endTour();
+    open('works');
+  });
+
+  /* ── boot screen: "Welcome to Yoma's Portfolio" once per visit ── */
+  const boot = $('[data-boot]');
+  function showBoot() {
+    menus.forEach(m => m.classList.remove('open'));
+    // first-timers get the tour as the main button
+    const startBtn = $('[data-boot-start]'), tourBtn = $('[data-boot-tour]');
+    const firstNow = store.get('yoma-tour') !== 'done';
+    startBtn.classList.toggle('btn--primary', !firstNow);
+    tourBtn.classList.toggle('btn--primary', firstNow);
+    tourBtn.textContent = firstNow ? 'はじめての方：使い方を見る' : '使い方をもう一度見る';
+    startBtn.textContent = firstNow ? 'すぐにはじめる' : 'はじめる';
+    $('.boot-actions').prepend(firstNow ? tourBtn : startBtn);
+    boot.classList.remove('is-leaving');
+    boot.hidden = false;
+    (firstNow ? tourBtn : startBtn).focus({ preventScroll: true });
+  }
+  function leaveBoot(then) {
+    if (boot.hidden || boot.classList.contains('is-leaving')) return;
+    store.set('yoma-boot', '1', sessionStorage);
+    const done = () => { boot.hidden = true; boot.classList.remove('is-leaving'); then?.(); };
+    if (reduced) { done(); return; }
+    boot.classList.add('is-leaving');
+    setTimeout(done, 260);
+  }
+  $('[data-boot-start]').addEventListener('click', e => { e.stopPropagation(); leaveBoot(); });
+  $('[data-boot-tour]').addEventListener('click', e => { e.stopPropagation(); leaveBoot(startTour); });
+  boot.addEventListener('click', e => { if (!e.target.closest('.boot-inner')) leaveBoot(); });
+  document.addEventListener('keydown', e => {
+    if (boot.hidden || e.key !== 'Enter' || e.target.closest('button')) return;
+    e.preventDefault();
+    leaveBoot(store.get('yoma-tour') !== 'done' ? startTour : undefined);
+  });
+  $('[data-reboot]').addEventListener('click', showBoot);
+
   /* ── start: profile is open; a #hash opens that window ── */
   $$('[data-win]:not([data-closed])').forEach(w => front(w, false));
   const start = location.hash.slice(1);
-  if (start && document.getElementById(start)?.hasAttribute('data-win')) open(start, { animate: false });
+  const deepLink = start && document.getElementById(start)?.hasAttribute('data-win');
+  if (deepLink) open(start, { animate: false, hash: false });
+  else if (phone()) showDesktop();
   renderTasks();
+  if (!deepLink && !store.get('yoma-boot', sessionStorage)) showBoot();
 })();

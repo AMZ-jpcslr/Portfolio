@@ -229,6 +229,7 @@ export function renderRetroPages() {
 </head>
 <body>
   <a class="skip" href="#profile">本文へ移動</a>
+  <h1 class="sr-only">北岡 英磨のポートフォリオ（YOMA-OS）</h1>
   <main class="room">
     <div class="crt" data-crt>
       <div class="screen-shell"><div class="screen" data-screen>
@@ -241,9 +242,12 @@ export function renderRetroPages() {
             <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">特別</button>
             <ul class="menu-list"><li><button type="button" data-wallpaper>壁紙を変える</button></li><li><button type="button" data-tidy>ウィンドウを整列</button></li><li><button type="button" data-power>画面を消す</button></li></ul></div>
+          <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ヘルプ</button>
+            <ul class="menu-list"><li><button type="button" data-tour>使い方（チュートリアル）</button></li><li><button type="button" data-reboot>起動画面をもう一度見る</button></li></ul></div>
           <span class="menubar-clock" data-clock>--:--</span>
         </header>
         <nav class="desktop" aria-label="デスクトップ">
+          <div class="widget"><p class="widget-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></p><p>立命館大学 情報理工学部</p><p class="widget-hint">アイコンをタップすると開きます</p></div>
           <ul class="dicons">
             ${desktopIcon('profile', '自己紹介.TXT', 'text')}
             ${desktopIcon('works', '作品', 'folder')}
@@ -256,7 +260,26 @@ export function renderRetroPages() {
         <div class="windows" data-windows>
 ${windows}
         </div>
-        <footer class="taskbar"><span class="tb-os">YOMA-OS</span><div class="tasks" data-tasks aria-label="開いているウィンドウ"></div><span class="tb-hint" data-hint>アイコンを押すと開きます</span></footer>
+        <footer class="taskbar"><button type="button" class="tb-os" data-home aria-label="デスクトップを表示"><span class="logo" aria-hidden="true"></span><span class="tb-os-label">YOMA-OS</span></button><div class="tasks" data-tasks aria-label="開いているウィンドウ"></div><span class="tb-hint" data-hint>アイコンを押すと開きます</span></footer>
+        <div class="boot" data-boot hidden>
+          <div class="boot-inner">
+            <div class="boot-log" aria-hidden="true"><p>KITAOKA PERSONAL COMPUTER ・ BIOS v2.1</p><p>メモリ確認 ............ 640KB OK</p><p>作品ディスク .......... 8件 OK</p><p>夢の保存先 ............ 2112年 OK</p></div>
+            <span class="logo logo--big" aria-hidden="true"></span>
+            <p class="boot-title"><span lang="en">Welcome to</span> <span lang="en">Yoma's Portfolio</span></p>
+            <p class="boot-sub">北岡 英磨 ／ 立命館大学 情報理工学部</p>
+            <div class="boot-actions"><button type="button" class="btn btn--primary" data-boot-start>はじめる</button><button type="button" class="btn" data-boot-tour>使い方を見てからはじめる</button></div>
+            <p class="boot-hint">Enterキーでもはじめられます</p>
+          </div>
+        </div>
+        <div class="coach" data-coach hidden>
+          <span class="coach-ring" data-coach-ring aria-hidden="true"></span>
+          <div class="coach-card" role="dialog" aria-modal="false" aria-labelledby="coach-title">
+            <p class="coach-step" data-coach-step></p>
+            <h2 class="coach-title" id="coach-title" data-coach-title></h2>
+            <p class="coach-text" data-coach-text></p>
+            <div class="coach-actions"><button type="button" class="btn" data-coach-skip>スキップ</button><span class="coach-gap"></span><button type="button" class="btn" data-coach-prev>戻る</button><button type="button" class="btn btn--primary" data-coach-next>次へ</button></div>
+          </div>
+        </div>
         <div class="poweroff" aria-hidden="true"><button type="button" data-power tabindex="-1">電源を入れる</button></div>
       </div></div>
       <div class="bezel-bottom">
