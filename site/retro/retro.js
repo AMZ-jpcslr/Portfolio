@@ -122,16 +122,24 @@
 
   // menus: hover on desktop, tap to open/close on touch screens
   const menus = $$('.menu');
+  // A second tap on the same name, a tap outside, or choosing an item closes the menu.
+  const closeMenus = () => {
+    menus.forEach(m => { m.classList.remove('open'); $('.menu-btn', m).setAttribute('aria-expanded', 'false'); });
+    if (document.activeElement?.closest('.menubar')) document.activeElement.blur();
+  };
   menus.forEach(menu => $('.menu-btn', menu).addEventListener('click', e => {
     e.stopPropagation();
     const on = !menu.classList.contains('open');
-    menus.forEach(m => m.classList.remove('open'));
-    menu.classList.toggle('open', on);
+    closeMenus();
+    if (!on) return;
+    menu.classList.add('open');
+    e.currentTarget.setAttribute('aria-expanded', 'true');
+    if (!e.currentTarget.matches(':focus')) e.currentTarget.focus({ preventScroll: true });
   }));
   document.addEventListener('click', e => {
-    if (!e.target.closest('.menu-btn')) menus.forEach(m => m.classList.remove('open'));
-    if (e.target.closest('.menu-list')) document.activeElement?.blur();
+    if (!e.target.closest('.menu-btn')) closeMenus();
   });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menus.some(m => m.classList.contains('open'))) closeMenus(); });
   $('[data-home]').addEventListener('click', showDesktop);
 
   /* ── menu bar extras ────────────────────────────── */
