@@ -10,10 +10,10 @@ function renderContactLinks() {
     </ul>`;
 }
 
-// Home: a closing section after About Me.
-export function renderHomeContact(gearRule) {
-  return `<section id="contact" class="contact paper-width" aria-labelledby="contact-title" tabindex="-1">
-    <div class="contact-heading"><h2 id="contact-title" class="english-heading" lang="en">Contact</h2>${gearRule}</div>
+// The contact page at /contact/.
+export function renderContactPage(gearRule) {
+  return `<section id="contact" class="contact contact-page paper-width" aria-labelledby="contact-title" tabindex="-1">
+    <div class="contact-heading"><h1 id="contact-title" class="english-heading" lang="en">Contact</h1>${gearRule}<img class="contact-wave" src="/assets/workshop/wave.webp" alt="手を振るからくり修理屋" width="689" height="887" loading="lazy"></div>
     <div class="contact-body">
       <p>${lead}</p>
       ${renderContactLinks()}

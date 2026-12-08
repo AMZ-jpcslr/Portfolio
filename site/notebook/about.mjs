@@ -61,10 +61,9 @@ const qualifications = [
   ['日商簿記検定', '3級'],
 ];
 
-function renderChapter(chapter, index) {
-  const number = String(index + 1).padStart(2, '0');
+function renderChapter(chapter) {
   return `<li class="bio-chapter">
-    <div class="bio-dateline"><span>${chapter.period}</span><span class="counter-row" aria-hidden="true">${renderDrum(number)}<span>/</span>${renderDrum('04')}</span></div>
+    <div class="bio-dateline"><span>${chapter.period}</span></div>
     <div class="bio-chapter-layout">
       <figure class="bio-illustration bio-illustration--${chapter.key}" data-reveal>
         <img src="/assets/workshop/${chapter.key}.webp" alt="${chapter.illustration}" width="320" height="320" loading="lazy" decoding="async">
@@ -77,12 +76,6 @@ function renderChapter(chapter, index) {
   </li>`;
 }
 
-const renderDrum = digits => [...String(digits)].map(digit => `<span class="counter-drum" data-drum>${digit}</span>`).join('');
-
-// Digits sit on counter drums; the readable duration stays as plain text for assistive technology.
-export function renderDuration(tool) {
-  return `<span class="sr-only">${tool.duration}</span><span aria-hidden="true">${tool.duration.replace(/\d+/g, renderDrum)}</span>`;
-}
 
 export function renderToolName(tool) {
   return `<span class="tool-brand"><img src="/notebook/icons/${tool.icon}.svg" alt="" width="30" height="30" loading="lazy">${tool.name}</span>`;
@@ -90,15 +83,14 @@ export function renderToolName(tool) {
 
 function renderTool(tool) {
   return `<li class="bio-tool">
-    <div class="bio-tool-heading"><strong>${renderToolName(tool)}</strong><span>${renderDuration(tool)}</span></div>
-    <div class="bio-tool-track" aria-hidden="true"><span style="width: ${tool.months / 60 * 100}%"></span></div>
+    <div class="bio-tool-heading"><strong>${renderToolName(tool)}</strong><span>${tool.duration}</span></div>
     <p>${tool.use}</p>
   </li>`;
 }
 
 export function renderAbout() {
   return `<article class="bio-notebook" aria-labelledby="bio-title">
-    <a class="bio-back" href="/#about"><span aria-hidden="true">←</span> About Me に戻る</a>
+    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
     <header class="bio-header">
       <h1 id="bio-title">経歴とスキル</h1>
       <p>北岡 英磨 <span lang="en">/ Yoma Kitaoka</span></p>
@@ -126,6 +118,6 @@ export function renderAbout() {
       <ul class="bio-tools">${aboutTools.map(renderTool).join('')}</ul>
     </section>
     ${renderAboutContact()}
-    <a class="bio-back" href="/#about"><span aria-hidden="true">←</span> About Me に戻る</a>
+    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
   </article>`;
 }

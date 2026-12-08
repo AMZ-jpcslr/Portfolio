@@ -123,13 +123,19 @@ function renderCard(project) {
     </div></a></li>`;
 }
 
-export function renderWorks() {
-  return `<section id="works" class="work-gallery" aria-labelledby="work-gallery-heading">
-    <header class="work-gallery-header"><h2 id="work-gallery-heading" lang="en">Works</h2><span>作品一覧</span>${renderGearRule()}</header>
-    <h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
-    <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>
-    <h3 class="work-group-title work-group-title--others">その他の作品</h3>
-    <ul class="work-grid work-grid--others">${projectList.filter(p => !p.featured).map(renderCard).join('')}</ul></section>`;
+// The works page lists every work; the home page shows only the featured four and links to the rest.
+export function renderWorks({ preview = false } = {}) {
+  const h = preview ? 'h2' : 'h1';
+  const featured = `<h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
+    <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>`;
+  const rest = preview
+    ? `<p class="work-more"><a class="chapter-link" href="/works/">その他の作品も見る <span aria-hidden="true">→</span></a></p>`
+    : `<h3 class="work-group-title work-group-title--others">その他の作品</h3>
+    <ul class="work-grid work-grid--others">${projectList.filter(p => !p.featured).map(renderCard).join('')}</ul>`;
+  return `<section id="${preview ? 'featured' : 'works'}" class="work-gallery${preview ? ' work-gallery--preview' : ''}" aria-labelledby="work-gallery-heading">
+    <header class="work-gallery-header"><${h} id="work-gallery-heading" lang="en">Works</${h}><span>作品一覧</span>${renderGearRule()}</header>
+    ${featured}
+    ${rest}</section>`;
 }
 
 function renderProjectImage(project) {
@@ -140,13 +146,84 @@ function renderProjectImage(project) {
     </figure>`;
 }
 
+// Case study in four steps: 課題と背景 → 優先順位の判断 → 設計と改善 → 検証結果と学び.
+// Every sentence comes from author-narratives.js / case-insights.js (or the approved まにあう text above).
+// A step with no recorded facts is left out rather than filled in; Before/After images appear only when supplied.
+// priority: the author's own answers (2026-12-08) on what came first and what was postponed or left out.
+// beforeAfter: { before: {src, alt, caption}, after: {...} } once the author provides them.
+const shot = name => `/assets/works/mania-process/${name}.webp`;
+const caseExtras = {
+  // Working prototype screens supplied by the author (taken 2026-10-23 and 2026-10-26, not the public build).
+  mania: {
+    evolution: {
+      note: '2026年10月23日に撮った、動く試作の最初の画面です。',
+      before: { src: shot('1023-before'), caption: '改善前：最初に「現在地から徒歩時間を計算」が大きく出る', alt: 'まにあう改善前の最初の画面。現在地から徒歩時間を計算するボタンが大きく表示され、電車の時刻はまだ出ていない' },
+      after: { src: shot('1023-after'), caption: '改善後：最初に、駅・方面と次の電車の発車時刻が出る', alt: 'まにあう改善後の最初の画面。出発判断の欄に駅と方面、次の電車の発車時刻が先に表示されている' },
+    },
+    options: {
+      note: '2026年10月26日、見せ方を3案つくって比べました。比較しやすいよう、時刻と徒歩時間を固定して撮っています。',
+      chosen: 'B',
+      items: [
+        { key: '現行', label: 'このときの画面', src: shot('1026-current'), alt: '比較の基準にした、このときの画面' },
+        { key: 'A', label: '時刻案内：発車案内の一覧から電車を選ぶ', src: shot('1026-a'), alt: '案A。駅を選ぶと発車案内の一覧が並び、乗る電車を選ぶ画面' },
+        { key: 'B', label: '出発目安：選んだ電車と「ここを出る目安」を大きく出す', src: shot('1026-b'), alt: '案B。選んだ電車の発車時刻の下に、ここを出る目安の時刻と残り時間が大きく表示される画面' },
+        { key: 'C', label: 'いつもの駅：登録した駅の一覧から選ぶ', src: shot('1026-c'), alt: '案C。いつもの駅として登録した駅が一覧で並び、そこから選ぶ画面' },
+      ],
+    },
+    // 2026-11-02 design mocks (not implementation screens). The author chose B (2026-12-08 answer).
+    looks: {
+      chosen: 'B',
+      why: '3案とも基本的なレイアウトはほぼ同じだったため、見やすさと自分の好みからBをベースにしました。今のまにあうは、この案Bをもとにできています。',
+      note: '2026年11月2日には、見た目の方向性を3つのデザインモックで比べました。どれも実装画面ではなく、表示内容はサンプルです。',
+      rules: '3案に共通する方針：駅の選択と位置の更新は上部に固定する／2タップではなく1つの時刻表にまとめる／乗れるかどうかを色と文字の両方で表す',
+      items: [
+        { key: 'A', label: 'Departure board：駅の発車標を、手のひらに', src: shot('1102-a'), alt: 'デザイン案A。暗い背景に発車時刻を大きく並べた、駅の発車標のような画面のモック' },
+        { key: 'B', label: 'Everyday cards：迷わず読める、毎日の時刻表', src: shot('1102-b'), alt: 'デザイン案B。明るい背景に、発車時刻ごとのカードを並べた画面のモック' },
+        { key: 'C', label: 'Time tickets：出発までの余白を、ひと目で', src: shot('1102-c'), alt: 'デザイン案C。生成り色の背景に、きっぷのような発車時刻の帯を並べた画面のモック' },
+      ],
+    },
+  },
+  weather: { priority: {
+    first: '地震情報を取得して、Botがテキストで送ってくるだけのプロトタイプから作りました。',
+    cut: '地図の表示は後回しにしました。', cutReason: '一番仕様が複雑になりそうだったためです。' } },
+  soccer: { priority: {
+    first: '既存のSSL用ソフトウェアをベースにした、簡単なシミュレーションソフトから作りました。',
+    cut: 'ほかのチームとの対戦機能は作りませんでした。', cutReason: '一番大事なのは、自分たちのチームの動きを検証することだったためです。' } },
+  proxy: { priority: {
+    first: 'まず、SSLを使った通信を取得する部分をプロトタイプとして作りました。' } },
+};
+
 function renderNotes(project, copy) {
-  const paragraphs = project.kind === 'mania' ? maniaText : [copy.trigger, copy.collaboration, copy.engineering, insights[project.kind].reflection];
-  return ['課題', '自分の担当', '設計判断', '試して分かったこと'].map((label, index) => {
-    const repair = project.kind === 'mania' && index === 3
-      ? '<img class="work-repairer" src="/assets/workshop/repair.webp" alt="" width="84" height="97" loading="lazy">' : '';
-    return `<section class="work-note"><div class="work-note-heading"><h2>${label}</h2>${repair}</div><div><p>${esc(paragraphs[index])}</p></div></section>`;
-  }).join('');
+  const insight = insights[project.kind] || {};
+  const mania = project.kind === 'mania';
+  const p = text => text ? `<p>${esc(text)}</p>` : '';
+  const steps = [];
+  steps.push(['課題と背景', 'どんな人の、どんな場面の困りごとから始まったか',
+    p(mania ? maniaText[0] : copy.trigger) + p(mania ? '' : copy.purpose) + (copy.audience && !copy.impact?.startsWith(copy.audience) ? `<p class="case-who"><span>使っている人</span>${esc(copy.audience)}</p>` : '')]);
+  const priority = caseExtras[project.kind]?.priority;
+  if (insight.decision) {
+    steps.push(['優先順位の判断', 'なぜここから作ったか',
+      `<p class="case-choice"><span>決めたこと</span>${esc(insight.decision.choice)}</p>` + p(insight.decision.reason)]);
+  } else if (priority) {
+    steps.push(['優先順位の判断', '何から作り、何を後回しにしたか',
+      `<p class="case-choice"><span>最初に作ったもの</span>${esc(priority.first)}</p>` +
+      (priority.cut ? `<p class="case-cut"><span>後回しにした・作らなかったもの</span><strong>${esc(priority.cut)}</strong>${esc(priority.cutReason || '')}</p>` : '')]);
+  }
+  const process = insight.process ? `<ol class="case-process">${insight.process.map(step => `<li><strong>${esc(step.title)}</strong><span>${esc(step.body)}</span></li>`).join('')}</ol>` : '';
+  const flow = copy.flow ? `<p class="case-flow" aria-label="使う流れ">${copy.flow.map(step => `<span>${esc(step)}</span>`).join('<b aria-hidden="true">→</b>')}</p>` : '';
+  const evo = caseExtras[project.kind]?.evolution;
+  const beforeAfter = evo ? `<h3 class="case-sub">画面の変遷</h3><p>${esc(evo.note)}</p><div class="case-before-after">${['before', 'after'].map(key => `<figure class="case-shot case-shot--${key}"><a href="${evo[key].src}" aria-label="${key === 'before' ? '改善前' : '改善後'}の画面を大きく開く"><img src="${evo[key].src}" alt="${esc(evo[key].alt)}" width="600" height="1022" loading="lazy" decoding="async"></a><figcaption>${esc(evo[key].caption)}</figcaption></figure>`).join('<span class="case-arrow" aria-hidden="true">→</span>')}</div>` : '';
+  const opt = caseExtras[project.kind]?.options;
+  const options = opt ? `<h3 class="case-sub">見せ方の3案</h3><p>${esc(opt.note)}</p><ul class="case-options">${opt.items.map(item => `<li class="${item.key === opt.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="${esc(item.key === '現行' ? '比較の基準' : '案' + item.key)}の画面を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="600" height="1298" loading="lazy" decoding="async"></a><figcaption><b>${item.key === '現行' ? '比較の基準' : '案' + item.key}${item.key === opt.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul>` +
+    (insight.decision ? `<p class="case-why"><span>案Bを選んだ考え方</span>${esc(insight.decision.reason)}</p>` : '') : '';
+  const looks = caseExtras[project.kind]?.looks;
+  const lookList = looks ? `<h3 class="case-sub">見た目の3案</h3><p>${esc(looks.note)}</p><ul class="case-looks">${looks.items.map(item => `<li class="${item.key === looks.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="デザイン案${item.key}を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="1000" height="919" loading="lazy" decoding="async"></a><figcaption><b>デザイン案${item.key}${item.key === looks.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul><p class="case-rules">${esc(looks.rules)}</p>${looks.why ? `<p class="case-why"><span>デザイン案Bを選んだ理由</span>${esc(looks.why)}</p>` : ''}` : '';
+  steps.push(['設計と改善', '画面や仕組みをどう決め、どう見直したか',
+    flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter + options + lookList]);
+  steps.push(['検証結果と学び', 'どう使われ、何が分かったか',
+    p(copy.impact) + (insight.reflectionTitle ? `<p class="case-lesson"><span>学んだこと</span><strong>${esc(insight.reflectionTitle)}</strong>${esc(insight.reflection)}</p>` : '') +
+    (copy.limits ? `<p class="case-limits"><span>まだ確かめられていないこと・限界</span>${esc(copy.limits)}</p>` : '')]);
+  return steps.map(([label, question, body], index) => `<section class="work-note case-step"><div class="work-note-heading"><h2><span class="case-no" aria-hidden="true">${index + 1}</span>${label}</h2><p class="case-question">${question}</p></div><div>${body}</div></section>`).join('');
 }
 
 function renderMedia(project) {
@@ -163,7 +240,7 @@ export function renderProject(kind) {
   if (!project) return '';
   const copy = narratives[kind];
   return `<article class="work-story work-story-${kind}">
-    <header class="work-story-head"><div class="work-story-nav"><a class="work-back" href="/#work-${kind}">← 作品一覧へ</a>${renderGearRule()}</div>
+    <header class="work-story-head"><div class="work-story-nav"><a class="work-back" href="/works/#work-${kind}">← 作品一覧へ</a>${renderGearRule()}</div>
       <p class="work-category">${esc(project.category)}</p><h1>${esc(project.title)}</h1>
       <p class="work-story-intro">${esc(kind === 'mania' ? '今出たら、何時の電車に乗れる？' : copy.summary)}</p>
       <dl class="work-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></header>
@@ -172,7 +249,7 @@ export function renderProject(kind) {
       <ul aria-label="使用技術">${project.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul></aside></div>
     <div class="work-notes">${renderNotes(project, copy)}${renderMedia(project)}</div>
     <nav class="work-links" aria-label="作品の関連リンク">
-      <a class="work-back" href="/#work-${kind}">← 作品一覧に戻る</a>
+      <a class="work-back" href="/works/#work-${kind}">← 作品一覧に戻る</a>
       ${project.live ? `<a href="${project.live}">公開アプリを開く ↗</a>` : ''}
       <a class="github-link" href="${project.repository}"><img src="/notebook/icons/github.svg" alt="" width="16" height="16">GitHubで作品を見る <span aria-hidden="true">↗</span></a></nav>
   </article>`;

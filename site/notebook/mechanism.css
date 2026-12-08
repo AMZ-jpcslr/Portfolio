@@ -42,29 +42,16 @@
 :root[data-workshop="night"] :is(.chapter-link, .bio-back) { color: #231d19; }
 @media (prefers-reduced-motion: no-preference) {
   :root.workshop-switching :is(body, .site-header, .work-card) {
-    transition: background-color .5s ease, color .5s ease, border-color .5s ease;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
   }
-}
-
-/* ---------- Every gear can also be nudged by hover ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .gear-wheel--brass { rotate: calc(var(--gear-kick, 0deg) + var(--gear-hover, 0deg)); }
-  .gear-wheel--green { rotate: calc(-1.5 * (var(--gear-kick, 0deg) + var(--gear-hover, 0deg))); }
-  .gear-wheel { transition: rotate var(--gear-turn, .32s) var(--tick); }
-  .workshop-entry:is(:hover, :focus-visible) { --gear-hover: 90deg; }
 }
 
 /* ---------- Reading progress: rack, pinion and an odometer ---------- */
 .reading-hanger {
-  position: absolute; top: 1px; left: clamp(14px, calc(var(--reading-ratio) * 100%), calc(100% - 44px));
+  position: absolute; top: 1px; left: clamp(28px, calc(var(--reading-ratio) * 100%), calc(100% - 28px));
   display: grid; justify-items: center; translate: -50% 0; transform-origin: 50% 2px;
-  rotate: var(--swing, 0deg); opacity: 0; transition: opacity .2s;
+  rotate: var(--swing, 0deg);
 }
-.reading-moving .reading-hanger { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .reading-moving .reading-hanger { animation: tag-drop .8s var(--tick); }
-}
-@keyframes tag-drop { from { rotate: -70deg; } }
 .reading-hook { width: 7px; height: 7px; border: 2px solid var(--brass-dark); border-radius: 50%; background: var(--brass-light); }
 .reading-chain {
   width: 3px; height: 14px; margin-top: -1px;
@@ -149,25 +136,13 @@
 }
 @media (forced-colors: active) { .type-text .flap-char { background: Canvas; color: CanvasText; border: 1px solid; } }
 
-/* ---------- Drive belts beside headings ---------- */
+/* ---------- Static belt beside headings ---------- */
 .gear-rule::before {
   height: 7px; border: 1.5px solid var(--brass-dark); border-radius: 4px;
   background: repeating-linear-gradient(90deg, #985333b3 0 4px, transparent 4px 8px) 0 50% / 100% 3px no-repeat;
   opacity: .8;
 }
-.drive-belt {
-  position: absolute; left: 0; bottom: -4px; height: 8px; width: calc(100% - clamp(4.5rem, 8vw, 7rem));
-  border: 1.5px solid var(--brass-dark); border-radius: 4px; pointer-events: none;
-  background: repeating-linear-gradient(90deg, #985333b3 0 4px, transparent 4px 8px) 0 50% / 100% 3px no-repeat;
-  opacity: .55;
-}
-.welcome-mechanism { opacity: .8; }
-@media (prefers-reduced-motion: no-preference) {
-  .belt-run.gear-rule::before, .drive-belt.belt-run { animation: belt-run var(--belt-time, .9s) cubic-bezier(.25, .6, .3, 1) both; }
-}
-@keyframes belt-run { from { background-position-x: 0; } to { background-position-x: -64px; } }
-
-/* ---------- Hero: brass clips and a pressure gauge on the drafting sheet ---------- */
+/* ---------- Hero: brass clips on the drafting sheet ---------- */
 .portrait-paper::after {
   inset: -6px; top: -6px; right: -6px; width: auto; height: auto; transform: none;
   background:
@@ -181,31 +156,10 @@
     linear-gradient(var(--brass), var(--brass)) right bottom / 6px 22px no-repeat;
   filter: drop-shadow(0 1px 0 var(--brass-dark));
 }
-.pressure-gauge {
-  position: absolute; z-index: 1; top: 9%; right: -2%; width: clamp(3.2rem, 6vw, 4.6rem); height: auto;
-  filter: drop-shadow(1px 2px 0 #3d343333); pointer-events: none;
-}
-.gauge-needle { transform-box: view-box; transform-origin: 32px 34px; transform: rotate(68deg); }
-.gauge-steam { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .gauge-needle { animation: gauge-tremble 2.6s ease-in-out infinite; transition: transform .6s var(--tick); }
-  .welcome:not(.welcome-visible) .gauge-needle { animation-play-state: paused; }
-  .welcome-drawing:has(.portrait[aria-pressed="true"]) .gauge-needle { animation: none; transform: rotate(118deg); }
-  .welcome-drawing:has(.portrait[aria-pressed="true"]) .gauge-steam { animation: steam-puff .9s .25s ease-out both; }
-}
-@keyframes gauge-tremble {
-  0%, 100% { transform: rotate(64deg); }
-  20% { transform: rotate(74deg); }
-  45% { transform: rotate(69deg); }
-  70% { transform: rotate(78deg); }
-}
-@keyframes steam-puff { from { opacity: .9; translate: 0 4px; } to { opacity: 0; translate: 3px -10px; scale: 1.4; } }
-
 .welcome-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin: 0 0 .35rem; color: var(--ink); }
 .welcome-identity strong { font: 700 clamp(1.3rem, 2.2vw, 1.65rem)/1.3 var(--hand); letter-spacing: .06em; }
 .welcome-identity span { font-size: .92rem; color: var(--green); }
 .welcome-lead { margin: 0 0 .6rem; font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.7; color: var(--ink); }
-.welcome-tagline { margin: 0 0 1rem; font: clamp(.98rem, 1.3vw, 1.12rem)/1.7 var(--hand); color: var(--ink); }
 .workshop-entry {
   padding: .4rem 1.1rem .4rem .6rem; border: 1px solid var(--brass-dark); border-radius: 5px;
   background: linear-gradient(var(--brass-light), #c49b5c); color: #3a291f; text-decoration: none;
@@ -214,7 +168,7 @@
 .workshop-entry:is(:hover, :focus-visible) { background: linear-gradient(#f3e0b0, #d2aa6b); }
 .workshop-entry:active { translate: 0 2px; box-shadow: inset 0 1px #fff6d6aa, 0 1px 0 #6f513b66; }
 .workshop-entry-arrow { color: var(--rust); }
-.workshop-entry .gear-pair { width: 2.7rem; }
+
 
 /* ---------- Section entries advance like a ratchet: tick, tick, tick ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -284,25 +238,7 @@
   .work-category { flex-wrap: wrap; gap: .2rem .4rem; }
 }
 
-/* ---------- Counter drums ---------- */
-.counter-row { display: inline-flex; align-items: center; gap: .2rem; color: var(--brass-dark); }
-.counter-drum {
-  display: inline-block; min-width: 1.05em; padding: .05em .18em 0; overflow: hidden; vertical-align: middle;
-  border: 1px solid var(--brass-dark); border-radius: .2em;
-  background: linear-gradient(#000b, transparent 32% 68%, #000b), var(--iron);
-  color: var(--ivory); text-align: center;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; line-height: 1.35;
-}
-.bio-dateline .counter-drum { font-size: 1.05rem; }
-.tool-summary .counter-drum, .bio-tool-heading .counter-drum { margin-right: .25em; font-size: .95em; }
-/* Tool durations: white figures on the iron drum, whatever colour the label around them uses. */
-:is(.tool-summary, .bio-tool-heading, .bio-dateline) span.counter-drum {
-  color: #fff; background: linear-gradient(#000b, transparent 32% 68%, #000b), var(--iron); border-color: var(--brass-dark);
-}
-@media (forced-colors: active) { .counter-drum { forced-color-adjust: auto; border-color: CanvasText; } }
-
-/* ---------- Gas lamp lever and the 2112 easter egg ---------- */
-/* ---------- Header lantern: a gust blows it out for night, a struck match lights it for day ---------- */
+/* ---------- Header lantern: the dark mode switch ---------- */
 .lantern-switch {
   position: relative; display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; padding: .1rem .75rem .1rem .35rem;
   border: 1px solid var(--line); border-radius: 2rem; background: transparent; color: var(--green);
@@ -319,193 +255,19 @@
 .lantern-switch[aria-checked="true"] .lantern-glass { fill: #3a3f4f; }
 .lantern-switch[aria-checked="true"] .lantern-glow { opacity: 0; }
 .lantern-switch[aria-checked="true"] .lantern-flame { scale: 0; }
-/* Wind streaks and the match live beside the lantern and only show while they act. */
-.lantern-gust { position: absolute; left: -2.4rem; top: 30%; width: 2.2rem; height: 1rem; opacity: 0; pointer-events: none; }
-.lantern-gust i { position: absolute; left: 0; height: 2px; border-radius: 2px; background: currentColor; opacity: .7; }
-.lantern-gust i:nth-child(1) { top: 0; width: 70%; }
-.lantern-gust i:nth-child(2) { top: 7px; width: 100%; }
-.lantern-gust i:nth-child(3) { top: 14px; width: 55%; }
-.lantern-match { display: none; position: absolute; right: -1.6rem; top: -.4rem; width: 4px; height: 22px; opacity: 0; pointer-events: none; rotate: 35deg; transform-origin: 50% 100%;
-  background: linear-gradient(#b0352a 0 5px, #e8cf9a 5px); border-radius: 2px 2px 1px 1px; }
-.lantern-match::after { content: ""; position: absolute; left: 50%; top: -9px; width: 9px; height: 12px; translate: -50% 0; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #fff6d8, var(--lamp) 45%, #d9762c); opacity: 0; }
-/* Only on stage while striking, so it never widens the page. */
-.lantern-striking .lantern-match { display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .lantern-switch:not([aria-checked="true"]) .lantern-flame { animation: lantern-flicker 1.4s ease-in-out infinite alternate; }
-  .lantern-gusting .lantern-gust { animation: gust-sweep .5s ease-out both; }
-  .lantern-gusting .lantern { animation: lantern-sway .8s var(--tick); }
-  .lantern-gusting .lantern-flame { animation: flame-blown .45s ease-in both; }
-  .lantern-gusting .lantern-smoke { animation: smoke-rise .9s .35s ease-out both; }
-  .lantern-striking .lantern-match { animation: match-arrive .85s ease-in-out both; }
-  .lantern-striking .lantern-match::after { animation: match-flame .85s both; }
-  .lantern-striking .lantern-flame { animation: flame-catch .4s .5s var(--tick) both; }
-  .lantern-striking .lantern-glow { animation: glow-catch .5s .5s ease-out both; }
-}
-@keyframes lantern-flicker { 50% { scale: 1.06 .94; } 100% { scale: .95 1.07; } }
-@keyframes gust-sweep { 0% { opacity: 0; translate: -10px 0; } 30% { opacity: 1; } 100% { opacity: 0; translate: 46px 0; } }
-@keyframes lantern-sway { 25% { rotate: 14deg; } 55% { rotate: -6deg; } 80% { rotate: 3deg; } }
-@keyframes flame-blown { 0% { scale: 1; skew: 0deg; } 40% { scale: 1 .8; skew: 35deg 0deg; translate: 2px 0; } 75% { scale: .35; skew: 45deg 0deg; } 100% { scale: 0; } }
-@keyframes smoke-rise { 0% { opacity: 0; translate: 0 0; } 25% { opacity: .8; } 100% { opacity: 0; translate: 3px -10px; scale: 1.4; } }
-@keyframes match-arrive {
-  0% { opacity: 0; translate: 14px -6px; rotate: 60deg; }
-  20% { opacity: 1; translate: 0 0; rotate: 35deg; }
-  32% { translate: -3px 3px; rotate: 30deg; }
-  60% { translate: -22px 12px; rotate: -20deg; }
-  80% { opacity: 1; translate: -22px 12px; rotate: -20deg; }
-  100% { opacity: 0; translate: -10px 2px; rotate: 20deg; }
-}
-@keyframes match-flame { 0%, 30% { opacity: 0; scale: .3; } 36% { opacity: 1; scale: 1.4; } 45%, 85% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
-@keyframes flame-catch { from { scale: 0; } 60% { scale: 1.35; } }
-@keyframes glow-catch { from { opacity: 0; } 50% { opacity: .9; } }
 @media (max-width: 700px) {
   .lantern-switch { padding-right: .5rem; min-width: 44px; }
 }
 
-.year-2112 {
-  position: fixed; z-index: 9; left: 50%; top: 1rem; translate: -50% 0; width: max-content; max-width: calc(100% - 2rem);
-  display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem;
-  border: 2px solid var(--brass-dark); border-radius: .5rem; background: linear-gradient(var(--brass-light), #c49b5c); color: #3a291f;
-  font: .9rem/1.4 var(--hand); box-shadow: 0 8px 24px #3d343355;
-}
-.year-2112 .counter-drum { font-size: 1.6rem; }
-.year-2112[hidden] { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .year-2112 { animation: toast-drop .45s var(--tick) both; }
-  .year-2112.toast-leaving { animation: toast-lift .3s ease-in both; }
-  .stamp-button.spinning { animation: stamp-pop .35s var(--tick); }
-  .stamp-button.spinning .stamp-gear { display: inline-block; animation: gear-spin .8s var(--tick); }
-}
-@keyframes gear-spin { to { transform: rotate(3turn); } }
-@keyframes toast-drop { from { translate: -50% calc(-100% - 1.5rem); } }
-@keyframes toast-lift { to { translate: -50% calc(-100% - 1.5rem); opacity: 0; } }
-@keyframes stamp-pop { 40% { scale: 1.3; } }
 /* Every brass button gives a little under the thumb. */
-:is(.stamp-button, .workshop-entry, .site-nav a):active { scale: .93; }
+:is(.workshop-entry, .welcome-primary, .site-nav a):active { scale: .93; }
 
-/* ---------- Opening: a small boiler fills the rack, overshoots, ticks and lifts away ---------- */
-.notebook-opening[open] { background: transparent; place-items: stretch; }
-.steam-loader {
-  --fill: 0;
-  position: relative; display: grid; grid-template-rows: auto 1fr auto; width: 100%; height: 100%;
-  padding: clamp(1rem, 3vw, 2rem); background: var(--paper, #f8f4e9);
-  background-image: radial-gradient(#6f513b14 .55px, transparent .8px); background-size: 14px 14px;
-  font-family: var(--hand);
-}
-.loader-head {
-  display: flex; justify-content: space-between; margin: 0; padding-bottom: .6rem;
-  border-bottom: 1px solid var(--line, #d9cdb4); color: var(--green); font-size: .85rem; letter-spacing: .18em;
-}
-.loader-body { display: grid; justify-items: center; align-content: center; gap: 1rem; }
-.loader-machine { width: min(20rem, 78vw); height: auto; overflow: visible; }
-.loader-gear { animation: loader-spin .8s linear infinite; }
-.loader-gear--small { animation-duration: .457s; animation-direction: reverse; }
-.loader-gear--tiny { animation-duration: .343s; animation-direction: reverse; }
-.loader-done .loader-gear { animation-play-state: paused; }
-.loader-needle { rotate: calc(var(--fill) * 115deg); }
-.loader-overshoot .loader-needle { animation: loader-tremble .09s steps(2) 6; }
-.loader-steam { opacity: 0; }
-.loader-overshoot .loader-steam { animation: loader-puff .9s ease-out forwards; }
-.loader-readout { display: flex; align-items: center; gap: .9rem; margin: 0; color: var(--green); letter-spacing: .2em; }
-.loader-label { font-size: .9rem; }
-.loader-counter {
-  display: flex; align-items: center; gap: 2px; padding: 4px 6px; border: 1px solid var(--brass-dark); border-radius: 5px;
-  background: linear-gradient(var(--brass-light), #b48c52); box-shadow: 0 2px 6px #3d343333;
-}
-.loader-counter small { margin-left: 3px; color: #3a291f; font: 700 12px/1 ui-monospace, monospace; letter-spacing: 0; }
-.loader-drum {
-  display: block; width: 16px; height: 22px; overflow: hidden; border-radius: 3px;
-  background: linear-gradient(#000a, transparent 30% 70%, #000a), var(--iron);
-}
-.loader-drum span {
-  display: block; width: 1ch; margin: 0 auto; word-break: break-all; color: var(--ivory);
-  font: 17px/22px ui-monospace, "SFMono-Regular", Consolas, monospace; text-align: center; letter-spacing: 0;
-  transform: translateY(calc(var(--digit, 0) * -22px)); transition: transform .12s var(--tick);
-}
-.loader-rack {
-  position: relative; width: min(22rem, 76vw); height: 12px; margin-top: .6rem; border: 1px solid var(--brass-dark);
-  border-radius: 2px; background: repeating-linear-gradient(90deg, #a78859 0 3px, #e3d3ab 3px 7px);
-}
-/* A short red zone past the stop: the overshoot runs into it and springs back. */
-.loader-rack::after {
-  content: ""; position: absolute; top: -1px; bottom: -1px; left: 100%; width: 8%;
-  border: 1px solid var(--enamel); border-left: 0; background: repeating-linear-gradient(135deg, #b0352a55 0 3px, transparent 3px 6px);
-}
-.loader-fill {
-  position: absolute; inset: 2px auto 2px 0; width: calc(var(--fill) * 100%); background: var(--green); border-radius: 1px;
-}
-.loader-stopper {
-  position: absolute; top: -7px; left: calc(100% - 3px); width: 6px; height: 24px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--brass-dark), var(--brass)); transform-origin: 50% 100%;
-}
-.loader-overshoot .loader-stopper { animation: loader-knock .5s var(--tick); }
-.loader-pinion {
-  position: absolute; top: -26px; left: calc(var(--fill) * 100%); width: 28px; height: 28px;
-  translate: -50% 0; rotate: calc(var(--fill) * 2turn);
-}
-.loader-check { width: 44px; height: 44px; opacity: 0; scale: .6; }
-.loader-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.loader-done .loader-check { opacity: 1; scale: 1; transition: opacity .15s, scale .3s var(--tick); }
-.loader-done .loader-check path { stroke-dashoffset: 0; transition: stroke-dashoffset .3s ease-out .08s; }
-.loader-ready { margin: 0; min-height: 1.5em; color: var(--rust); opacity: 0; translate: 0 6px; }
-.loader-done .loader-ready { opacity: 1; translate: none; transition: opacity .25s, translate .3s var(--tick); }
-.loader-lift { translate: 0 -100%; transition: translate .45s cubic-bezier(.6, 0, .8, .4); }
-.steam-loader .opening-skip {
-  justify-self: start; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--brass-dark); border-radius: 999px;
-  background: var(--ivory); color: var(--iron); font: .9rem/1.2 var(--hand); cursor: pointer;
-}
-.steam-loader .opening-skip:hover { background: var(--brass-light); }
-.steam-loader .opening-skip:active { scale: .93; }
-.steam-loader .opening-skip:focus-visible { outline-offset: 3px; }
-:root[data-workshop="night"] .loader-machine .loader-gauge > circle:first-child { fill: #3a312b; }
-@keyframes loader-spin { to { rotate: 1turn; } }
-@keyframes loader-tremble { 50% { translate: .6px -.4px; } }
-@keyframes loader-puff { 0% { opacity: 0; translate: 0 6px; } 30% { opacity: .9; } 100% { opacity: 0; translate: 0 -14px; } }
-@keyframes loader-knock { 30% { rotate: 14deg; } 60% { rotate: -5deg; } }
-@media (forced-colors: active) {
-  .loader-fill { background: Highlight; forced-color-adjust: none; }
-}
 /* Narrow screens: name and valve share the first row, the brass plates take the second. */
 @media (max-width: 700px) {
   .site-header { flex-wrap: wrap; row-gap: .2rem; padding-block: .35rem .5rem; }
   .site-header .lantern-switch { order: 1; margin-left: auto; min-height: 40px; }
   .site-header .site-nav { order: 2; width: 100%; margin-left: 0; justify-content: flex-end; }
 }
-
-/* ---------- Page change: a gantry crane takes the page apart and builds the next one ---------- */
-/* Until the parts are hung on the crane, the arriving page stays hidden so nothing flashes in place. */
-html.page-assembling body { visibility: hidden; }
-html.page-dismantling, html.page-built { overflow-x: hidden; }
-html.page-dismantling body { pointer-events: none; }
-
-.gantry { position: fixed; inset: 0 0 auto; z-index: 70; height: 64px; overflow: hidden; pointer-events: none; animation: gantry-in .18s cubic-bezier(.3, .7, .4, 1.2) both; }
-.gantry--retract { animation: gantry-out .2s ease-in forwards; }
-.gantry-rail {
-  position: absolute; inset: 8px 0 auto; height: 18px; border-block: 2px solid #2c2521;
-  background:
-    radial-gradient(circle, #f3dfae 0 2.2px, #5b4128 2.6px 3.2px, transparent 3.6px) 14px 50% / 46px 100% repeat-x,
-    linear-gradient(#f0d9a2, #c69a56 55%, #7a5a33);
-  box-shadow: 0 4px 10px #0005;
-}
-.gantry-gear { position: absolute; top: -6px; max-width: none; filter: drop-shadow(0 2px 2px #0006); animation: gantry-spin .6s linear infinite; }
-.gantry-gear--left { left: 10px; }
-.gantry-gear--right { right: 12px; top: -2px; animation-direction: reverse; animation-duration: .7s; }
-.gantry-trolley {
-  position: absolute; top: 4px; left: 0; width: 46px; height: 26px; border: 2px solid #120e0b; border-radius: 4px;
-  background: linear-gradient(#4a403a, #2c2521); box-shadow: inset 0 0 0 2px #c69a56;
-  translate: -46px 0;
-}
-.gantry--leave .gantry-trolley { animation: trolley-out .52s .12s linear both; }
-.gantry--arrive .gantry-trolley { animation: trolley-back .52s .12s linear both; }
-.gantry--arrive .gantry-gear { animation-direction: reverse; }
-.gantry--arrive .gantry-gear--right { animation-direction: normal; }
-.gantry-cable { position: absolute; left: 50%; top: 100%; width: 2px; height: 22px; margin-left: -1px; background: #2c2521; }
-.gantry-hook { position: absolute; left: calc(50% - 7px); top: calc(100% + 20px); width: 14px; height: 12px; border: 3px solid #7a5a33; border-top-color: transparent; border-radius: 0 0 9px 9px; }
-@keyframes gantry-in { from { translate: 0 -110%; } }
-@keyframes gantry-out { to { translate: 0 -110%; } }
-@keyframes gantry-spin { to { rotate: 360deg; } }
-@keyframes trolley-out { from { translate: -46px 0; } to { translate: 100vw 0; } }
-@keyframes trolley-back { from { translate: 100vw 0; } to { translate: -46px 0; } }
 
 /* A pressed key springs back past its rest and settles, like a typewriter key. */
 .key-spring { animation: key-spring .32s var(--tick); }
@@ -604,8 +366,7 @@ html.page-dismantling body { pointer-events: none; }
 :root[data-workshop="night"] .bio-back, :root[data-workshop="night"] .bio-back:is(:hover, :focus-visible) { color: var(--ivory); background: linear-gradient(#5a4e46, #3a312b); }
 
 /* ---------- The hanging tag can be grabbed and dragged along the bar to scroll ---------- */
-.reading-hanger { pointer-events: none; cursor: grab; touch-action: none; padding: 0 8px 6px; }
-.reading-moving .reading-hanger { pointer-events: auto; }
+.reading-hanger { pointer-events: auto; cursor: grab; touch-action: none; padding: 0 8px 6px; }
 .reading-hanger.dragging { cursor: grabbing; }
 .reading-hanger.dragging .reading-odometer { box-shadow: 0 6px 10px #3d343366; scale: 1.08; }
 
@@ -625,26 +386,7 @@ html.page-dismantling body { pointer-events: none; }
 }
 .lantern-switch .lantern { margin-top: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .sky-dial { transition: rotate .9s cubic-bezier(.45, 0, .2, 1.15); }
+  .sky-dial { transition: rotate .25s ease-out; }
 }
 @media (forced-colors: active) { .sky-window { display: none; } }
 
-/* ---------- Toys: fling the gears, strike sparks off the paper ---------- */
-.gear-pair.gear-toy { pointer-events: auto; cursor: grab; touch-action: none; }
-.gear-pair.gear-grabbed { cursor: grabbing; }
-.gear-toy:hover .gear-wheel--brass { filter: drop-shadow(0 0 4px #f3c46b99); }
-.steam-puff {
-  position: fixed; z-index: 30; width: 26px; height: 18px; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(circle at 30% 60%, #fffcf2 0 30%, transparent 32%), radial-gradient(circle at 65% 45%, #f4efe2 0 34%, transparent 36%), radial-gradient(circle at 50% 70%, #ece5d4 0 40%, transparent 42%);
-  animation: steam-rise .9s ease-out forwards;
-}
-@keyframes steam-rise { from { opacity: .95; translate: 0 0; scale: .6; } to { opacity: 0; translate: 6px -34px; scale: 1.8; } }
-.paper-spark { position: fixed; z-index: 30; width: 0; height: 0; pointer-events: none; }
-.paper-spark img { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; max-width: none; animation: spark-cog .85s cubic-bezier(.2, .7, .4, 1) forwards; }
-.paper-spark i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 4px var(--lamp); animation: spark-fly .5s ease-out forwards; }
-.paper-spark i:nth-of-type(1) { --x: -16px; --y: -12px; }
-.paper-spark i:nth-of-type(2) { --x: 15px; --y: -14px; }
-.paper-spark i:nth-of-type(3) { --x: -12px; --y: 10px; }
-.paper-spark i:nth-of-type(4) { --x: 14px; --y: 9px; }
-@keyframes spark-cog { 0% { scale: .3; opacity: 1; } 30% { scale: 1.15; opacity: 1; } 60% { opacity: 1; } 100% { translate: var(--drift) -40px; rotate: 300deg; scale: .8; opacity: 0; } }
-@keyframes spark-fly { to { translate: var(--x) var(--y); opacity: 0; scale: .4; } }

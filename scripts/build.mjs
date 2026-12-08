@@ -2,9 +2,12 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderAbout } from '../site/notebook/about.mjs';
-import { renderHome } from '../site/notebook/home.mjs';
+import { renderContact, renderHome, renderResearchPage, renderWorksPage } from '../site/notebook/home.mjs';
 import { projectList, renderProject } from '../site/notebook/projects.mjs';
 import { renderRetroPages } from '../site/retro/render.mjs';
+import { renderForgePages } from '../site/forge/render.mjs';
+import { renderRoomFooter } from '../site/notebook/rooms.mjs';
+import { renderThinking } from '../site/notebook/thinking.mjs';
 
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -27,7 +30,7 @@ function escape(value) {
 export function socialMetadata(origin, page = {}) {
   const title = page.title || siteName;
   const description = page.description || homeDescription;
-  const image = `${origin}/og-image.png?v=workshop-20261124`;
+  const image = `${origin}/og-image.png?v=paper-20261208`;
   const alt = 'AMZ-jpcslr（北岡 英磨）のポートフォリオ。からくり修理屋のイラスト。';
   const url = origin + (page.path || '/');
   const og = { title, description, type: 'website', site_name: siteName, locale: 'ja_JP', url, image, 'image:type': 'image/png', 'image:width': '1200', 'image:height': '630', 'image:alt': alt };
@@ -60,6 +63,10 @@ export async function buildSocialMetadata() {
   }
   const pages = [
     { path: '/', title: `北岡 英磨のポートフォリオ ｜ ${siteName}`, description: homeDescription, render: renderHome },
+    { path: '/thinking/', title: `考え方 ｜ ${siteName}`, description: '開発で大事にしている4つの考え方と、その根拠になった作品、作品や研究から学んだことをまとめています。', render: renderThinking },
+    { path: '/works/', title: `作品一覧 ｜ ${siteName}`, description: '主要な4作品とその他の作品を、課題・担当・期間とあわせて紹介します。', render: renderWorksPage },
+    { path: '/research/', title: `研究 ｜ ${siteName}`, description: '正常な動きだけを学ぶ異常検知AI（PCRC）の研究。結果、考え方、実機での計測を紹介します。', render: renderResearchPage },
+    { path: '/contact/', title: `連絡先 ｜ ${siteName}`, description: '北岡 英磨への連絡先（メール・GitHub）です。', render: renderContact },
     { path: '/about/', title: `経歴とスキル ｜ ${siteName}`, description: '高校・大学・UBC交換留学・現在の4章から、北岡 英磨の歩みと制作に使っている技術、資格を紹介します。', render: renderAbout },
     ...projectList.map(project => ({
       path: project.path, title: `${project.title} ｜ ${siteName}`,
@@ -73,11 +80,21 @@ export async function buildSocialMetadata() {
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), page.html);
   }
+  // FORGE: a second steampunk design built from scratch, previewed at /forge/.
+  await cp(new URL('forge/', source), new URL('forge/', output), { recursive: true, filter: from => !from.endsWith('.mjs') });
+  for (const page of renderForgePages(origin)) {
+    const folder = new URL('forge' + page.path, output);
+    await mkdir(folder, { recursive: true });
+    await writeFile(new URL('index.html', folder), page.html);
+  }
   for (const page of pages) {
-    const body = await page.render();
+    let body = await page.render();
+    // Every page but the top ends with links to the other pages.
+    if (page.path !== '/') body += renderRoomFooter(page.path);
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);
     let html = template.replace(meta, () => socialMetadata(origin, page)).replace(content, () => body);
-    if (page.path === '/about/') html = html.replace('<a href="/about/">About Me</a>', '<a href="/about/" aria-current="page">About Me</a>');
+    // Mark the navigation plate of the page being built.
+    html = html.replace(new RegExp(`(<a (?:class="[^"]*" )?href="${page.path}")>`), '$1 aria-current="page">');
     const folder = new URL('.' + page.path, output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), html.replace(/^[ \t]+(?=\r?$)/gm, ''));

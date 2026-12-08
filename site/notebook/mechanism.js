@@ -1,4 +1,4 @@
-// からくり仕掛けの工房: belts, ratchets, cranked viewing cases, counter drums and a gas valve.
+// Workshop details: static label tiles, typewriter keys, cranked viewing cases, the hanging page counter and a dark mode lantern.
 // Every effect is decoration on top of complete static HTML.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = 'workshop-light';
@@ -22,26 +22,9 @@ function pinCurrentPlate() {
     const target = new URL(link.href, location.href);
     if (target.origin !== location.origin) continue;
     if (target.pathname === path && !target.hash) link.setAttribute('aria-current', 'page');
-    // The works plate keeps its pin on the home page and on each work's own page.
-    else if (target.hash === '#works' && (path === '/' || path.startsWith('/projects/'))) link.dataset.current = '';
+    // The works plate keeps its pin on each work's own page.
+    else if (target.pathname === '/works/' && path.startsWith('/projects/')) link.dataset.current = '';
   }
-}
-
-// Split-flap lettering: each letter clacks through a few cards before landing on its own.
-const flapCards = {
-  upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-  lower: 'abcdefghijklmnopqrstuvwxyz',
-  digit: '0123456789',
-  kana: 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン'
-};
-const wide = /[　-ヿ㐀-鿿＀-￯]/;
-
-function cardsFor(letter) {
-  if (/[A-Z]/.test(letter)) return flapCards.upper;
-  if (/[a-z]/.test(letter)) return flapCards.lower;
-  if (/[0-9]/.test(letter)) return flapCards.digit;
-  if (wide.test(letter)) return flapCards.kana;
-  return '';
 }
 
 // Splits text into letters. "text" keeps one readable copy for assistive tech,
@@ -89,49 +72,9 @@ function splitFlaps(element, mode) {
   return [...element.querySelectorAll('.flap-char')];
 }
 
-function flipFlaps(element, { stagger = 1, turns = 4 } = {}) {
-  if (reduced.matches) return;
-  const chars = splitFlaps(element).filter(char => cardsFor(char.dataset.final ?? char.textContent));
-  if (!chars.length) return;
-  clearInterval(element.flapTimer);
-  element.classList.add('flapping');
-  // Read every width first, then pin them, so the line does not shuffle while cards change.
-  const finals = chars.map(char => char.dataset.final ?? char.textContent);
-  const widths = chars.map(char => char.getBoundingClientRect().width);
-  chars.forEach((char, index) => {
-    char.dataset.final = finals[index];
-    if (!char.style.width) char.style.width = widths[index] + 'px';
-  });
-  let tick = 0;
-  const last = (chars.length - 1) * stagger + turns + 2;
-  element.flapTimer = setInterval(() => {
-    tick++;
-    chars.forEach((char, index) => {
-      const start = index * stagger;
-      if (tick <= start) return;
-      const end = start + turns + (index % 3);
-      if (tick > end + 1) return;
-      const cards = cardsFor(finals[index]);
-      char.textContent = tick > end ? finals[index] : cards[Math.floor(Math.random() * cards.length)];
-      char.animate([{ transform: 'rotateX(75deg)', filter: 'brightness(.6)' }, { transform: 'none' }], { duration: 55, easing: 'ease-out' });
-    });
-    if (tick > last) { clearInterval(element.flapTimer); element.classList.remove('flapping'); }
-  }, 60);
-}
-
 function wireFlaps() {
-  const labels = [...document.querySelectorAll(':is(.section-label, .type-label) .type-text')];
-  for (const label of labels) splitFlaps(label, label.closest('[aria-hidden="true"]') ? 'hidden' : 'text');
-  const headings = [...document.querySelectorAll('main :is(h1:not(#welcome-title), h2)')];
-  for (const heading of headings) splitFlaps(heading, 'text');
-  const keys = [...document.querySelectorAll('.site-nav a, .chapter-link')];
-  for (const key of keys) splitFlaps(key, 'label');
-  if (reduced.matches) return;
-  whenVisible(labels, label => flipFlaps(label, { stagger: 1, turns: 5 }), { threshold: 1 });
-  whenVisible(headings, heading => flipFlaps(heading, { stagger: 1, turns: 3 }), { threshold: .6 });
-  for (const key of keys) {
-    key.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') flipFlaps(key, { stagger: 0, turns: 3 }); });
-    key.addEventListener('focus', () => flipFlaps(key, { stagger: 0, turns: 3 }));
+  for (const label of document.querySelectorAll(':is(.section-label, .type-label) .type-text')) {
+    splitFlaps(label, label.closest('[aria-hidden="true"]') ? 'hidden' : 'text');
   }
 }
 
@@ -146,140 +89,6 @@ function springKeys() {
     key.classList.add('key-spring');
     key.addEventListener('animationend', () => key.classList.remove('key-spring'), { once: true });
   });
-}
-
-// Moving between pages: a gantry crane rolls in along the top edge. On the way out its trolley runs left to right
-// and hoists away each part it passes over; on the next page it runs back and lowers that page's parts into place.
-const gantryArt = `<div class="gantry-rail"></div>
-  <img class="gantry-gear gantry-gear--left" src="/notebook/gears/brass-12.svg" alt="" width="46" height="46">
-  <img class="gantry-gear gantry-gear--right" src="/notebook/gears/green-8.svg" alt="" width="38" height="38">
-  <div class="gantry-trolley"><span class="gantry-cable"></span><span class="gantry-hook"></span></div>`;
-
-function buildGantry(mode) {
-  document.querySelector('.gantry')?.remove();
-  const gantry = document.createElement('div');
-  gantry.className = 'gantry gantry--' + mode;
-  gantry.setAttribute('aria-hidden', 'true');
-  gantry.innerHTML = gantryArt;
-  document.body.append(gantry);
-  return gantry;
-}
-
-// The parts are the smallest sensible pieces on screen: a heading, a paragraph, a picture, a button or a card.
-const wholePart = 'img, svg, picture, video, canvas, figure, p, h1, h2, h3, h4, h5, h6, li, a, button, dt, dd, blockquote, pre, .work-card, .flap-word, .lantern-switch, .wordmark';
-function pageParts(limit = 36) {
-  const viewArea = innerWidth * innerHeight;
-  const parts = [];
-  const visit = element => {
-    if (parts.length >= limit || element.matches('script, style, template, .gantry, dialog:not([open])')) return;
-    const box = element.getBoundingClientRect();
-    const style = getComputedStyle(element);
-    if (style.display === 'contents') { [...element.children].forEach(visit); return; }
-    if (!box.width || !box.height || style.visibility === 'hidden' || style.position === 'fixed') return;
-    if (box.bottom < 0 || box.top > innerHeight || box.right < 0 || box.left > innerWidth) return;
-    const kids = [...element.children];
-    if (!kids.length || element.matches(wholePart) || (box.width * box.height < viewArea * .12 && !element.matches('.site-header, .site-nav'))) parts.push({ element, box });
-    else kids.forEach(visit);
-  };
-  document.querySelectorAll('.site-header, main, .site-footer').forEach(region => [...region.children].forEach(visit));
-  return parts;
-}
-
-const tilt = () => (Math.random() * 10 - 5).toFixed(1) + 'deg';
-
-// The trolley crosses the rail at an even pace; a part is handled the moment the hook is over its middle.
-const sweep = { start: 120, length: 520, trolley: 46 };
-function hookReaches(box, outbound) {
-  const share = (box.left + box.width / 2 + sweep.trolley / 2) / (innerWidth + sweep.trolley);
-  // Parts under the same spot (common on a phone) go one after another, top first.
-  return sweep.start + sweep.length * (outbound ? share : 1 - share) + Math.max(0, box.top) / innerHeight * 90;
-}
-
-function dismantle(parts) {
-  // Outbound, left to right: each part is shaken loose under the hook and hoisted away.
-  parts.forEach(({ element, box }) => {
-    const turn = tilt();
-    element.animate([
-      { translate: '0 0', rotate: '0deg' },
-      { translate: '0 3px', rotate: '0deg', offset: .12 },
-      { translate: '0 -4px', rotate: turn, offset: .3 },
-      { translate: '0 ' + (-(box.bottom + 80)) + 'px', rotate: turn }
-    ], { duration: 340, delay: Math.max(0, hookReaches(box, true) - 90), easing: 'cubic-bezier(.45, 0, .8, .3)', fill: 'forwards' });
-  });
-}
-
-function assemble(parts) {
-  // Return trip, right to left: each part is lowered from the hook and lands as the hook passes.
-  return parts.map(({ element, box }) => element.animate([
-    { translate: '0 ' + (-(box.bottom + 80)) + 'px', rotate: tilt() },
-    { translate: '0 5px', rotate: '0deg', offset: .72 },
-    { translate: '0 -2px', rotate: '0deg', offset: .86 },
-    { translate: '0 0', rotate: '0deg' }
-  ], { duration: 400, delay: Math.max(0, hookReaches(box, false) - 230), easing: 'cubic-bezier(.3, .6, .4, 1)', fill: 'backwards' }));
-}
-
-function wireDoors() {
-  const root = document.documentElement;
-  if (root.classList.contains('page-assembling')) {
-    const gantry = buildGantry('arrive');
-    const finish = () => { root.classList.remove('page-assembling'); gantry.remove(); };
-    try {
-      // Measured and hung on the crane in the same frame the page is shown, so no part is seen in place first.
-      root.classList.add('page-built');
-      root.classList.remove('page-assembling');
-      const runs = assemble(pageParts());
-      Promise.all(runs.map(run => run.finished)).catch(() => {}).then(() => setTimeout(() => { gantry.classList.add('gantry--retract'); setTimeout(finish, 220); }, 0));
-    } catch { finish(); }
-  }
-  addEventListener('pageshow', event => {
-    if (!event.persisted) return;
-    root.classList.remove('page-dismantling', 'page-assembling');
-    document.querySelector('.gantry')?.remove();
-    document.getAnimations().forEach(run => { if (run instanceof CSSAnimation) return; run.cancel(); });
-  });
-  if (reduced.matches) return;
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href]');
-    if (!link || link.target || link.hasAttribute('download') || root.classList.contains('page-dismantling')) return;
-    const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || url.pathname === location.pathname) return;
-    event.preventDefault();
-    try { sessionStorage.setItem('workshop-door', '1'); } catch { /* The next page just opens without the crane. */ }
-    buildGantry('leave');
-    root.classList.add('page-dismantling');
-    dismantle(pageParts());
-    setTimeout(() => { location.href = url.href; }, sweep.start + sweep.length + 180);
-  });
-}
-
-// Turning a gear pair by hand: the same --gear-kick the welcome button uses.
-function turnGears(pair, degrees, seconds) {
-  if (!pair) return;
-  const current = parseFloat(pair.style.getPropertyValue('--gear-kick')) || 0;
-  pair.style.setProperty('--gear-turn', seconds + 's');
-  pair.style.setProperty('--gear-kick', (current + degrees) + 'deg');
-  setTimeout(() => pair.style.removeProperty('--gear-turn'), seconds * 1000 + 50);
-}
-
-// A belt runs only while the gear that drives it turns.
-function runBelts() {
-  if (reduced.matches) return;
-  const run = (belt, pair) => {
-    belt.classList.remove('belt-run');
-    void belt.offsetWidth;
-    belt.classList.add('belt-run');
-    turnGears(pair, -180, .9);
-  };
-  whenVisible([...document.querySelectorAll('.gear-rule')], rule => run(rule, rule.querySelector('[data-gears]')), { threshold: 1 });
-  const welcomeBelt = document.querySelector('.welcome-belt');
-  if (welcomeBelt) whenVisible([welcomeBelt], belt => setTimeout(() => run(belt, document.querySelector('.welcome-mechanism [data-gears]')), 1600), { threshold: 0 });
-}
-
-function watchWelcome() {
-  const welcome = document.querySelector('.welcome');
-  if (!welcome || !('IntersectionObserver' in window)) { welcome?.classList.add('welcome-visible'); return; }
-  new IntersectionObserver(([entry]) => welcome.classList.toggle('welcome-visible', entry.isIntersecting)).observe(welcome);
 }
 
 // Screenshots stay in view; a crank pans each one from top to bottom on hover, focus or touch.
@@ -359,26 +168,11 @@ function hangReadingTag() {
   }, { passive: true });
 }
 
-function rollDrum(drum, digit, steps = 8) {
-  let tick = 0;
-  const timer = setInterval(() => {
-    drum.textContent = ++tick >= steps ? digit : String((Number(drum.textContent) + 1) % 10);
-    drum.animate([{ transform: 'translateY(-35%)' }, { transform: 'none' }], { duration: 70, easing: 'ease-out' });
-    if (tick >= steps) clearInterval(timer);
-  }, 80);
-}
-
-function rollCounters() {
-  const drums = [...document.querySelectorAll('[data-drum]')];
-  if (!drums.length || reduced.matches) return;
-  whenVisible(drums, drum => rollDrum(drum, drum.textContent), { threshold: 1 });
-}
-
 function setNight(on, switching) {
   const root = document.documentElement;
   if (switching && !reduced.matches) {
     root.classList.add('workshop-switching');
-    setTimeout(() => root.classList.remove('workshop-switching'), 600);
+    setTimeout(() => root.classList.remove('workshop-switching'), 250);
   }
   if (on) root.dataset.workshop = 'night';
   else delete root.dataset.workshop;
@@ -412,7 +206,7 @@ const skyDial = `<svg class="sky-dial" viewBox="-50 -50 100 100" aria-hidden="tr
   <line x1="-50" y1="0" x2="50" y2="0" stroke="#6f513b" stroke-width="1.2"/>
 </svg>`;
 
-// A lantern in the header: a gust blows it out for the night workshop, a struck match lights it again.
+// Dark mode switch: a lantern in the header with a sky dial behind it.
 function addLantern() {
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -420,8 +214,8 @@ function addLantern() {
   button.type = 'button';
   button.className = 'lantern-switch';
   button.setAttribute('role', 'switch');
-  button.setAttribute('aria-label', '夜の工房（ランタンの灯りを消す）');
-  button.innerHTML = '<span class="lantern">' + lanternArt + '<span class="lantern-gust" aria-hidden="true"><i></i><i></i><i></i></span><span class="lantern-match" aria-hidden="true"></span></span>';
+  button.setAttribute('aria-label', 'ダークモード');
+  button.innerHTML = '<span class="lantern">' + lanternArt + '</span>';
   // Behind the lantern a sky dial turns half a revolution with each press: the sun sets and the moon rises.
   button.insertAdjacentHTML('afterbegin', '<span class="sky-window" aria-hidden="true">' + skyDial + '</span>');
   let turns = document.documentElement.dataset.workshop === 'night' ? 1 : 0;
@@ -430,158 +224,14 @@ function addLantern() {
   button.setAttribute('aria-checked', String(night));
   setNight(night, false);
   header.append(button);
-  let timers = [];
+  // The room changes at once; only the sky dial turns, in a quarter of a second.
   button.addEventListener('click', () => {
     const on = button.getAttribute('aria-checked') !== 'true';
-    timers.forEach(clearTimeout);
     turns++;
     button.style.setProperty('--sky-turn', turns * 180 + 'deg');
-    button.classList.remove('lantern-gusting', 'lantern-striking');
     button.setAttribute('aria-checked', String(on));
-    try { localStorage.setItem(storageKey, on ? 'night' : 'day'); } catch { /* The lantern still works for this page. */ }
-    if (reduced.matches) { setNight(on, false); return; }
-    void button.offsetWidth;
-    // The room changes at the moment the flame goes out, or catches.
-    if (on) {
-      button.classList.add('lantern-gusting');
-      timers = [setTimeout(() => setNight(true, true), 380), setTimeout(() => button.classList.remove('lantern-gusting'), 1300)];
-    } else {
-      button.classList.add('lantern-striking');
-      timers = [setTimeout(() => setNight(false, true), 560), setTimeout(() => button.classList.remove('lantern-striking'), 950)];
-    }
-  });
-}
-
-// Five presses on the gear stamp roll the counter to the year the workshop is aiming for.
-function hide2112() {
-  const stamp = document.querySelector('.stamp-button');
-  if (!stamp) return;
-  const note = document.createElement('p');
-  note.className = 'year-2112';
-  note.setAttribute('role', 'status');
-  note.hidden = true;
-  note.innerHTML = '<span class="counter-row" aria-hidden="true">' + '<span class="counter-drum">0</span>'.repeat(4) +
-    '</span><span><span class="sr-only">2112年。</span>ドラえもんの生まれる年へ、修理は続きます。</span>';
-  document.body.append(note);
-  const drums = note.querySelectorAll('.counter-drum');
-  let presses = 0;
-  let hideTimer = 0;
-  stamp.addEventListener('click', () => {
-    if (++presses % 5) return;
-    stamp.classList.remove('spinning');
-    void stamp.offsetWidth;
-    stamp.classList.add('spinning');
-    note.hidden = false;
-    [...'2112'].forEach((digit, index) => {
-      if (reduced.matches) drums[index].textContent = digit;
-      else { drums[index].textContent = '0'; rollDrum(drums[index], digit, 6 + index * 3); }
-    });
-    note.classList.remove('toast-leaving');
-    clearTimeout(hideTimer);
-    // Like a toast: it drops from the top, stays three seconds, then lifts away.
-    hideTimer = setTimeout(() => {
-      if (reduced.matches) { note.hidden = true; return; }
-      note.classList.add('toast-leaving');
-      hideTimer = setTimeout(() => { note.hidden = true; note.classList.remove('toast-leaving'); }, 300);
-    }, 3000);
-  });
-}
-
-// Toy: grab any gear pair beside a heading and fling it; it spins on with momentum and lets off steam.
-function spinnableGears() {
-  if (reduced.matches) return;
-  for (const pair of document.querySelectorAll(':is(.gear-rule, .welcome-mechanism) [data-gears]')) {
-    if (pair.closest('a, button')) continue;
-    pair.classList.add('gear-toy');
-    let angle = 0;
-    let speed = 0;
-    let frame = 0;
-    let travelled = 0;
-    const set = () => pair.style.setProperty('--gear-kick', angle.toFixed(1) + 'deg');
-    const pointerAngle = event => {
-      const box = pair.querySelector('.gear-wheel--brass').getBoundingClientRect();
-      return Math.atan2(event.clientY - (box.top + box.height / 2), event.clientX - (box.left + box.width / 2)) * 180 / Math.PI;
-    };
-    function coast(last) {
-      frame = requestAnimationFrame(now => {
-        const step = Math.min(48, now - last);
-        angle += speed * step;
-        travelled += Math.abs(speed * step);
-        speed *= Math.pow(.965, step / 16);
-        set();
-        if (travelled > 1440) { travelled = 0; puff(pair); }
-        if (Math.abs(speed) > .01) coast(now);
-        else { frame = 0; pair.style.removeProperty('--gear-turn'); }
-      });
-    }
-    pair.addEventListener('pointerdown', event => {
-      event.preventDefault();
-      cancelAnimationFrame(frame);
-      angle = parseFloat(pair.style.getPropertyValue('--gear-kick')) || 0;
-      pair.style.setProperty('--gear-turn', '0s');
-      pair.setPointerCapture(event.pointerId);
-      pair.classList.add('gear-grabbed');
-      let previous = pointerAngle(event);
-      let lastTime = event.timeStamp;
-      speed = 0;
-      const move = moveEvent => {
-        const now = pointerAngle(moveEvent);
-        let delta = now - previous;
-        if (delta > 180) delta -= 360;
-        if (delta < -180) delta += 360;
-        previous = now;
-        angle += delta;
-        travelled += Math.abs(delta);
-        const elapsed = Math.max(1, moveEvent.timeStamp - lastTime);
-        lastTime = moveEvent.timeStamp;
-        speed = speed * .5 + (delta / elapsed) * .5;
-        set();
-      };
-      const release = () => {
-        pair.classList.remove('gear-grabbed');
-        pair.removeEventListener('pointermove', move);
-        // A tap with no drag still gives the wheel a friendly nudge.
-        if (Math.abs(speed) < .05 && travelled < 4) speed = .6;
-        speed = Math.max(-3, Math.min(3, speed));
-        const belt = pair.closest('.gear-rule');
-        if (belt && Math.abs(speed) > .3) { belt.classList.remove('belt-run'); void belt.offsetWidth; belt.classList.add('belt-run'); }
-        coast(performance.now());
-      };
-      pair.addEventListener('pointermove', move);
-      pair.addEventListener('pointerup', release, { once: true });
-      pair.addEventListener('pointercancel', release, { once: true });
-    });
-  }
-}
-
-function puff(anchor) {
-  const box = anchor.getBoundingClientRect();
-  const cloud = document.createElement('span');
-  cloud.className = 'steam-puff';
-  cloud.setAttribute('aria-hidden', 'true');
-  cloud.style.left = box.left + box.width * .3 + 'px';
-  cloud.style.top = box.top + 'px';
-  document.body.append(cloud);
-  cloud.addEventListener('animationend', () => cloud.remove());
-}
-
-// Toy: a click on bare paper strikes a little brass cog and a few sparks off the page.
-function paperSparks() {
-  if (reduced.matches) return;
-  let live = 0;
-  document.addEventListener('click', event => {
-    if (live > 6 || event.target.closest('a, button, input, textarea, select, label, img, svg, video, iframe, dialog, .gear-toy, .reading-hanger, .work-card')) return;
-    if (String(getSelection()).trim()) return;
-    const spark = document.createElement('span');
-    spark.className = 'paper-spark';
-    spark.setAttribute('aria-hidden', 'true');
-    spark.style.left = event.clientX + 'px';
-    spark.style.top = event.clientY + 'px';
-    spark.style.setProperty('--drift', (Math.random() * 40 - 20).toFixed(0) + 'px');
-    spark.innerHTML = '<img src="/notebook/gears/brass-12.svg" alt="" width="18" height="18"><i></i><i></i><i></i><i></i>';
-    document.body.append(spark);
-    live++;
-    setTimeout(() => { spark.remove(); live--; }, 900);
+    try { localStorage.setItem(storageKey, on ? 'night' : 'day'); } catch { /* The switch still works for this page. */ }
+    setNight(on, true);
   });
 }
 
@@ -589,14 +239,7 @@ export function wireWorkshopMechanisms() {
   pinCurrentPlate();
   wireFlaps();
   springKeys();
-  wireDoors();
-  runBelts();
-  watchWelcome();
   wireCases();
-  rollCounters();
   hangReadingTag();
-  spinnableGears();
-  paperSparks();
   addLantern();
-  hide2112();
 }

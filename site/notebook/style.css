@@ -33,26 +33,6 @@ img { max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid #814322; outline-offset: 4px; }
-html:has(.notebook-opening[open]) { overflow: hidden; }
-.notebook-opening:not([open]) { display: none; }
-.notebook-opening[open] {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow: hidden;
-  background: #f8f4e9;
-  color: var(--ink);
-}
-.notebook-opening::backdrop { background: transparent; }
-.notebook-opening.opening-finished { opacity: 0; transition: opacity 160ms linear; }
 ::selection { color: #302822; background: #e8c78d; }
 .skip-link { position: absolute; left: 1rem; top: 0; z-index: 10; transform: translateY(-130%); padding: .6rem 1.2rem; background: var(--green); color: white; }
 .skip-link:focus { transform: none; }
@@ -109,15 +89,34 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
 .welcome-copy { align-self: end; position: relative; z-index: 1; container-type: inline-size; }
 .section-label { color: var(--green); display: inline-flex; align-items: center; gap: .7rem; font: .78rem/1.4 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .section-label::before { content: ""; width: 1.6rem; border-bottom: 1px solid var(--rust); }
-.welcome h1 { margin: 0; font: 400 clamp(1.8rem, 15cqi, 6.4rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.059em; }
-.welcome h1 span { display: block; width: fit-content; white-space: nowrap; }
-.welcome h1 span:last-child { position: relative; color: var(--green); font-style: italic; }
-.welcome h1 span:last-child::after {
+.welcome-script { margin: 0; font: 400 clamp(1.8rem, 15cqi, 6.4rem)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.059em; }
+.welcome-script span { display: block; width: fit-content; white-space: nowrap; }
+.welcome-script span:last-child { position: relative; color: var(--green); font-style: italic; }
+.welcome-script span:last-child::after {
   content: ""; display: block; width: 74%; height: .055em; margin: .07em 0 0 .045em;
   background: #b76d4c; transform: rotate(-1.65deg);
   clip-path: polygon(0 60%, 28% 17%, 68% 10%, 100% 34%, 98% 54%, 55% 75%, 12% 100%, 0 85%);
 }
-.welcome-entry { grid-column: 1; align-self: start; margin-top: clamp(1.5rem, 3.5vw, 3rem); }
+.welcome-entry { grid-column: 1; align-self: start; margin-top: clamp(1.2rem, 2.6vw, 2.2rem); }
+.welcome-strength { margin: .2rem 0 .7rem; font: 700 clamp(1.35rem, 2.5vw, 2.05rem)/1.5 var(--hand); color: var(--ink); letter-spacing: .02em; text-wrap: balance; }
+.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1rem 0 0; }
+.welcome-secondary { display: inline-flex; align-items: center; min-height: 44px; color: var(--green); font-size: .92rem; text-underline-offset: .35em; }
+.welcome-secondary span { color: var(--rust); margin-left: .3rem; }
+.welcome-highlights { grid-column: 1 / -1; margin-top: clamp(1.8rem, 4vw, 3rem); }
+.highlights-title { margin: 0 0 .7rem; font: 700 1rem/1.5 var(--hand); color: var(--green); letter-spacing: .04em; }
+.welcome-highlights ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.2rem); list-style: none; margin: 0; padding: 0; }
+.highlight-card {
+  display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: .95rem 1.1rem 1rem; color: var(--ink); text-decoration: none;
+  background: #fbf7ec; border: 1px solid var(--line); border-top: 3px solid var(--brass, #b48c52); border-radius: .2rem .2rem .3rem .3rem;
+  box-shadow: 0 2px 0 #d3c8a459;
+}
+.highlight-card:is(:hover, :focus-visible) { border-color: var(--green); border-top-color: var(--rust); }
+.highlight-work { font-size: .8rem; font-weight: 700; color: var(--rust); letter-spacing: .03em; }
+.highlight-title { font: 700 clamp(1rem, 1.35vw, 1.12rem)/1.5 var(--hand); color: var(--green); }
+.highlight-text { font-size: .86rem; line-height: 1.75; color: #4f4741; }
+.highlight-more { margin-top: auto; padding-top: .3rem; font-size: .8rem; color: var(--green); }
+:root[data-workshop="night"] .highlight-card { background: #312a25; color: inherit; }
+:root[data-workshop="night"] .highlight-text { color: #cfc5b6; }
 .workshop-entry {
   display: inline-flex; align-items: center; gap: .7rem;
   min-height: 44px; padding: .2rem .7rem .2rem 0;
@@ -134,15 +133,9 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
 .portrait-looking, .portrait:enabled[aria-pressed=true] .portrait-working { opacity: 0; }
 .portrait:enabled[aria-pressed=true] .portrait-looking { opacity: 1; }
 .gear-pair { display: inline-block; flex: none; position: relative; width: 5.2rem; aspect-ratio: 150 / 106; pointer-events: none; }
-.workshop-entry .gear-pair { width: 3.35rem; }
 .gear-wheel { position: absolute; display: block; height: auto; transform-origin: center; }
 .gear-wheel--brass { left: 0; top: 9.434%; width: 64%; }
 .gear-wheel--green { left: 51.333%; top: .943%; width: 45.333%; }
-.welcome-mechanism {
-  position: absolute; right: 0; bottom: 0; width: clamp(6rem, 11vw, 9rem); height: clamp(1.9rem, 2.9vw, 2.5rem);
-  overflow: hidden; pointer-events: none; opacity: .42;
-}
-.welcome-mechanism .gear-pair { position: absolute; top: 0; right: -5%; width: 100%; }
 .gear-rule {
   display: flex; gap: .65rem; flex: 1; align-items: center; min-width: 2.7rem; max-width: 14rem;
   color: var(--line); pointer-events: none;
@@ -196,6 +189,8 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
 .chapter-link:is(:hover,:focus-visible) { background: #324940; }
 .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 6vw, 6rem); align-items: start; padding-block: 2.8rem 4.2rem; border-top: 1px solid var(--line); }
 .contact-heading .english-heading { margin-bottom: 1rem; }
+.contact-page { border-top: 0; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); align-items: center; }
+.contact-wave { display: block; width: min(15rem, 60%); height: auto; margin-top: 1.4rem; }
 .contact-body > p { margin: 0 0 1.1rem; }
 .contact-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 .contact-links a { display: grid; grid-template-columns: 18px 4.2rem minmax(0, 1fr); align-items: center; gap: .3rem .9rem; min-height: 3.2rem; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: .2rem .3rem .2rem .15rem; color: var(--ink); text-decoration: none; }
@@ -214,21 +209,17 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
 .stamp-imprint { position: absolute; right: .3rem; top: -1.5rem; font: bold 1rem var(--hand); padding: .05rem .35rem; border: 2px double var(--rust); color: var(--rust); opacity: 0; transform: rotate(-9deg); }
 .stamp-button[aria-pressed=true] .stamp-imprint { opacity: 1; }
 @media (prefers-reduced-motion:no-preference) {
-  body:has(.notebook-opening[open]) .welcome :is(h1,.portrait,.ink-lettering) { opacity: 0; }
-  .welcome.welcome-writing h1 span { color: transparent; }
-  .welcome-writing h1 span:last-child::after { transform-origin: left; transform: scaleX(0); }
+  .welcome.welcome-writing .welcome-script span { color: transparent; }
+  .welcome-writing .welcome-script span:last-child::after { transform-origin: left; transform: scaleX(0); }
   .welcome-writing .portrait { opacity: 0; }
   .welcome-finishing {
     --underline-duration: 130ms;
   }
-  .welcome-finishing h1 span:last-child::after { animation: ink-underline var(--underline-duration) var(--underline-start) ease-out both; }
+  .welcome-finishing .welcome-script span:last-child::after { animation: ink-underline var(--underline-duration) var(--underline-start) ease-out both; }
   .welcome-finishing .portrait { animation: welcome-figure calc(var(--underline-start) + var(--underline-duration)) ease-in-out both; }
   .ink-final-word { --row-delay: calc(var(--underline-start) - var(--ending-duration)); }
   .ink-trace { stroke-dasharray: 1; animation: ink-track var(--duration) calc(var(--row-delay, 0ms) + var(--start)) linear both; }
   .ink-finish { animation: ink-spread .035s calc(var(--row-delay, 0ms) + var(--start)) linear both; }
-  .gear-wheel--brass { transform: rotate(var(--gear-scroll, 0deg)); rotate: var(--gear-kick, 0deg); }
-  .gear-wheel--green { transform: rotate(calc(-1.5 * var(--gear-scroll, 0deg))); rotate: calc(-1.5 * var(--gear-kick, 0deg)); }
-  .gear-wheel { transition: rotate .32s cubic-bezier(.2,.65,.3,1); }
   .site-header::after { animation: draw-line .48s ease-out both; }
   .wordmark img { animation: stamp-in .3s ease-out; }
   .portrait img { transition: opacity .42s ease-in-out; }
@@ -260,9 +251,10 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
   .welcome-drawing { grid-area: 1 / 1; width: min(89%, 25rem); justify-self: center; }
   .portrait { width: min(75%, 15.5rem); }
   .welcome-copy { grid-row: 2; margin-top: 1rem; }
-  .welcome h1 { font-size: clamp(1.8rem, 15cqi, 4.85rem); }
+  .welcome-script { font-size: clamp(1.8rem, 15cqi, 4.85rem); }
   .welcome-entry { grid-row: 3; margin-top: .9rem; }
-  .workshop-entry .gear-pair { width: 2.65rem; }
+  .welcome-highlights { grid-row: 4; margin-top: 1.4rem; }
+  .welcome-highlights ul { grid-template-columns: 1fr; gap: .55rem; }
   .work-gallery-header { gap: .65rem; }
   .gear-rule { gap: .35rem; }
   .message { padding-block: 2rem 1.6rem; }
@@ -280,10 +272,10 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
   .nameplate img { height: 120%; }
   .site-footer { gap: .15rem .75rem; flex-wrap: wrap; padding-block: 1rem; }
   .site-footer > span:first-child { flex-basis: 100%; }
-  .nav-contact { display: none !important; }
+  /* 連絡先 is its own page now, so it keeps its plate; GitHub stays in the footer. */
+  .site-nav .github-link { display: none !important; }
 }
 @media (max-width: 360px) {
-  .welcome-mechanism { width: 3.6rem; height: 1.55rem; }
   .site-header { width: calc(100% - 1.25rem); gap: .4rem; flex-wrap: wrap; }
   .site-header a { min-height: 44px; white-space: nowrap; }
   .site-nav { margin-left: auto; gap: .4rem; }

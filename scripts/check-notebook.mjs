@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const dist = new URL('../dist/', import.meta.url);
 const notebookSource = new URL('../site/notebook/', import.meta.url);
 const kinds = ['mania', 'career', 'stream', 'voice', 'weather', 'moral', 'proxy', 'soccer'];
-const routes = ['/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
+const routes = ['/', '/thinking/', '/works/', '/research/', '/contact/', '/about/', ...kinds.map(kind => `/projects/${kind}/`)];
 const ids = new Map();
 const links = [];
 const pages = new Map();
@@ -19,13 +19,12 @@ for (const pathname of routes) {
   assert.equal(url.origin, origin);
   assert.equal(url.pathname, pathname);
   assert.ok(html.includes(`property="og:url" content="${url.href}"`));
-  assert.ok(html.includes(`property="og:image" content="${origin}/og-image.png?v=workshop-20261124"`));
+  assert.ok(html.includes(`property="og:image" content="${origin}/og-image.png?v=paper-20261208"`));
   assert.match(html, /<html lang="ja">/);
   assert.match(html, /<title>[^<]+<\/title>/);
   assert.match(html, /<main id="main"[^>]*>[\s\S]*?<h1\b/, `Content must be rendered without JavaScript on ${pathname}`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `Invalid primary heading count on ${pathname}`);
-  const openingCount = (html.match(/<dialog class="notebook-opening"/g) || []).length;
-  assert.equal(openingCount, pathname === '/' ? 1 : 0, `Unexpected opening dialog count on ${pathname}`);
+  assert.doesNotMatch(html, /notebook-opening|gantry/, `Removed opening or page-change animation is back on ${pathname}`);
   assert.doesNotMatch(html, /<!-- notebook-content -->|採用担当の方へ|href="[^"]*#search"|role="search"|id="search"/);
   const pageIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(pageIds).size, pageIds.length, `Duplicate id on ${pathname}`);
@@ -49,39 +48,11 @@ for (const [page, target] of links) {
   checkedFiles.add(filename);
 }
 for (const kind of kinds) {
-  assert.ok(pages.get('/').includes(`id="work-${kind}" class="work-card" href="/projects/${kind}/"`), `Missing work card: ${kind}`);
+  assert.ok(pages.get('/works/').includes(`id="work-${kind}" class="work-card" href="/projects/${kind}/"`), `Missing work card: ${kind}`);
   const backLinks = [...pages.get(`/projects/${kind}/`).matchAll(/class="work-back" href="([^"]+)"/g)];
-  assert.deepEqual(backLinks.map(link => link[1]), Array(2).fill(`/#work-${kind}`), `Incorrect return destination for ${kind}`);
+  assert.deepEqual(backLinks.map(link => link[1]), Array(2).fill(`/works/#work-${kind}`), `Incorrect return destination for ${kind}`);
 }
 assert.doesNotMatch(pages.get('/'), /この夢に向けた一歩として/);
-for (const variant of ['pc', 'sp']) {
-  const asset = await readFile(new URL(`assets/opening/${variant}.webp`, dist));
-  assert.equal(asset.toString('ascii', 8, 12), 'WEBP');
-  const [width, height] = variant === 'pc' ? [1280, 800] : [390, 844];
-  const durations = [];
-  for (let pos = 12; pos < asset.length;) {
-    const type = asset.toString('ascii', pos, pos + 4);
-    const size = asset.readUInt32LE(pos + 4);
-    const chunk = asset.subarray(pos + 8, pos + 8 + size);
-    if (type === 'VP8X') {
-      assert.equal(chunk[0], 2, 'Opening must have animation and an opaque canvas');
-      assert.equal(chunk.readUIntLE(4, 3) + 1, width);
-      assert.equal(chunk.readUIntLE(7, 3) + 1, height);
-    } else if (type === 'ANIM') {
-      assert.deepEqual([...chunk], [233, 244, 248, 255, 1, 0], 'Play once on the Figma paper colour');
-    } else if (type === 'ANMF') {
-      assert.equal(chunk[15], 2, 'Copy opaque pixels without blending or clearing the previous frame');
-      assert.equal(chunk.toString('ascii', 16, 20), 'VP8L', 'Every update must be lossless');
-      assert.equal(chunk[24], 0x2f);
-      assert.equal((chunk.readUInt32LE(25) >>> 28) & 1, 0, 'No alpha or matte in the animation canvas');
-      durations.push(chunk.readUIntLE(12, 3));
-    }
-    pos += 8 + size + (size % 2);
-  }
-  assert.equal(durations.length, 77);
-  assert.equal(durations.at(-1), 500);
-  assert.equal(durations.reduce((sum, ms) => sum + ms, 0), 2755);
-}
 const aboutText = pages.get('/about/').replace(/<[^>]+>/g, '').replaceAll('&amp;', '&').replace(/\s+/g, '');
 for (const label of ['UBC', 'MATLAB', 'TOEIC Listening & Reading 公開テスト 905点', '2026年10月25日受験', 'TOEFL iBT 72点', '2025年7月', '実用英語技能検定準1級', '日商簿記検定3級']) {
   assert.ok(aboutText.includes(label.replace(/\s+/g, '')), `Missing About Me information: ${label}`);

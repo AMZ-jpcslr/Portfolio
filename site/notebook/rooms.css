@@ -1,0 +1,195 @@
+/* ---------- One motion language for every control ----------
+   Short (180ms), eased out, and only transform / shadow / colour, so nothing reflows.
+   With reduced motion, controls still change colour and outline but never move. */
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); --quick: .18s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.site-nav a, .workshop-entry, .chapter-link, .contact-links a, .room-card, .work-back, .bio-back) {
+    transition: translate var(--quick) var(--ease-out), box-shadow var(--quick) var(--ease-out),
+      border-color var(--quick), background-color var(--quick), color var(--quick);
+  }
+  :is(.site-nav a, .workshop-entry, .chapter-link):is(:hover, :focus-visible) { translate: 0 -1px; }
+  .workshop-entry:is(:hover, :focus-visible) { box-shadow: inset 0 1px #fff6d6aa, 0 4px 0 #6f513b66, 0 8px 14px -8px #6f513b88; }
+  .chapter-link:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px #c69a5688, inset 0 1px #ffffff22, 0 4px 0 #1d1915aa, 0 10px 16px -10px #1d1915; }
+  .contact-links a:is(:hover, :focus-visible) { translate: 0 -2px; box-shadow: 0 8px 16px -12px #3a291f; }
+  :is(.work-back, .bio-back):is(:hover, :focus-visible) { translate: -3px 0; }
+}
+
+/* ---------- Header follows the reader: hides while scrolling down, returns on the way up ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax -12px);
+}
+.site-header.is-stuck { border-bottom-color: transparent; }
+.site-header.is-stuck::before {
+  content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: -1px; height: 1px;
+  background: var(--line); box-shadow: 0 6px 10px -6px #3a291f33;
+}
+.reading-progress { z-index: 30; }
+/* The page meter is always on show: it hangs just below the header while the header shows, and from the top edge once it tucks away. */
+.reading-progress { translate: 0 0; }
+html:has(.site-header:not(.is-hidden)) .reading-progress,
+html:has(.site-header:focus-within) .reading-progress { translate: 0 var(--header-h, 0px); }
+@media (prefers-reduced-motion: no-preference) {
+  .site-header, .reading-progress { transition: translate .24s var(--ease-out); }
+  .site-header.is-hidden:not(:focus-within) { translate: 0 calc(-100% - 14px); }
+}
+
+/* ---------- 工房の案内: brass medal plaques that lead to each page ---------- */
+.rooms { padding-block: clamp(1.4rem, 4vw, 2.8rem); }
+.rooms--index { padding-top: .5rem; }
+.rooms--end { margin-top: clamp(1rem, 3vw, 2rem); border-top: 1px solid var(--line); }
+.rooms-heading { display: flex; align-items: center; gap: .9rem; margin: 0 0 1.1rem; color: var(--green); }
+.rooms-heading img { width: clamp(3.4rem, 6vw, 4.6rem); height: auto; }
+.rooms-heading p { margin: 0; }
+.rooms-heading em { display: block; margin-bottom: .15rem; font: normal clamp(1rem, 1.4vw, 1.15rem)/1.45 var(--hand); }
+.rooms-heading span { font-size: .92rem; font-weight: 700; letter-spacing: .04em; }
+.rooms-end-title { margin: 0 0 1rem; font: 500 clamp(1.2rem, 2vw, 1.45rem)/1.4 var(--hand); color: var(--green); }
+
+.room-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .9rem; }
+.room-card {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .95rem;
+  height: 100%; padding: 1rem 1.1rem 1rem 1rem;
+  border: 1px solid #d9caa7; border-radius: 8px;
+  background: linear-gradient(#fbf6ea, #f2e8d2); color: var(--ink); text-decoration: none;
+  box-shadow: inset 0 1px #fffaf0, 0 1px 0 #e1d2ae, 0 8px 16px -14px #6f513b;
+}
+.room-card:is(:hover, :focus-visible) { border-color: #b99357; box-shadow: inset 0 1px #fffaf0, 0 1px 0 #d6c49c, 0 14px 22px -14px #6f513b; }
+.room-card:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.room-medal {
+  position: relative; display: grid; place-items: center; width: 3.3rem; height: 3.3rem; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f7e6bb, #cba569 52%, #8e6a3f);
+  box-shadow: inset 0 1px #fff6d6, inset 0 -2px 4px #6f513b77, 0 2px 0 #6f513b55;
+}
+/* The ring of teeth around the medal: it turns a little as the hand reaches the plaque. */
+.room-medal::before { content: ""; position: absolute; inset: -5px; border: 2px dotted #a8803f; border-radius: 50%; }
+.room-icon { width: 1.75rem; height: 1.75rem; fill: none; stroke: #3a291f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.room-icon .fill { fill: #fff4d4; stroke: none; opacity: .75; }
+.room-icon .seal { fill: #b0352a; stroke: #5b1d16; stroke-width: 1; }
+.room-text { min-width: 0; }
+.room-en { display: block; font: .66rem/1.3 ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); }
+.room-text strong { display: block; font: 600 clamp(1.05rem, 1.5vw, 1.18rem)/1.35 var(--hand); color: var(--green); }
+.room-text small { display: block; margin-top: .1rem; font-size: .78rem; line-height: 1.5; color: #6d6458; }
+.room-arrow { color: var(--rust); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .room-medal::before { transition: rotate .45s var(--tick); }
+  .room-arrow { transition: translate var(--quick) var(--ease-out); }
+  .room-card:is(:hover, :focus-visible) { translate: 0 -2px; }
+  .room-card:is(:hover, :focus-visible) .room-medal::before { rotate: 40deg; }
+  .room-card:is(:hover, :focus-visible) .room-arrow { translate: 4px 0; }
+  .room-card:active { translate: 0 1px; box-shadow: inset 0 1px #fffaf0, 0 0 0 #0000; }
+}
+
+/* Phones: two plaques a row, the medal above the words. */
+@media (max-width: 700px) {
+  .room-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .room-card { grid-template-columns: 1fr; gap: .55rem; padding: .85rem .8rem .9rem; align-content: start; }
+  .room-medal { width: 2.7rem; height: 2.7rem; }
+  .room-icon { width: 1.45rem; height: 1.45rem; }
+  .room-arrow { position: absolute; top: .8rem; right: .85rem; }
+  .room-text small { font-size: .72rem; }
+}
+
+:root[data-workshop="night"] .room-card { background: linear-gradient(#352d27, #2e2722); border-color: #4d4239; color: var(--ink); box-shadow: inset 0 1px #ffffff0d, 0 8px 16px -12px #000; }
+:root[data-workshop="night"] .room-card:is(:hover, :focus-visible) { border-color: var(--brass); }
+:root[data-workshop="night"] .room-text small { color: #bfb39f; }
+@media (forced-colors: active) {
+  .room-card { border-color: LinkText; }
+  .room-medal::before { border-color: LinkText; }
+}
+@media print { .rooms, .site-header { position: static; } .rooms { display: none; } }
+
+/* Room under the bar for the hanging page counter, so it never sits on a page's first link. */
+main#main { padding-top: 2.6rem; }
+main#main:has(> .welcome:first-child) { padding-top: 0; }
+/* With reduced motion the header never tucks away, so the meter always hangs below it. */
+@media (prefers-reduced-motion: reduce) { .reading-progress { translate: 0 var(--header-h, 0px) !important; } }
+
+/* ---------- はじめにお読みください: the reading order for a busy reader ---------- */
+.reading-guide { padding-block: clamp(1.8rem, 4vw, 2.8rem); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.reading-guide-head h2 { margin: .3rem 0 .4rem; font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1.4 var(--hand); color: var(--green); }
+.reading-guide-head p { margin: 0 0 1.1rem; font-size: .93rem; color: #4f4741; }
+.reading-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; counter-reset: step; }
+.reading-steps li { position: relative; }
+.reading-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -.68rem; top: 50%; translate: 0 -50%; color: var(--rust); font-size: .85rem; }
+.reading-steps a {
+  display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; height: 100%; padding: .85rem .9rem; color: var(--ink); text-decoration: none;
+  background: #fbf7ec; border: 1px solid var(--line); border-radius: .25rem; box-shadow: 0 2px 0 #d3c8a459;
+}
+.reading-steps a:is(:hover, :focus-visible) { border-color: var(--green); }
+.reading-step-no {
+  grid-row: 1 / 3; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: linear-gradient(var(--brass-light, #e8cf9a), #b48c52); border: 1px solid var(--brass-dark, #6f513b); color: #3a291f; font: 700 .95rem/1 Georgia, serif;
+}
+.reading-step-text strong { display: block; font-size: .95rem; line-height: 1.45; color: var(--green); }
+.reading-step-text small { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.55; color: #5b524b; }
+.reading-step-where { grid-column: 2; font-size: .72rem; color: var(--rust); letter-spacing: .04em; }
+.reading-guide-more { margin: 1rem 0 0; font-size: .86rem; color: #4f4741; }
+.reading-guide-more a { color: var(--green); }
+
+/* ---------- 開発で大事にしていること ---------- */
+.principles { padding-block: clamp(2rem, 5vw, 3.4rem) clamp(1.4rem, 3vw, 2rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.principle-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
+.principle-list li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.principle-no { font: 600 1.6rem/1 Georgia, serif; color: var(--rust); }
+.principle-list h3 { margin: 0 0 .35rem; font: 700 1.08rem/1.5 var(--hand); color: var(--green); }
+.principle-list p { margin: 0; font-size: .92rem; line-height: 1.8; }
+.principle-proof { margin-top: .55rem !important; padding: .6rem .8rem; font-size: .84rem !important; line-height: 1.75 !important; color: #4f4741; background: #f3ecdc; border-left: 3px solid var(--brass, #b48c52); }
+.principle-proof span { display: block; font-size: .74rem; font-weight: 700; color: var(--rust); letter-spacing: .04em; }
+.principle-proof a { color: var(--green); white-space: nowrap; }
+
+/* ---------- 次に読むページ at the end of each page ---------- */
+.next-step {
+  position: relative; display: grid; gap: .15rem; margin: 0 0 1.6rem; padding: 1rem 3.4rem 1.05rem 1.2rem; color: var(--ink); text-decoration: none;
+  background: #fbf7ec; border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: .25rem; box-shadow: 0 2px 0 #d3c8a459;
+}
+.next-step:is(:hover, :focus-visible) { border-color: var(--green); }
+.next-step-order { font-size: .74rem; font-weight: 700; color: var(--rust); letter-spacing: .05em; }
+.next-step-label { font-size: .82rem; color: #5b524b; }
+.next-step strong { font: 700 clamp(1.1rem, 1.8vw, 1.3rem)/1.4 var(--hand); color: var(--green); }
+.next-step small { font-size: .86rem; color: #4f4741; }
+.next-step-arrow { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-size: 1.3rem; color: var(--rust); }
+:root[data-workshop="night"] :is(.reading-steps a, .next-step) { background: #312a25; color: inherit; }
+:root[data-workshop="night"] .principle-proof { background: #2b2420; color: #cfc5b6; }
+:root[data-workshop="night"] :is(.reading-guide-head p, .reading-step-text small, .reading-guide-more, .next-step small, .next-step-label) { color: #cfc5b6; }
+
+@media (max-width: 900px) {
+  .reading-steps { grid-template-columns: 1fr 1fr; }
+  .reading-steps li::after { display: none; }
+  .principle-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .reading-steps { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* ---------- 考え方 page ---------- */
+.principle-list--short { gap: .4rem 1.6rem; }
+.principle-list--short li { padding-top: .8rem; }
+.principles-more { margin: 1.2rem 0 0; font-size: .92rem; }
+.principles-more a { color: var(--green); font-weight: 700; }
+.thinking { padding-block: clamp(.6rem, 2vw, 1.4rem) clamp(2rem, 5vw, 3rem); }
+.thinking .work-gallery-header { border-top: 0; padding-top: clamp(.6rem, 2vw, 1.4rem); margin-bottom: .8rem; }
+.thinking-lead { margin: 0 0 1rem; font-size: 1rem; line-height: 1.8; }
+.thinking-index { margin-bottom: .5rem; }
+.thinking-section { padding-top: clamp(1.6rem, 4vw, 2.6rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.thinking-section > h2 { margin: 0 0 .4rem; font: 500 clamp(1.35rem, 2.4vw, 1.8rem)/1.45 var(--hand); color: var(--green); }
+.lesson-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.lesson-list li { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; background: #fbf7ec; border: 1px solid var(--line); border-top: 3px solid var(--brass, #b48c52); border-radius: .25rem; }
+.lesson-work { margin: 0; font-size: .82rem; font-weight: 700; color: var(--rust); }
+.lesson-work span { margin-left: .6rem; font-weight: 400; color: #6b625a; }
+.lesson-list h3 { margin: 0; font: 700 1.05rem/1.5 var(--hand); color: var(--green); }
+.lesson-list p:not(.lesson-work) { margin: 0; font-size: .9rem; line-height: 1.8; }
+.lesson-list a { margin-top: auto; padding-top: .3rem; font-size: .84rem; color: var(--green); }
+.vision-list { margin: 1rem 0 0; display: grid; gap: 1rem; }
+.vision-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.vision-list dt { font: 700 1rem/1.6 var(--hand); color: var(--green); }
+.vision-list dd { margin: 0; line-height: 1.9; }
+:root[data-workshop="night"] .lesson-list li { background: #312a25; }
+@media (max-width: 700px) {
+  .lesson-list { grid-template-columns: 1fr; }
+  .vision-list div { grid-template-columns: 1fr; gap: .3rem; }
+}
+
+/* The header paper bleeds to the window edges; never let that bleed scroll sideways. */
+html, body { overflow-x: clip; }

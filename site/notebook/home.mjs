@@ -1,36 +1,42 @@
-import { aboutTools, renderDuration, renderToolName } from './about.mjs';
 import { renderWorks } from './projects.mjs';
+import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
-import { renderOpening } from './opening.mjs';
-import { renderGearPair, renderGearRule } from './gears.mjs';
-import { renderHomeContact } from './contact.mjs';
+import { renderContactPage } from './contact.mjs';
+import { renderRoomIndex, readingRoute } from './rooms.mjs';
+import { principles, message } from './thinking.mjs';
 
 const illustrations = '/assets/workshop';
-const message = [
-  '「社会の役に立ってから死ぬ」。これは、私が大切にしている人生の抱負です。自分がつくったもので誰かの困りごとを減らす。その小さな貢献を、積み重ねていきたいです。',
-  '私の夢は、2112年にドラえもんをつくることです。世界中の「のび太」を助けたい。困ったときや、一人ではうまくいかないときに、その人に寄り添い、挑戦を支えられる存在を技術で実現したいと考えています。',
-  '私は、つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめ、異なる専門性を持つ方々と協力しながら、使われ続けるプロダクトに育てていきたいです。',
+
+// Three short stories on the top page: which work, what happened, and what changed.
+// Figures only appear inside the sentences, verbatim from site/data (author-narratives.js, research.js).
+const highlights = [
+  { work: 'まにあう（交通アプリ）', title: '利用者の声を聞いて、画面を見直した', text: '次に乗れる電車が分かるアプリを、20人近くの人に使ってもらいました。候補画面を見てもらい、電車の時刻を先に表示する方向で見直しています。', href: '/projects/mania/' },
+  { work: 'Yomiage Bot（読み上げBot）', title: '友人のためにつくり、使われ続けている', text: '声を出せない友人も、文字でボイスチャットの会話に参加できるようにしたBotです。約10人のDiscordサーバーで、約1年半使ってもらっています。', href: '/projects/voice/' },
+  { work: '大学の研究（異常検知AI）', title: '評価の数字が良くても、通用するか確かめた', text: '評価の数字は高いのに、別の運転条件では正常なデータの多くを異常と判定していると気づきました。学習の条件を見直し、誤検知を大きく減らしました。', href: '/research/' },
 ];
+
+function renderFigures() {
+  return `<section class="welcome-highlights" aria-labelledby="highlights-title">
+    <h2 id="highlights-title" class="highlights-title">取り組みのハイライト</h2>
+    <ul>${highlights.map(item => `<li>
+      <a class="highlight-card" href="${item.href}">
+        <span class="highlight-work">${item.work}</span>
+        <strong class="highlight-title">${item.title}</strong>
+        <span class="highlight-text">${item.text}</span>
+        <span class="highlight-more" aria-hidden="true">詳しく見る →</span>
+      </a></li>`).join('')}</ul>
+  </section>`;
+}
 
 function renderWelcome() {
   return `<section class="welcome paper-width" aria-labelledby="welcome-title">
     <div class="welcome-copy">
-      <span class="type-label" lang="en" aria-hidden="true"><span class="type-text">Welcome</span></span>
-      <h1 id="welcome-title" lang="en"><span>Welcome to my</span> <span>portfolio site.</span></h1>
+      <p class="welcome-script" lang="en"><span>Welcome to my</span> <span>portfolio site.</span></p>
     </div>
     <div class="welcome-drawing">
       <span class="portrait-paper" aria-hidden="true"></span>
-      <svg class="pressure-gauge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <circle cx="32" cy="34" r="25" fill="#efe6cf" stroke="#8a6a3c" stroke-width="5"/>
-        <path d="M15 42A18 18 0 0 1 49 42" fill="none" stroke="#985333" stroke-width="2" stroke-dasharray="1.5 3.5"/>
-        <path d="M40 27A12 12 0 0 1 47 37" fill="none" stroke="#b0352a" stroke-width="3"/>
-        <rect x="28" y="4" width="8" height="6" rx="1" fill="#8a6a3c"/>
-        <g class="gauge-needle"><path d="M32 34L21 25" stroke="#3d3433" stroke-width="2.4" stroke-linecap="round"/></g>
-        <circle cx="32" cy="34" r="3.2" fill="#3d3433"/>
-        <g class="gauge-steam" fill="none" stroke="#c9c0aa" stroke-width="2.5" stroke-linecap="round"><path d="M38 3q5-5 0-10q-5-5 0-10"/></g>
-      </svg>
-      <button type="button" class="portrait" data-portrait aria-label="からくり修理屋に顔を上げてもらう" aria-pressed="false" disabled>
-        <img src="${illustrations}/working.webp" class="portrait-working" width="736" height="920" alt="懐中時計の歯車を調整しているからくり修理屋" fetchpriority="high">
+      <button type="button" class="portrait" data-portrait aria-label="イラストの人物に顔を上げてもらう" aria-pressed="false" disabled>
+        <img src="${illustrations}/working.webp" class="portrait-working" width="736" height="920" alt="懐中時計の歯車を調整している人物のイラスト" fetchpriority="high">
         <img src="${illustrations}/looking-up.webp" class="portrait-looking" width="736" height="920" alt="" aria-hidden="true">
         <svg class="watch-gear" viewBox="462 279 65 65" aria-hidden="true" focusable="false">
           <defs><clipPath id="watch-tool-edge"><path d="M462 279H527V344H462V321L474 320.4 478.6 318.4 477.6 315.9 472 313.5 462 311.4Z"/></clipPath></defs>
@@ -48,12 +54,48 @@ function renderWelcome() {
     </div>
     <div class="welcome-entry">
       <p class="welcome-identity"><strong>北岡 英磨</strong><span>立命館大学 情報理工学部</span></p>
+      <h1 id="welcome-title" class="welcome-strength">使う人の場面から考え、動き続けるものをつくる。</h1>
       <p class="welcome-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
-      <p class="welcome-tagline">紙と真鍮と歯車でできた、からくり修理屋の工房へようこそ。</p>
-      <a href="#message" class="workshop-entry" data-turn-gears>${renderGearPair()}<span>メッセージを読む</span><span class="workshop-entry-arrow" aria-hidden="true">↓</span></a>
+      <p class="welcome-actions"><a href="/works/" class="workshop-entry welcome-primary"><span>主要4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a href="#reading-guide" class="welcome-secondary">読む順番の案内 <span aria-hidden="true">↓</span></a></p>
     </div>
-    <div class="welcome-mechanism" aria-hidden="true">${renderGearPair()}</div>
-    <span class="drive-belt welcome-belt" aria-hidden="true"></span>
+    ${renderFigures()}
+  </section>`;
+}
+
+// For a reader short on time: what to read first, and in which order. Step 1 is this page.
+const guide = [
+  { href: '#welcome-title', label: '強みと取り組みのハイライト', what: 'どんな人で、何をしてきたか', where: 'このページ' },
+  ...readingRoute.slice(1, 4).map(step => ({ href: step.path, label: step.label, what: step.what, where: '別のページ' })),
+];
+
+function renderGuide() {
+  return `<section id="reading-guide" class="reading-guide paper-width" aria-labelledby="reading-guide-title" tabindex="-1">
+    <div class="reading-guide-head">
+      <span class="section-label" lang="en"><span class="type-text">Start here</span></span>
+      <h2 id="reading-guide-title">はじめにお読みください</h2>
+      <p>時間がない方は、この順番で読むと全体がつかめます。各ページの最後にも「次に読むページ」を置いています。</p>
+    </div>
+    <ol class="reading-steps">${guide.map((step, index) => `<li><a href="${step.href}">
+        <span class="reading-step-no" aria-hidden="true">${index + 1}</span>
+        <span class="reading-step-text"><strong>${step.label}</strong><small>${step.what}</small></span>
+        <span class="reading-step-where">${step.where}</span></a></li>`).join('')}</ol>
+    <p class="reading-guide-more">さらに知りたい方は <a href="/works/">ほかの作品</a> → <a href="/about/">経歴とスキル</a> → <a href="/contact/">連絡先</a> の順にどうぞ。</p>
+  </section>`;
+}
+
+// A short version of the principles; the full text and evidence live on /thinking/.
+function renderPrinciples() {
+  return `<section id="principles" class="principles paper-width" aria-labelledby="principles-title" tabindex="-1">
+    <div class="message-heading">
+      <span class="section-label" lang="en"><span class="type-text">Principles</span></span>
+      <h2 class="ink-heading" id="principles-title">開発で大事にしていること</h2>
+      ${renderGearRule()}
+    </div>
+    <ol class="principle-list principle-list--short">${principles.map(([title, text], index) => `<li>
+      <span class="principle-no" aria-hidden="true">${index + 1}</span>
+      <div><h3>${title}</h3><p>${text}</p></div>
+    </li>`).join('')}</ol>
+    <p class="principles-more"><a href="/thinking/">根拠になった作品や、学んだことは「考え方」のページへ →</a></p>
   </section>`;
 }
 
@@ -65,32 +107,14 @@ function renderMessage() {
       ${renderGearRule()}
     </div>
     <div class="message-body">${message.map(p => '<p data-reveal>' + p + '</p>').join('')}</div>
-    <a class="works-guide" href="#works"><img src="${illustrations}/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <span><em>つくる、試す、直す。</em>作品一覧へ <b aria-hidden="true">↓</b></span>
-    </a>
   </section>`;
 }
 
-function renderAboutPreview() {
-  return `<section id="about" class="about-preview paper-width" aria-labelledby="about-title">
-    <div class="about-cover">
-      <div class="about-cover-heading"><h2 id="about-title" class="english-heading" lang="en">About Me</h2>${renderGearRule()}</div>
-      <div class="nameplate"><span class="nameplate-type" aria-hidden="true">Yoma<br>Kitaoka</span>
-        <span class="nameplate-jp">北岡 英磨<small>立命館大学 情報理工学部</small></span>
-        <img src="${illustrations}/guide.webp" alt="" width="920" height="885" loading="lazy">
-      </div>
-    </div>
-    <div class="about-info">
-      <h3>ツール使用歴</h3>
-      <ul class="tool-summary">${aboutTools.map(tool => `<li><div>${renderToolName(tool)}<small>${renderDuration(tool)}</small></div><i aria-hidden="true" style="--period:${100 * tool.months / 60}%"></i></li>`).join('')}</ul>
-      <h3>スキル</h3>
-      <ul class="skill-stamps"><li>画面設計</li><li>Bot開発</li><li>AI研究</li></ul>
-      <p>2005年生まれ、兵庫県出身です。小学3年生のとき、初めてプログラミングに触れました。昔から人助けが好きで、誰かの力になれるとうれしくなります。今は、技術を使って人の困りごとを解決する仕事に就くため、就職活動に取り組んでいます。</p>
-      <a class="chapter-link" href="/about/">経歴とスキルを見る <span aria-hidden="true">→</span></a>
-    </div>
-  </section>`;
-}
 
 export function renderHome() {
-  return renderOpening() + renderWelcome() + renderMessage() + renderWorks() + renderResearch() + renderAboutPreview() + renderHomeContact(renderGearRule());
+  return renderWelcome() + renderGuide() + renderPrinciples() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
 }
+
+export const renderWorksPage = () => renderWorks();
+export const renderResearchPage = () => renderResearch();
+export const renderContact = () => renderContactPage(renderGearRule());

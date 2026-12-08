@@ -14,7 +14,7 @@ function openLegacyBookmark() {
 }
 
 function rememberWorkPosition() {
-  const gallery = document.getElementById('works');
+  const gallery = document.querySelector('.work-gallery');
   const key = 'notebook-work-position';
   try {
     const storage = window.sessionStorage;
@@ -22,7 +22,7 @@ function rememberWorkPosition() {
     if (!gallery) {
       // A direct visit should not inherit a position from an earlier visit.
       if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
-          (from?.origin !== location.origin || from.pathname !== '/')) storage.removeItem(key);
+          (from?.origin !== location.origin || !['/', '/works/'].includes(from.pathname))) storage.removeItem(key);
       return;
     }
     gallery.addEventListener('click', event => {
@@ -74,48 +74,6 @@ function wirePortrait() {
   });
 }
 
-function wireNotebookGears() {
-  const pairs = document.querySelectorAll('[data-gears]');
-  if (!pairs.length) return;
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  let frame = 0;
-  function requestTurn() {
-    if (frame || reduced.matches || !visible.size) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const angle = (window.scrollY * .14) % 720;
-      for (const pair of visible) pair.style.setProperty('--gear-scroll', angle.toFixed(2) + 'deg');
-    });
-  }
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      }
-      requestTurn();
-    }, { rootMargin: '80px' });
-    for (const pair of pairs) observer.observe(pair);
-  } else {
-    for (const pair of pairs) visible.add(pair);
-    requestTurn();
-  }
-  window.addEventListener('scroll', requestTurn, { passive: true });
-  reduced.addEventListener('change', requestTurn);
-
-  let clicks = 0;
-  document.querySelector('[data-turn-gears]')?.addEventListener('click', event => {
-    if (reduced.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    clicks++;
-    for (const selector of ['[data-turn-gears] [data-gears]', '#message [data-gears]']) {
-      document.querySelector(selector)?.style.setProperty('--gear-kick', (clicks * 60) + 'deg');
-    }
-  });
-}
-
 function trackReadingProgress() {
   const meter = document.querySelector('.reading-progress');
   const root = document.scrollingElement;
@@ -137,7 +95,6 @@ function trackReadingProgress() {
     const ratio = position > 0 && range - position < 1 ? 1 : Math.min(1, position / range);
     meter.style.setProperty('--reading-ratio', ratio);
     const percent = String(Math.round(ratio * 100));
-    meter.classList.toggle('reading-moving', position > 64);
     percent.padStart(3, '0').split('').forEach((digit, index) => drums[index].style.setProperty('--digit', digit));
     if (meter.getAttribute('aria-valuenow') !== percent) meter.setAttribute('aria-valuenow', percent);
   }
@@ -149,23 +106,6 @@ function trackReadingProgress() {
   window.addEventListener('pageshow', schedule);
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   update();
-}
-
-function addNotebookStamp() {
-  const footer = document.querySelector('.site-footer');
-  if (!footer) return;
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'stamp-button';
-  button.setAttribute('aria-label', 'ページに歯車の判を押す');
-  button.setAttribute('aria-pressed', 'false');
-  button.innerHTML = '<span class="stamp-imprint" aria-hidden="true">検印</span><span class="stamp-gear" aria-hidden="true">⚙</span>';
-  footer.append(button);
-  button.addEventListener('click', () => {
-    const pressed = button.getAttribute('aria-pressed') === 'true';
-    button.setAttribute('aria-pressed', String(!pressed));
-    button.setAttribute('aria-label', pressed ? 'ページに歯車の判を押す' : '歯車の判を戻す');
-  });
 }
 
 // Elements are visible in static HTML and whenever motion or observation is unavailable.
@@ -182,13 +122,33 @@ function animateNotebookEntries() {
   for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
 }
 
+// The header stays reachable: it tucks away while reading down and comes back on any scroll up.
+function followHeader() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  let last = scrollY, ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = Math.max(0, scrollY);
+    header.classList.toggle('is-stuck', y > 4);
+    if (Math.abs(y - last) < 6) return;
+    header.classList.toggle('is-hidden', y > last && y > header.offsetHeight * 2);
+    last = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  // The page meter hangs just below the header while the header shows.
+  const measure = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+  measure();
+  update();
+}
+
 openLegacyBookmark();
+followHeader();
 rememberWorkPosition();
 trackReadingProgress();
 window.addEventListener('hashchange', openLegacyBookmark);
 wirePortrait();
 introduceWelcome();
-wireNotebookGears();
-addNotebookStamp();
 animateNotebookEntries();
 wireWorkshopMechanisms();
