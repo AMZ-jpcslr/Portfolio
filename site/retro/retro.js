@@ -103,7 +103,7 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (!boot.hidden) { leaveBoot(); return; }
+    if (!boot.hidden) { leaveBoot(openReadme); return; }
     if (tourOn) { endTour(); return; }
     const zoomed = $('.viewer-frame[aria-pressed="true"]');
     if (zoomed) { zoomed.setAttribute('aria-pressed', 'false'); return; }
@@ -251,7 +251,7 @@
   const ring = $('[data-coach-ring]');
   const card = $('.coach-card', coach);
   const steps = [
-    { target: '.dicons', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: 'デスクトップのアイコン',
+    { target: '.dicons', spTarget: '.dicons li:first-child', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: 'デスクトップのアイコン',
       pc: 'アイコンをクリックすると、その内容がウィンドウで開きます。作品・歩み・スキル・連絡先がそれぞれ別のウィンドウです。',
       sp: 'アイコンをタップすると、その内容が画面いっぱいに開きます。作品・歩み・スキル・連絡先がそれぞれ別の画面です。' },
     { target: '.board', spTarget: '.board-motto', prep: () => { showDesktop(); $('.board').scrollIntoView({ block: 'start' }); }, title: '成果ボード',
@@ -269,7 +269,7 @@
     { target: '.menubar', title: 'メニュー',
       pc: '「移動」から各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。',
       sp: '「移動」をタップすると各ページへ直接行けます。「ヘルプ」からこの説明をもう一度見られます。' },
-    { target: '.dicons li:nth-child(2)', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: '準備完了です', last: true,
+    { target: '.dicons li:nth-child(3)', prep: () => { showDesktop(); $('.desktop').scrollTop = 0; }, title: '準備完了です', last: true,
       pc: 'まずは作品フォルダから見るのがおすすめです。',
       sp: 'まずは作品フォルダから見るのがおすすめです。' },
   ];
@@ -343,18 +343,12 @@
   const boot = $('[data-boot]');
   function showBoot() {
     menus.forEach(m => m.classList.remove('open'));
-    // first-timers get the tour as the main button
-    const startBtn = $('[data-boot-start]'), tourBtn = $('[data-boot-tour]');
-    const firstNow = store.get('yoma-tour') !== 'done';
-    startBtn.classList.toggle('btn--primary', !firstNow);
-    tourBtn.classList.toggle('btn--primary', firstNow);
-    tourBtn.textContent = firstNow ? 'はじめての方：使い方を見る' : '使い方をもう一度見る';
-    startBtn.textContent = firstNow ? 'すぐにはじめる' : 'はじめる';
-    $('.boot-actions').prepend(firstNow ? tourBtn : startBtn);
     boot.classList.remove('is-leaving');
     boot.hidden = false;
-    (firstNow ? tourBtn : startBtn).focus({ preventScroll: true });
+    $('[data-boot-start]').focus({ preventScroll: true });
   }
+  // after the boot screen, the recruiter summary opens first; closing it leaves the desktop to explore
+  const openReadme = () => open('readme', { hash: 'replace' });
   function leaveBoot(then) {
     if (boot.hidden || boot.classList.contains('is-leaving')) return;
     store.set('yoma-boot', '1', sessionStorage);
@@ -363,13 +357,12 @@
     boot.classList.add('is-leaving');
     setTimeout(done, 260);
   }
-  $('[data-boot-start]').addEventListener('click', e => { e.stopPropagation(); leaveBoot(); });
-  $('[data-boot-tour]').addEventListener('click', e => { e.stopPropagation(); leaveBoot(startTour); });
-  boot.addEventListener('click', e => { if (!e.target.closest('.boot-inner')) leaveBoot(); });
+  $('[data-boot-start]').addEventListener('click', e => { e.stopPropagation(); leaveBoot(openReadme); });
+  boot.addEventListener('click', e => { if (!e.target.closest('.boot-inner')) leaveBoot(openReadme); });
   document.addEventListener('keydown', e => {
     if (boot.hidden || e.key !== 'Enter' || e.target.closest('button')) return;
     e.preventDefault();
-    leaveBoot(store.get('yoma-tour') !== 'done' ? startTour : undefined);
+    leaveBoot(openReadme);
   });
   $('[data-reboot]').addEventListener('click', showBoot);
 

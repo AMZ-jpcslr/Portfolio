@@ -246,15 +246,15 @@ function desktopIcon(target, label, icon) {
   return `<li><a class="dicon" href="#${target}" data-open="${target}">${icons[icon]}<span>${label}</span></a></li>`;
 }
 
-/* ── quick-read version for recruiters: same OS look, one scrolling document, no gimmicks to learn ── */
-function quickPage() {
+/* ── 最初にお読みください.TXT: a three-minute read for recruiters, opened right after the boot screen ── */
+function readmeWindow() {
   const byKind = Object.fromEntries(highlights.map(([kind, fig, unit, line]) => [kind, { fig, unit, line }]));
   const spec = project => `<dl class="q-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const featured = projectList.filter(p => p.featured).map((p, i) => {
     const h = byKind[p.kind] || {};
     const copy = narratives[p.kind];
     return `<article class="q-work" id="q-${p.kind}">
-        <a class="q-thumb" href="/retro/#work-${p.kind}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="320" height="200" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></a>
+        <a class="q-thumb" href="#work-${p.kind}" data-open="work-${p.kind}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="320" height="200" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></a>
         <div class="q-work-body">
           <p class="q-cat"><span class="q-no">No.${String(i + 1).padStart(2, '0')}</span>${esc(p.category)}</p>
           <h3>${esc(p.title)}</h3>
@@ -262,23 +262,23 @@ function quickPage() {
           <p class="q-result"><b class="q-fig">${esc(h.fig || '')}</b><span>${esc(h.line || '')}</span></p>
           <p class="q-summary">${esc(copy.summary)}</p>
           <p class="q-think"><em>考え方</em>${esc(insights[p.kind]?.reflectionTitle || '')}</p>
-          <p class="q-links"><a class="btn" href="${p.path}">詳しい説明を読む</a><a class="btn" href="${p.repository}" rel="noopener">GitHub ↗</a>${p.live ? `<a class="btn" href="${p.live}" rel="noopener">公開アプリ ↗</a>` : ''}</p>
+          <p class="q-links"><a class="btn" href="#work-${p.kind}" data-open="work-${p.kind}">詳しく見る</a><a class="btn" href="${p.repository}" rel="noopener">GitHub ↗</a>${p.live ? `<a class="btn" href="${p.live}" rel="noopener">公開アプリ ↗</a>` : ''}</p>
         </div>
       </article>`;
   }).join('');
   const others = projectList.filter(p => !p.featured).map(p => {
     const h = byKind[p.kind] || {};
-    return `<li><a href="${p.path}"><span class="q-other-head"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small></span>
+    return `<li><a href="#work-${p.kind}" data-open="work-${p.kind}"><span class="q-other-head"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small></span>
         <span class="q-other-line">${esc(h.line || p.summary)}</span>${spec(p)}</a></li>`;
   }).join('');
   const route = chapters.map(ch => `<li><span class="q-period">${ch.period}</span><span>${ch.title}</span></li>`).join('');
   const skillItems = skills.map(sk => `<li><h4>${sk.title}</h4><p class="q-mono">${sk.tech}</p></li>`).join('');
   const quals = qualifications.map(([name, value]) => `<li>${name}<b>${value}</b></li>`).join('');
-  const body = `
+  return win('readme', '最初にお読みください.TXT', `<div class="q-body">
           <header class="q-hero">
             <img class="q-portrait" src="/assets/workshop/front.webp" alt="" width="120" height="150" decoding="async">
             <div>
-              <p class="q-kicker">採用ご担当者様向け ・ 3分で読めるまとめ</p>
+              <p class="q-kicker">採用ご担当者様向け ・ 3分で読めるまとめ ・ 操作は不要です</p>
               <h2 class="q-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></h2>
               <p class="q-aff">立命館大学 情報理工学部 ／ MxD研究室</p>
               <p class="q-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
@@ -296,53 +296,31 @@ function quickPage() {
             <p>選考や制作についてのご連絡は、メールでお気軽にどうぞ。</p>
             <p class="q-actions"><a class="btn btn--primary" href="mailto:${contactEmail}">${contactEmail}</a><a class="btn" href="${githubUrl}" rel="noopener">GitHub ／ AMZ-jpcslr ↗</a></p>
           </section>
-          <p class="q-switch">操作して楽しむ版もあります。<a href="/retro/">YOMA-OS（じっくり触る版）を開く →</a></p>`;
+          <section class="q-next" aria-labelledby="q-next-title"><h2 id="q-next-title">このあとは自由に触れます</h2>
+            <p>このウィンドウを閉じると、架空のパソコン「YOMA-OS」のデスクトップになります。作品や歩みを、ウィンドウを開いて見ていけます。この文書はデスクトップの「最初にお読みください.TXT」からいつでも開き直せます。</p>
+            <p class="q-actions"><button type="button" class="btn btn--primary" data-close-self>閉じて自由に触る</button><button type="button" class="btn" data-close-self data-tour>使い方を見ながら触る</button></p>
+          </section></div>`, { cls: 'win--readme', icon: 'text' });
+}
+
+// The old quick-read URL now points at the window inside YOMA-OS.
+function quickRedirect() {
   return `<!doctype html>
-<html lang="ja" class="js">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#2a211b">
   <meta name="robots" content="noindex">
-  <title>YOMA-OS すぐ読む版 ｜ 北岡 英磨のポートフォリオ（試作）</title>
-  <meta name="description" content="北岡 英磨のポートフォリオを、採用ご担当者様向けに1ページにまとめた版です。">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${base}/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}/retro.css">
-  <link rel="stylesheet" href="${base}/quick.css">
+  <title>最初にお読みください.TXT ｜ YOMA-OS</title>
+  <meta http-equiv="refresh" content="0; url=/retro/#readme">
+  <link rel="canonical" href="/retro/#readme">
+  <script>location.replace('/retro/#readme')</script>
 </head>
-<body class="quick">
-  <a class="skip" href="#readme">本文へ移動</a>
-  <h1 class="sr-only">北岡 英磨のポートフォリオ（YOMA-OS すぐ読む版）</h1>
-  <main class="room">
-    <div class="crt">
-      <div class="screen-shell"><div class="screen">
-        <nav class="menubar q-menubar" aria-label="ページ内の移動">
-          <span class="logo" aria-hidden="true"></span>
-          <a href="#q-works">作品</a><a href="#q-route">歩み</a><a href="#q-skills">スキル</a><a href="#q-contact">連絡先</a>
-          <a class="q-menubar-switch" href="/retro/">じっくり触る版へ</a>
-        </nav>
-        <section class="win is-front q-readme" aria-labelledby="readme-title">
-          <header class="titlebar"><span class="tb-btn" aria-hidden="true"></span><h2 id="readme-title" class="tb-title"><span>はじめにお読みください.TXT</span></h2><span class="tb-btn tb-min" aria-hidden="true"></span></header>
-          <div class="win-body q-body" id="readme" tabindex="-1">${body}
-          </div>
-        </section>
-        <footer class="taskbar"><a class="tb-os" href="/retro/"><span class="logo" aria-hidden="true"></span><span class="tb-os-label">YOMA-OS</span></a><span class="task is-front">はじめにお読みください.TXT</span><span class="tb-hint">すぐ読む版 ・ 下へスクロールして読めます</span></footer>
-      </div></div>
-      <div class="bezel-bottom">
-        <span class="brand">KITAOKA<small>PERSONAL COMPUTER</small></span>
-        <span class="vents" aria-hidden="true"></span>
-        <span class="power"><small>POWER</small><span class="led" aria-hidden="true"></span><span class="knob" aria-hidden="true"></span></span>
-      </div>
-    </div>
-  </main>
-</body>
+<body><p><a href="/retro/#readme">YOMA-OS の「最初にお読みください.TXT」へ移動します</a></p></body>
 </html>
 `;
 }
 
 export function renderRetroPages() {
-  const windows = [profileWindow(), worksWindow(), ...projectList.map(workWindow), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
+  const windows = [readmeWindow(), profileWindow(), worksWindow(), ...projectList.map(workWindow), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
   const html = `<!doctype html>
 <html lang="ja">
 <head>
@@ -355,20 +333,21 @@ export function renderRetroPages() {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${base}/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/retro.css">
+  <link rel="stylesheet" href="${base}/quick.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="${base}/retro.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#profile">本文へ移動</a>
+  <a class="skip" href="#readme">本文へ移動</a>
   <h1 class="sr-only">北岡 英磨のポートフォリオ（YOMA-OS）</h1>
   <main class="room">
     <div class="crt" data-crt>
       <div class="screen-shell"><div class="screen" data-screen>
         <header class="menubar">
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true" aria-label="システムメニュー"><span class="logo" aria-hidden="true"></span></button>
-            <ul class="menu-list"><li><a href="#about-os" data-open="about-os">このコンピュータについて</a></li><li><a href="/retro/quick/">すぐ読む版（採用ご担当者様向け）</a></li><li><a href="/">現在のポートフォリオへ</a></li></ul></div>
+            <ul class="menu-list"><li><a href="#about-os" data-open="about-os">このコンピュータについて</a></li><li><a href="#readme" data-open="readme">最初にお読みください.TXT</a></li><li><a href="/">現在のポートフォリオへ</a></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ファイル</button>
-            <ul class="menu-list"><li><a href="#profile" data-open="profile">自己紹介を開く</a></li><li><a href="#works" data-open="works">作品フォルダを開く</a></li><li><button type="button" data-close-all>すべて閉じる</button></li></ul></div>
+            <ul class="menu-list"><li><a href="#readme" data-open="readme">最初にお読みくださいを開く</a></li><li><a href="#profile" data-open="profile">自己紹介を開く</a></li><li><a href="#works" data-open="works">作品フォルダを開く</a></li><li><button type="button" data-close-all>すべて閉じる</button></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">移動</button>
             <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">特別</button>
@@ -381,6 +360,7 @@ export function renderRetroPages() {
           <div class="widget"><p class="widget-name">北岡 英磨 <span lang="en">Yoma Kitaoka</span></p><p>立命館大学 情報理工学部</p><p class="widget-hint">アイコンをタップすると開きます。下には作品ごとの成果があります</p></div>
           ${resultsBoard()}
           <ul class="dicons">
+            ${desktopIcon('readme', '最初にお読みください.TXT', 'text')}
             ${desktopIcon('profile', '自己紹介.TXT', 'text')}
             ${desktopIcon('works', '作品', 'folder')}
             ${desktopIcon('route', '歩み.FD', 'disk')}
@@ -399,9 +379,8 @@ ${windows}
             <span class="logo logo--big" aria-hidden="true"></span>
             <p class="boot-title"><span lang="en">Welcome to</span> <span lang="en">Yoma's Portfolio</span></p>
             <p class="boot-sub">北岡 英磨 ／ 立命館大学 情報理工学部</p>
-            <div class="boot-actions"><button type="button" class="btn btn--primary" data-boot-start>はじめる</button><button type="button" class="btn" data-boot-tour>使い方を見てからはじめる</button></div>
-            <p class="boot-quick"><a href="/retro/quick/">採用ご担当者様へ：操作なしで読める「すぐ読む版」はこちら</a></p>
-            <p class="boot-hint">Enterキーでもはじめられます</p>
+            <div class="boot-actions"><button type="button" class="btn btn--primary" data-boot-start>はじめる</button></div>
+            <p class="boot-hint">Enterキーでもはじめられます ・ 最初に3分で読めるまとめが開きます</p>
           </div>
         </div>
         <div class="coach" data-coach hidden>
@@ -425,5 +404,5 @@ ${windows}
 </body>
 </html>
 `;
-  return [{ path: '/', html }, { path: '/quick/', html: quickPage() }];
+  return [{ path: '/', html }, { path: '/quick/', html: quickRedirect() }];
 }

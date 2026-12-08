@@ -1,15 +1,8 @@
-/* YOMA-OS quick-read version: the same machine, one window that reads like a document. */
-.quick .q-menubar { gap: 2px; }
-.quick .q-menubar .logo { align-self: center; width: 16px; height: 16px; margin: 0 8px 0 4px; }
-.quick .q-menubar a { padding: 0 11px; color: inherit; text-decoration: none; }
-.quick .q-menubar a:hover, .quick .q-menubar a:focus-visible { background: var(--title); color: #fff; outline: none; }
-.quick .q-menubar .q-menubar-switch { margin-left: auto; color: var(--accent); }
-
-.quick .q-readme { position: absolute; inset: 40px 14px 44px; left: 14px; top: 40px; width: auto; max-width: none; max-height: none; z-index: 5; }
-.quick .titlebar { cursor: default; touch-action: auto; }
-.quick .tb-btn { cursor: default; }
-.quick .taskbar a.tb-os { text-decoration: none; }
-.quick .task { max-width: none; overflow: visible; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 2px solid var(--ink); background: var(--win-hi); white-space: nowrap; }
+/* 最初にお読みください.TXT: the recruiter summary window inside YOMA-OS. */
+/* the window: large, opened right after the boot screen */
+.win--readme { --x: 34px; --y: 10px; --w: min(940px, calc(100% - 150px)); }
+.js .win--readme { height: calc(100% - 20px); }
+.win--readme .win-body { padding: 0; }
 
 /* body text in a plain face for reading; the pixel font stays on headings */
 .q-body { padding: 22px clamp(16px, 3vw, 40px) 28px; font: 15px/1.8 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #24221d; scroll-behavior: smooth; }
@@ -75,22 +68,16 @@
 .q-quals b { font-family: var(--px); font-weight: 400; color: var(--accent); }
 
 .q-contact p { margin: 0 0 6px; }
-.q-switch { margin: 30px 0 0; padding-top: 12px; border-top: 2px dashed var(--win-lo); font-size: .86rem; text-align: center; color: #666; }
+.q-next { margin: 30px 0 0; padding: 14px 16px; background: #eef0fb; border: 2px solid var(--title); }
+.q-next h2 { margin: 0 0 4px; font-size: 1rem; color: var(--title); }
+.q-next p { margin: 0; }
 
-/* the playful version links here from its boot screen */
-.boot-quick { margin: 0; font-size: .82rem; }
-.boot-quick a { color: #ffd56b; }
 
 @media (max-width: 1100px) {
   .q-work { grid-template-columns: 180px 1fr; }
   .q-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .quick .q-menubar { height: 42px; line-height: 42px; overflow-x: auto; white-space: nowrap; }
-  .quick .q-menubar a { padding: 0 9px; }
-  .quick .q-readme { inset: 42px 0 calc(48px + env(safe-area-inset-bottom)); left: 0 !important; top: 42px !important; width: auto !important; height: auto !important; box-shadow: none; }
-  .quick .taskbar { height: calc(48px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
-  .quick .tb-hint { display: none; }
   .q-body { padding: 16px 14px 24px; font-size: 15px; }
   .q-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
   .q-hero .q-portrait { width: 84px; }
