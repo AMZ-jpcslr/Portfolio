@@ -107,7 +107,7 @@ function profileWindow() {
       </div>
     </div>
     <div class="term-keys" role="group" aria-label="コマンドを実行">${Object.entries(commands).map(([key, [cmd, text]]) => `<button type="button" class="btn" data-cmd="${esc(cmd)}" data-out="${esc(text)}">${labels[key]}<small>${cmd}</small></button>`).join('')}</div>
-    <noscript>${Object.values(commands).map(([, text]) => `<p>${text}</p>`).join('')}</noscript>`, { cls: 'win--profile', closed: false });
+    <noscript>${Object.values(commands).map(([, text]) => `<p>${text}</p>`).join('')}</noscript>`, { cls: 'win--profile' });
 }
 
 function worksWindow() {

@@ -1,6 +1,6 @@
 /* 最初にお読みください.TXT: the recruiter summary window inside YOMA-OS. */
 /* the window: large, opened right after the boot screen */
-.win--readme { --x: 34px; --y: 10px; --w: min(940px, calc(100% - 150px)); }
+.win--readme { --x: 34px; --y: 10px; --w: min(940px, calc(100% - 270px)); }
 .js .win--readme { height: calc(100% - 20px); }
 .win--readme .win-body { padding: 0; }
 
@@ -87,3 +87,4 @@
   .q-body .btn { min-height: 40px; }
 }
 .q-thumb--chart img { aspect-ratio: auto; object-fit: contain; }
+@media (min-width: 761px) and (max-width: 1100px) { .win--readme { --w: min(940px, calc(100% - 150px)); } }
