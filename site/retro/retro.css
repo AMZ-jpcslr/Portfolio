@@ -442,3 +442,9 @@ html:not(.js) .term-keys { display: none; }
 .r-fig small { font-size: .74rem; color: #e9e4d4; }
 .skill-proof { color: var(--title); font-size: .8rem !important; }
 @media (max-width: 760px) { .r-results { grid-template-columns: 1fr; } }
+
+/* one-line description under each work's name */
+.file-text { display: grid; gap: 3px; justify-items: center; min-width: 0; }
+.file-desc { font-size: .72rem; line-height: 1.45; color: #4a4a4a; padding: 0 2px; }
+.files.is-list .file-text { justify-items: start; }
+.files.is-list .file-desc { font-size: .74rem; }

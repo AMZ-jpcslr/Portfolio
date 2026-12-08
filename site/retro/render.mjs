@@ -117,7 +117,7 @@ function worksWindow() {
     const head = i === 0 ? group('主要な作品') : (!project.featured && projectList[i - 1].featured ? group('その他の作品') : '');
     return `${head}<li data-type="${k.type}"><a class="file" href="#work-${project.kind}" data-open="work-${project.kind}" style="--c:${k.color}">
         <span class="file-thumb" aria-hidden="true"><img src="${project.image}" alt="" width="120" height="75" loading="lazy" decoding="async"></span>
-        <span class="file-name">${esc(project.title)}</span>
+        <span class="file-text"><span class="file-name">${esc(project.title)}</span><span class="file-desc">${esc(project.summary)}</span></span>
         <span class="file-meta"><span>${k.label}</span><span>${project.tags.join(' / ')}</span><span>${k.state}</span></span>
       </a></li>`;
   }).join('');
@@ -252,24 +252,22 @@ function readmeWindow() {
   const spec = project => `<dl class="q-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const featured = projectList.filter(p => p.featured).map((p, i) => {
     const h = byKind[p.kind] || {};
-    const copy = narratives[p.kind];
     return `<article class="q-work" id="q-${p.kind}">
         <a class="q-thumb" href="#work-${p.kind}" data-open="work-${p.kind}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="320" height="200" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></a>
         <div class="q-work-body">
           <p class="q-cat"><span class="q-no">No.${String(i + 1).padStart(2, '0')}</span>${esc(p.category)}</p>
           <h3>${esc(p.title)}</h3>
+          <p class="q-summary">${esc(p.summary)}</p>
           ${spec(p)}
           <p class="q-result"><b class="q-fig">${esc(h.fig || '')}</b><span>${esc(h.line || '')}</span></p>
-          <p class="q-summary">${esc(copy.summary)}</p>
           <p class="q-think"><em>考え方</em>${esc(insights[p.kind]?.reflectionTitle || '')}</p>
           <p class="q-links"><a class="btn" href="#work-${p.kind}" data-open="work-${p.kind}">詳しく見る</a><a class="btn" href="${p.repository}" rel="noopener">GitHub ↗</a>${p.live ? `<a class="btn" href="${p.live}" rel="noopener">公開アプリ ↗</a>` : ''}</p>
         </div>
       </article>`;
   }).join('');
   const others = projectList.filter(p => !p.featured).map(p => {
-    const h = byKind[p.kind] || {};
     return `<li><a href="#work-${p.kind}" data-open="work-${p.kind}"><span class="q-other-head"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small></span>
-        <span class="q-other-line">${esc(h.line || p.summary)}</span>${spec(p)}</a></li>`;
+        <span class="q-other-line">${esc(p.summary)}</span>${spec(p)}</a></li>`;
   }).join('');
   // 経歴として一行ずつ。事実は chapters の本文からのみ。
   const career = [
