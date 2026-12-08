@@ -196,6 +196,8 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
 .chapter-link:is(:hover,:focus-visible) { background: #324940; }
 .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 6vw, 6rem); align-items: start; padding-block: 2.8rem 4.2rem; border-top: 1px solid var(--line); }
 .contact-heading .english-heading { margin-bottom: 1rem; }
+.contact-page { border-top: 0; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); align-items: center; }
+.contact-wave { display: block; width: min(15rem, 60%); height: auto; margin-top: 1.4rem; }
 .contact-body > p { margin: 0 0 1.1rem; }
 .contact-links { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
 .contact-links a { display: grid; grid-template-columns: 18px 4.2rem minmax(0, 1fr); align-items: center; gap: .3rem .9rem; min-height: 3.2rem; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: .2rem .3rem .2rem .15rem; color: var(--ink); text-decoration: none; }
@@ -280,7 +282,8 @@ html:has(.notebook-opening[open]) { overflow: hidden; }
   .nameplate img { height: 120%; }
   .site-footer { gap: .15rem .75rem; flex-wrap: wrap; padding-block: 1rem; }
   .site-footer > span:first-child { flex-basis: 100%; }
-  .nav-contact { display: none !important; }
+  /* 連絡先 is its own page now, so it keeps its plate; GitHub stays in the footer. */
+  .site-nav .github-link { display: none !important; }
 }
 @media (max-width: 360px) {
   .welcome-mechanism { width: 3.6rem; height: 1.55rem; }

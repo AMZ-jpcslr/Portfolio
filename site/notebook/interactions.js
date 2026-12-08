@@ -14,7 +14,7 @@ function openLegacyBookmark() {
 }
 
 function rememberWorkPosition() {
-  const gallery = document.getElementById('works');
+  const gallery = document.querySelector('.work-gallery');
   const key = 'notebook-work-position';
   try {
     const storage = window.sessionStorage;
@@ -22,7 +22,7 @@ function rememberWorkPosition() {
     if (!gallery) {
       // A direct visit should not inherit a position from an earlier visit.
       if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
-          (from?.origin !== location.origin || from.pathname !== '/')) storage.removeItem(key);
+          (from?.origin !== location.origin || !['/', '/works/'].includes(from.pathname))) storage.removeItem(key);
       return;
     }
     gallery.addEventListener('click', event => {

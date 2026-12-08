@@ -2,13 +2,16 @@
 
 社会や身近な困りごとに取り組む、北岡英磨の個人開発と研究をまとめたポートフォリオサイトです。からくり修理屋の工房と制作ノートをテーマに、8つの作品を実際の画面と操作動画で紹介しています。
 
-[公開サイト](https://portfolio-amz-jpcslr.vercel.app/) · [作品一覧](https://portfolio-amz-jpcslr.vercel.app/#works) · [About Me](https://portfolio-amz-jpcslr.vercel.app/about/) · [GitHub](https://github.com/AMZ-jpcslr)
+[公開サイト](https://portfolio-amz-jpcslr.vercel.app/) · [作品一覧](https://portfolio-amz-jpcslr.vercel.app/works/) · [About Me](https://portfolio-amz-jpcslr.vercel.app/about/) · [GitHub](https://github.com/AMZ-jpcslr)
 
 ## サイトの構成
 
 | ページ | URL | 内容 |
 | --- | --- | --- |
-| トップ | `/` | オープニング、Welcome、メッセージ、作品一覧（Works）、About Meの概要 |
+| トップ | `/` | オープニング、Welcome、メッセージ、主要な4作品 |
+| 作品一覧 | `/works/` | 主要な4作品とその他の作品のカード |
+| 研究 | `/research/` | 異常検知AI（PCRC）の研究、結果のグラフ、考え方 |
+| 連絡先 | `/contact/` | メールとGitHub |
 | 経歴とスキル | `/about/` | 高校・大学・UBC交換留学・現在の4章の歩み、制作で使っている技術、資格、ツール使用歴 |
 | 作品詳細 | `/projects/<作品>/` | 8作品それぞれの画面、課題・自分の担当・設計判断・試して分かったこと、操作動画、公開アプリとGitHubへのリンク |
 
@@ -17,8 +20,7 @@
 - **オープニング**：タブを開いて最初にトップページを表示したときだけ、からくり修理屋が登場する短いイントロを再生します（スキップできます）。同じタブで2回目以降に開いたとき、`#works` などのリンクで直接来たとき、動きを減らす設定のときは再生しません。
 - **Welcome**：最初の画面に、名前・所属と取り組んでいることを一文で出しています。イラストは懐中時計を修理するからくり修理屋で、押すと修理屋が顔を上げ、手元の歯車が回ります。
 - **Message**：「社会の役に立ってから死ぬ」という抱負と、一緒につくりたいことを書いています。
-- **Works**：8作品のカードです。カードから詳細ページへ移動し、「作品一覧へ」で元のカード位置に戻ります。
-- **About Me**：プロフィール、スキル、ツール使用歴の概要です。続きは `/about/` にあります。
+- **Works**：主要な4作品のカードです。その他の作品は `/works/` にあります。作品ページの「作品一覧へ」は `/works/` の元のカード位置に戻ります。
 
 ### 全ページ共通の動き
 
@@ -26,7 +28,7 @@
 - 見出しと本文は画面に入ったとき、インクで書くように表示します。
 - フッターの「検印」ボタンで、制作ノートに歯車の判を押せます。
 - 本文はビルド時にHTMLとして生成しているので、JavaScriptが動かない環境でも読めます。動きを減らす設定では演出を止めます。
-- 以前のサイトの `#project=...` 形式のリンクは、対応する作品詳細ページへ移動します。
+- 以前のサイトの `#project=...` 形式のリンクは、対応する作品詳細ページへ移動します。1ページ構成だったころの `/#works`・`/#research`・`/#about`・`/#contact` は、それぞれのページへ移動します。
 
 ## 掲載作品
 
@@ -45,7 +47,7 @@
 
 ## 技術構成
 
-- **静的サイト**：フレームワークは使っていません。`scripts/build.mjs` が `site/` の素材を `dist/` にコピーし、`site/notebook/*.mjs` の描画関数で10ページのHTMLを書き出します。`dist/` は毎回作り直す出力なので、Gitでは管理していません。OGP・Xカード・canonicalもここで生成します。
+- **静的サイト**：フレームワークは使っていません。`scripts/build.mjs` が `site/` の素材を `dist/` にコピーし、`site/notebook/*.mjs` の描画関数で13ページのHTMLを書き出します。`dist/` は毎回作り直す出力なので、Gitでは管理していません。OGP・Xカード・canonicalもここで生成します。
 - **画面の動き**：素のJavaScript（`site/notebook/interactions.js`、`welcome-ink.js`）とCSSで実装しています。
 - **フォント**：見出しの手書き風フォントに Klee One、本文に Noto Sans JP を使い、どちらもサイト内に置いて配信しています。
 - **公開**：Vercelで `npm run build` を実行し、`dist/` を配信します（`vercel.json`）。公開URLを変える場合は環境変数 `SITE_URL` にオリジンを指定します。

@@ -1,4 +1,4 @@
-// University research section on the steampunk home page, placed right after Works.
+// University research: its own page at /research/.
 import { research } from '../data/research.js';
 import { renderGearRule } from './gears.mjs';
 
@@ -11,7 +11,7 @@ export function renderResearch() {
   const r = research;
   const [crossload, early] = r.figures;
   return `<section id="research" class="research-section" aria-labelledby="research-heading">
-    <header class="work-gallery-header"><h2 id="research-heading" lang="en">Research</h2><span>大学での研究</span>${renderGearRule()}</header>
+    <header class="work-gallery-header"><h1 id="research-heading" lang="en">Research</h1><span>大学での研究</span>${renderGearRule()}</header>
     <div class="research-intro">
       <div>
         <p class="research-category">${r.category}</p>
