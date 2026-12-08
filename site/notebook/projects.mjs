@@ -146,13 +146,34 @@ function renderProjectImage(project) {
     </figure>`;
 }
 
+// Case study in four steps: 課題と背景 → 優先順位の判断 → 設計と改善 → 検証結果と学び.
+// Every sentence comes from author-narratives.js / case-insights.js (or the approved まにあう text above).
+// A step with no recorded facts is left out rather than filled in; Before/After images appear only when supplied.
+const caseExtras = {
+  // before/after: { before: {src, alt, caption}, after: {...} } once the author provides them.
+};
+
 function renderNotes(project, copy) {
-  const paragraphs = project.kind === 'mania' ? maniaText : [copy.trigger, copy.collaboration, copy.engineering, insights[project.kind].reflection];
-  return ['課題', '自分の担当', '設計判断', '試して分かったこと'].map((label, index) => {
-    const repair = project.kind === 'mania' && index === 3
-      ? '<img class="work-repairer" src="/assets/workshop/repair.webp" alt="" width="84" height="97" loading="lazy">' : '';
-    return `<section class="work-note"><div class="work-note-heading"><h2>${label}</h2>${repair}</div><div><p>${esc(paragraphs[index])}</p></div></section>`;
-  }).join('');
+  const insight = insights[project.kind] || {};
+  const mania = project.kind === 'mania';
+  const p = text => text ? `<p>${esc(text)}</p>` : '';
+  const steps = [];
+  steps.push(['課題と背景', 'どんな人の、どんな場面の困りごとから始まったか',
+    p(mania ? maniaText[0] : copy.trigger) + p(mania ? '' : copy.purpose) + (copy.audience && !copy.impact?.startsWith(copy.audience) ? `<p class="case-who"><span>使っている人</span>${esc(copy.audience)}</p>` : '')]);
+  if (insight.decision) {
+    steps.push(['優先順位の判断', 'なぜここから作ったか',
+      `<p class="case-choice"><span>決めたこと</span>${esc(insight.decision.choice)}</p>` + p(insight.decision.reason)]);
+  }
+  const process = insight.process ? `<ol class="case-process">${insight.process.map(step => `<li><strong>${esc(step.title)}</strong><span>${esc(step.body)}</span></li>`).join('')}</ol>` : '';
+  const flow = copy.flow ? `<p class="case-flow" aria-label="使う流れ">${copy.flow.map(step => `<span>${esc(step)}</span>`).join('<b aria-hidden="true">→</b>')}</p>` : '';
+  const extra = caseExtras[project.kind]?.beforeAfter;
+  const beforeAfter = extra ? `<div class="case-before-after">${['before', 'after'].map(key => `<figure><figcaption>${key === 'before' ? '改善前' : '改善後'}　${esc(extra[key].caption)}</figcaption><img src="${extra[key].src}" alt="${esc(extra[key].alt)}" loading="lazy" decoding="async"></figure>`).join('')}</div>` : '';
+  steps.push(['設計と改善', '画面や仕組みをどう決め、どう見直したか',
+    flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter]);
+  steps.push(['検証結果と学び', 'どう使われ、何が分かったか',
+    p(copy.impact) + (insight.reflectionTitle ? `<p class="case-lesson"><span>学んだこと</span><strong>${esc(insight.reflectionTitle)}</strong>${esc(insight.reflection)}</p>` : '') +
+    (copy.limits ? `<p class="case-limits"><span>まだ確かめられていないこと・限界</span>${esc(copy.limits)}</p>` : '')]);
+  return steps.map(([label, question, body], index) => `<section class="work-note case-step"><div class="work-note-heading"><h2><span class="case-no" aria-hidden="true">${index + 1}</span>${label}</h2><p class="case-question">${question}</p></div><div>${body}</div></section>`).join('');
 }
 
 function renderMedia(project) {
