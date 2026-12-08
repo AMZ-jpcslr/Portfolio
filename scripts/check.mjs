@@ -1,1 +1,1 @@
-await import('./check-notebook.mjs');
+await import('./check-site.mjs');

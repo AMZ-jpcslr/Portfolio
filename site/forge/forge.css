@@ -54,6 +54,20 @@ main > *, .foot > * { width: min(var(--w), 100% - 40px); margin-inline: auto; }
 .nav a.nav-cta::after { display: none; }
 .nav a.nav-cta:hover { filter: brightness(1.08); }
 
+/* reading meter: rail on the header's lower edge, odometer hanging below it */
+.meter { --p: 0; position: absolute; left: 0; right: 0; top: calc(100% - 4px); height: 8px; pointer-events: none; }
+.meter-rail { position: absolute; inset: 0; width: 100%; height: 8px; }
+.meter-fill { position: absolute; left: 0; top: 2px; height: 4px; width: calc(48px + var(--p) * (100% - 120px)); background: linear-gradient(var(--copper-hi), var(--copper)); border-radius: 2px; box-shadow: 0 0 6px rgba(255,154,60,.35); }
+.meter-hang { position: absolute; top: 0; left: calc(36px + var(--p) * (100% - 120px)); width: 24px; height: 80px; pointer-events: auto; cursor: grab; touch-action: none; }
+.meter.dragging .meter-hang { cursor: grabbing; }
+.meter-swing { position: absolute; inset: 0; transform-origin: 12px 4px; transform: rotate(var(--swing, 0deg)); }
+.meter-chain { position: absolute; left: 0; top: 0; width: 24px; height: 40px; z-index: 1; }
+.meter-odo { position: absolute; left: -36px; top: 36px; width: 96px; height: 44px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.55)); }
+.meter-odo img { width: 96px; height: 44px; }
+.meter-digits b { position: absolute; top: 16px; width: 18px; height: 20px; font: 700 15px/20px ui-monospace, Menlo, Consolas, monospace; color: var(--paper); text-align: center; }
+.meter-digits b:nth-child(1) { left: 17px; } .meter-digits b:nth-child(2) { left: 39px; } .meter-digits b:nth-child(3) { left: 61px; }
+.meter-odo::after { content: "%"; position: absolute; left: 100%; top: 17px; margin-left: 3px; font: 700 .7rem/1 var(--sans); color: var(--brass); }
+
 /* 要点だけ lever */
 .lever { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0 2px; cursor: pointer; color: var(--text); font: inherit; }
 .lever-art { width: 30px; height: 40px; }
@@ -256,6 +270,8 @@ html.brief .brief-note { display: block; color: var(--muted); font-size: .9rem; 
 .route li { position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 10px 0; }
 .route li::before { content: ""; position: absolute; left: -28px; top: 15px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--brass-hi), var(--brass) 55%, var(--brass-lo)); box-shadow: 0 0 0 3px #2a241d; }
 .route-when { font: 700 1rem/1.7 var(--serif); color: var(--brass-hi); }
+.route li.route--pic { grid-template-columns: 120px 1fr 140px; align-items: center; }
+.route-pic { width: 140px; height: auto; filter: drop-shadow(0 8px 12px rgba(0,0,0,.45)); }
 .strengths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .plate-box { background: linear-gradient(170deg, #332b22, #1e1913); border: 22px solid transparent; border-image: url(assets/plate.svg) 30 / 22px stretch; padding: 6px 4px; box-shadow: 0 14px 28px rgba(0,0,0,.4); }
 .str-no { font: 700 1.6rem/1 var(--serif); color: var(--brass); margin-bottom: 8px; }
@@ -276,6 +292,13 @@ html.brief .brief-note { display: block; color: var(--muted); font-size: .9rem; 
 .key-btn.pressed .key, .key-btn:active .key { transform: rotate(-2.9deg); }
 .tg-tape { min-height: 2em; margin: 14px 0 6px; padding: 6px 12px; font: 700 1.1rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .25em; color: var(--ink); background: var(--paper); border-radius: 2px; overflow: hidden; white-space: nowrap; box-shadow: 0 6px 14px rgba(0,0,0,.35); max-width: 480px; }
 .tg-status { font-size: .9rem; color: var(--muted); }
+.contact-side { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+.contact-pic { width: 150px; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+.case-clip { margin: 0 auto 40px; }
+.case-clip h2 { font-size: 1.2rem; color: var(--brass-hi); margin-bottom: 12px; padding-left: 14px; border-left: 4px solid var(--brass); }
+.clip-frame { display: inline-block; max-width: 100%; padding: 8px; border-radius: 8px; background: linear-gradient(145deg, #4a4036, #2a241d); box-shadow: 0 14px 28px rgba(0,0,0,.45), inset 0 0 0 1px rgba(201,162,74,.5); }
+.clip-frame video { display: block; max-width: 100%; max-height: min(70vh, 560px); border-radius: 4px; background: #000; }
+.clip-cap { font-size: .82rem; color: var(--muted); margin-top: 10px; }
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: 1.1rem; }
 .contact-list a { word-break: break-all; }
 
@@ -317,7 +340,10 @@ html.brief .brief-note { display: block; color: var(--muted); font-size: .9rem; 
   .valve-body { padding: 0 16px 16px 16px; }
   .ticket { padding: 22px 18px 18px; transform: none; }
   .ticket-rows div { grid-template-columns: 1fr; gap: 2px; }
-  .route li { grid-template-columns: 1fr; gap: 0; }
+  .route li, .route li.route--pic { grid-template-columns: 1fr 88px; gap: 0 12px; }
+  .route-when { grid-column: 1; } .route-what { grid-column: 1; } .route-pic { grid-column: 2; grid-row: 1 / span 2; width: 88px; }
+  .meter-odo { transform: scale(.79); transform-origin: 48px 0; }
+  .contact-side { grid-template-columns: 96px 1fr; } .contact-pic { width: 96px; }
   .case-medal { width: 56px; height: 56px; }
 }
 @media (hover: none) { .gauge-link:hover .needle { transform: rotate(var(--from)); } .gauge.on .needle { transform: rotate(var(--to)); } }
@@ -325,4 +351,13 @@ html.brief .brief-note { display: block; color: var(--muted); font-size: .9rem; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .hero-engine.running .lamp { opacity: .9; }
+}
+
+/* keep the hanging meter clear of page titles at the top */
+main { padding-top: 28px; }
+.tg-tape:empty { visibility: hidden; }
+@media (max-width: 720px) {
+  main { padding-top: 52px; }
+  .page-head, .case { padding-top: 24px; }
+  .contact-list { font-size: .98rem; }
 }
