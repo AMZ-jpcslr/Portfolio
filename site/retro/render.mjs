@@ -340,7 +340,21 @@ function quickRedirect() {
 `;
 }
 
-export function renderRetroPages() {
+// Link previews (SNS / chat). Search engines still skip the page (robots noindex).
+function socialMeta(origin) {
+  const title = 'YOMA-OS ｜ 北岡 英磨のポートフォリオ（試作）';
+  const description = '架空のレトロなパソコンをモチーフにした、北岡 英磨のポートフォリオの試作です。作品や研究を、ウィンドウを開いて見ていけます。';
+  const image = `${origin}${base}/og-image.png?v=20261208`;
+  const alt = 'Welcome to Yoma\'s Portfolio と表示された、レトロなパソコンの起動画面';
+  const og = { title, description, type: 'website', site_name: 'AMZ-jpcslr', locale: 'ja_JP', url: `${origin}${base}/`, image, 'image:type': 'image/png', 'image:width': '1200', 'image:height': '630', 'image:alt': alt };
+  const tw = { card: 'summary_large_image', title, description, image, 'image:alt': alt };
+  return [
+    ...Object.entries(og).map(([k, v]) => `<meta property="og:${k}" content="${esc(v)}">`),
+    ...Object.entries(tw).map(([k, v]) => `<meta name="twitter:${k}" content="${esc(v)}">`),
+  ].join('\n  ');
+}
+
+export function renderRetroPages(origin = 'https://portfolio-amz-jpcslr.vercel.app') {
   const windows = [readmeWindow(), profileWindow(), worksWindow(), ...projectList.map(workWindow), researchWindow(), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
   const html = `<!doctype html>
 <html lang="ja">
@@ -351,6 +365,7 @@ export function renderRetroPages() {
   <meta name="robots" content="noindex">
   <title>YOMA-OS ｜ 北岡 英磨のポートフォリオ（試作）</title>
   <meta name="description" content="架空のレトロなパソコンをモチーフにした、北岡 英磨のポートフォリオの試作です。">
+  ${socialMeta(origin)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${base}/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}/retro.css">

@@ -68,7 +68,7 @@ export async function buildSocialMetadata() {
   ];
   // Prototype of a separate retro design, served at /retro/ without touching the current pages.
   await cp(new URL('retro/', source), new URL('retro/', output), { recursive: true, filter: from => !from.endsWith('.mjs') });
-  for (const page of renderRetroPages()) {
+  for (const page of renderRetroPages(origin)) {
     const folder = new URL('retro' + page.path, output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), page.html);
