@@ -5,6 +5,7 @@ import { renderAbout } from '../site/notebook/about.mjs';
 import { renderHome } from '../site/notebook/home.mjs';
 import { projectList, renderProject } from '../site/notebook/projects.mjs';
 import { renderRetroPages } from '../site/retro/render.mjs';
+import { renderForgePages } from '../site/forge/render.mjs';
 
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -70,6 +71,13 @@ export async function buildSocialMetadata() {
   await cp(new URL('retro/', source), new URL('retro/', output), { recursive: true, filter: from => !from.endsWith('.mjs') });
   for (const page of renderRetroPages(origin)) {
     const folder = new URL('retro' + page.path, output);
+    await mkdir(folder, { recursive: true });
+    await writeFile(new URL('index.html', folder), page.html);
+  }
+  // FORGE: a second steampunk design built from scratch, previewed at /forge/.
+  await cp(new URL('forge/', source), new URL('forge/', output), { recursive: true, filter: from => !from.endsWith('.mjs') });
+  for (const page of renderForgePages(origin)) {
+    const folder = new URL('forge' + page.path, output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), page.html);
   }
