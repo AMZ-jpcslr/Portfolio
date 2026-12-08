@@ -130,6 +130,7 @@ main#main:has(> .welcome:first-child) { padding-top: 0; }
 
 /* ---------- 開発で大事にしていること ---------- */
 .principles { padding-block: clamp(2rem, 5vw, 3.4rem) clamp(1.4rem, 3vw, 2rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.principles .message-heading { max-width: none; margin-inline: 0; margin-bottom: .6rem; }
 .principle-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
 .principle-list li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .principle-no { font: 600 1.6rem/1 Georgia, serif; color: var(--rust); }
@@ -197,8 +198,8 @@ html, body { overflow-x: clip; }
 /* ---------- Home: 次に見るページ (one recommended page large, the rest in a row) ---------- */
 .rooms--next { padding-top: clamp(1.6rem, 4vw, 2.6rem); border-top: 1px solid var(--line); }
 .rooms--next .rooms-heading span { font: 600 clamp(1.3rem, 2.2vw, 1.6rem)/1.4 var(--hand); color: var(--green); letter-spacing: .04em; }
-.welcome + .work-gallery--preview { padding-top: 0; }
-.welcome + .work-gallery--preview .work-gallery-header { border-top: 0; padding-top: .4rem; }
+.principles + .work-gallery--preview { padding-top: clamp(1rem, 3vw, 2rem); }
+
 .room-card--feature {
   grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.3rem; height: auto;
   padding: clamp(1.3rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 2rem); border: 2px solid #b99357; border-left-width: 6px;

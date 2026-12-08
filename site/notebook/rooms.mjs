@@ -21,7 +21,7 @@ const icons = {
 };
 
 export const rooms = [
-  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強みと代表4作品' },
+  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・大事にしていること・代表4作品' },
   { path: '/thinking/', key: 'thinking', label: '考え方', en: 'Thinking', note: '大事にしていることと学んだこと' },
   { path: '/works/', key: 'works', label: '作品', en: 'Works', note: '主要4作品とその他の作品' },
   { path: '/research/', key: 'research', label: '研究', en: 'Research', note: '異常検知AI（PCRC）' },

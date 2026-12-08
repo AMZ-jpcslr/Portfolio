@@ -3,6 +3,7 @@ import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
 import { renderNextPages } from './rooms.mjs';
+import { principles } from './thinking.mjs';
 
 const illustrations = '/assets/workshop';
 
@@ -39,9 +40,25 @@ function renderWelcome() {
   </section>`;
 }
 
+// A short version of the principles; the full text and evidence live on /thinking/.
+function renderPrinciples() {
+  return `<section id="principles" class="principles paper-width" aria-labelledby="principles-title" tabindex="-1">
+    <div class="message-heading">
+      <span class="section-label" lang="en"><span class="type-text">Principles</span></span>
+      <h2 class="ink-heading" id="principles-title">開発で大事にしていること</h2>
+      ${renderGearRule()}
+    </div>
+    <ol class="principle-list principle-list--short">${principles.map(([title, text], index) => `<li>
+      <span class="principle-no" aria-hidden="true">${index + 1}</span>
+      <div><h3>${title}</h3><p>${text}</p></div>
+    </li>`).join('')}</ol>
+    <p class="principles-more"><a href="/thinking/">根拠になった作品や、学んだことは「考え方」のページへ →</a></p>
+  </section>`;
+}
+
 export function renderHome() {
-  // Top to bottom: welcome, the four featured works, then which page to read next.
-  return renderWelcome() + renderWorks({ preview: true }) + renderNextPages();
+  // Top to bottom: welcome, what I value (short), the four featured works, then which page to read next.
+  return renderWelcome() + renderPrinciples() + renderWorks({ preview: true }) + renderNextPages();
 }
 
 export const renderWorksPage = () => renderWorks();
