@@ -11,20 +11,25 @@ const message = [
   '私は、つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめ、異なる専門性を持つ方々と協力しながら、使われ続けるプロダクトに育てていきたいです。',
 ];
 
-// The three figures on the top page. Each appears verbatim in site/data (author-narratives.js, research.js).
-const figures = [
-  { figure: '20人近く', label: 'まにあう の利用者', note: '利用者の声から、電車の時刻を先に出す画面へ見直しました。', href: '/projects/mania/' },
-  { figure: '約1年半', label: 'Yomiage Bot の運用', note: '声を出せない友人の会話を、約10人のサーバーで支えています。', href: '/projects/voice/' },
-  { figure: '約86％→約1％', label: '研究での誤検知率', note: 'AUCが高くても誤検知が多いと気づき、学習条件を見直しました。', href: '/research/' },
+// Three short stories on the top page: which work, what happened, and what changed.
+// Figures only appear inside the sentences, verbatim from site/data (author-narratives.js, research.js).
+const highlights = [
+  { work: 'まにあう（交通アプリ）', title: '利用者の声を聞いて、画面を見直した', text: '次に乗れる電車が分かるアプリを、20人近くの人に使ってもらいました。候補画面を見てもらい、電車の時刻を先に表示する方向で見直しています。', href: '/projects/mania/' },
+  { work: 'Yomiage Bot（読み上げBot）', title: '友人のためにつくり、使われ続けている', text: '声を出せない友人も、文字でボイスチャットの会話に参加できるようにしたBotです。約10人のDiscordサーバーで、約1年半使ってもらっています。', href: '/projects/voice/' },
+  { work: '大学の研究（異常検知AI）', title: '評価の数字が良くても、通用するか確かめた', text: '評価の数字は高いのに、別の運転条件では正常なデータの多くを異常と判定していると気づきました。学習の条件を見直し、誤検知を大きく減らしました。', href: '/research/' },
 ];
 
 function renderFigures() {
-  return `<ul class="welcome-figures" aria-label="数字で見る">${figures.map(item => `<li>
-      <a class="figure-plate" href="${item.href}">
-        <span class="figure-value">${item.figure}</span>
-        <span class="figure-label">${item.label}</span>
-        <span class="figure-note">${item.note}</span>
-      </a></li>`).join('')}</ul>`;
+  return `<section class="welcome-highlights" aria-labelledby="highlights-title">
+    <h2 id="highlights-title" class="highlights-title">取り組みのハイライト</h2>
+    <ul>${highlights.map(item => `<li>
+      <a class="highlight-card" href="${item.href}">
+        <span class="highlight-work">${item.work}</span>
+        <strong class="highlight-title">${item.title}</strong>
+        <span class="highlight-text">${item.text}</span>
+        <span class="highlight-more" aria-hidden="true">詳しく見る →</span>
+      </a></li>`).join('')}</ul>
+  </section>`;
 }
 
 function renderWelcome() {
