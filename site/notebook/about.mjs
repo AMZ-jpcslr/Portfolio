@@ -1,5 +1,6 @@
 import { renderGearRule } from './gears.mjs';
 import { renderAboutContact } from './contact.mjs';
+import { strengths } from '../data/research.js';
 
 const chapters = [
   {
@@ -36,28 +37,12 @@ const chapters = [
     title: '就職活動中のいま',
     illustration: 'スーツを着て、両手で開いた手帳を読むからくり修理屋',
     paragraphs: [
-      '大学ではMxD研究室に所属しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。',
+      '大学ではMxD研究室に所属し、AIを使った異常検知を研究しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。',
     ],
   },
 ];
 
-const skills = [
-  {
-    title: 'Webアプリと画面設計',
-    techniques: 'TypeScript / Next.js / JavaScript',
-    experience: '応募の締切や選考予定を管理するカレンダーと、配信画面を編集するツールをつくりました。使う人が最初に何を知りたいかを聞き、いつ、どの画面で操作するかを考えて設計しています。',
-  },
-  {
-    title: '音声とリアルタイム通知',
-    techniques: 'VOICEVOX / Discord / WebSocket',
-    experience: 'Discordに入力した文章を通話中に読み上げるBotと、地震や気象の情報を届ける通知Botを開発しました。文字や外部の情報を、音声や通知としてDiscord上の会話へ届けています。',
-  },
-  {
-    title: 'AIの行動判断と検証',
-    techniques: 'Python / シミュレーション',
-    experience: 'AIが行動を選ぶ前に、周囲への影響を評価する仕組みを個人で研究しています。ロボットサッカーでは選手の位置を評価し、戦略をシミュレーションで試しています。',
-  },
-];
+const skills = strengths;
 
 export const aboutTools = [
   { name: 'Figma', icon: 'figma', duration: '5か月', months: 5, use: '画面設計とプロトタイプ制作' },
@@ -118,7 +103,7 @@ export function renderAbout() {
       <h1 id="bio-title">経歴とスキル</h1>
       <p>北岡 英磨 <span lang="en">/ Yoma Kitaoka</span></p>
       <nav class="bio-index" aria-label="経歴とスキルの目次">
-        <a href="#history">経歴</a><a href="#skills">スキル</a><a href="#qualifications">資格</a><a href="#tools">ツール使用歴</a><a href="#contact">連絡先</a>
+        <a href="#history">経歴</a><a href="#skills">得意なこと</a><a href="#qualifications">資格</a><a href="#tools">ツール使用歴</a><a href="#contact">連絡先</a>
       </nav>
     </header>
     <section class="bio-section" aria-labelledby="history">
@@ -126,10 +111,10 @@ export function renderAbout() {
       <ol class="bio-timeline">${chapters.map(renderChapter).join('')}</ol>
     </section>
     <section class="bio-section" aria-labelledby="skills">
-      <h2 id="skills">制作で使っている技術</h2>
+      <h2 id="skills">得意なこと</h2>
       <dl class="bio-skills">${skills.map(skill => `<div>
-        <dt>${skill.title}<small>${skill.techniques}</small></dt>
-        <dd>${skill.experience}</dd>
+        <dt>${skill.title}<small>${skill.tech}</small></dt>
+        <dd>${skill.text}<span class="bio-evidence">裏づけ：${skill.evidence.join(' ／ ')}</span></dd>
       </div>`).join('')}</dl>
     </section>
     <section class="bio-section" aria-labelledby="qualifications">

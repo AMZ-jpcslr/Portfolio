@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { renderAbout } from '../site/notebook/about.mjs';
 import { renderHome } from '../site/notebook/home.mjs';
 import { projectList, renderProject } from '../site/notebook/projects.mjs';
+import { renderRetroPages } from '../site/retro/render.mjs';
 
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -65,6 +66,13 @@ export async function buildSocialMetadata() {
       description: project.summary, render: () => renderProject(project.kind)
     }))
   ];
+  // Prototype of a separate retro design, served at /retro/ without touching the current pages.
+  await cp(new URL('retro/', source), new URL('retro/', output), { recursive: true, filter: from => !from.endsWith('.mjs') });
+  for (const page of renderRetroPages()) {
+    const folder = new URL('retro' + page.path, output);
+    await mkdir(folder, { recursive: true });
+    await writeFile(new URL('index.html', folder), page.html);
+  }
   for (const page of pages) {
     const body = await page.render();
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);

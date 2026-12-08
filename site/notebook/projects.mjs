@@ -70,10 +70,35 @@ const catalogue = [
   }
 ];
 
-export const projectList = catalogue.map(project => ({
+// The four works shown first; the rest stay under "その他の作品".
+export const featuredKinds = ['mania', 'weather', 'soccer', 'proxy'];
+
+// One-line spec per work. team and role follow narratives[kind].collaboration.
+// period starts about two weeks before each GitHub repository was created (JST), as the author asked.
+const specs = {
+  voice: { period: '2025年6月17日〜', team: '1人', role: '企画・開発・運用' },
+  mania: { period: '2026年10月8日〜', team: '1人', role: '課題設定・UIの検討・開発' },
+  soccer: { period: '2026年1月13日〜', team: '個人で試作（Ri-one SSLチーム所属）', role: '位置評価の試作・ゴールキーパーの戦略' },
+  proxy: { period: '2026年5月12日〜', team: '1人', role: '開発・社内での運用' },
+  stream: { period: '2025年12月2日〜', team: '1人', role: '依頼を受けて制作' },
+  career: { period: '2026年9月8日〜', team: '1人', role: '企画・設計・開発' },
+  weather: { period: '2025年6月5日〜', team: '1人', role: '開発・運用' },
+  moral: { period: '2026年9月8日〜', team: '1人', role: '設計・試作（個人研究）' },
+};
+
+const rank = kind => {
+  const i = featuredKinds.indexOf(kind);
+  return i < 0 ? featuredKinds.length + catalogue.findIndex(p => p.kind === kind) : i;
+};
+
+export const projectList = [...catalogue].sort((a, b) => rank(a.kind) - rank(b.kind)).map(project => ({
   ...project, slug: project.kind, path: `/projects/${project.kind}/`,
-  repository: `https://github.com/AMZ-jpcslr/${project.repo}`
+  repository: `https://github.com/AMZ-jpcslr/${project.repo}`,
+  featured: featuredKinds.includes(project.kind), spec: specs[project.kind]
 }));
+
+// [label, value] rows of the spec line, skipping anything not filled in yet
+export const specRows = project => [['期間', project.spec?.period], ['人数', project.spec?.team], ['担当', project.spec?.role]].filter(([, v]) => v);
 
 const maniaText = [
   'いつもの駅から出かけるたびに、同じ経路を検索し直していました。駅まで歩く時間を足して、次に乗れる電車をすぐ知りたかったのが始まりです。',
@@ -94,14 +119,17 @@ function renderCard(project) {
       <span class="case-glint"></span></div>
       <span class="case-crank"><img class="case-gear" src="/notebook/gears/brass-12.svg" width="96" height="96" alt=""><i></i></span></div>
     <div class="work-card-copy"><span class="work-category"><span class="work-no" aria-hidden="true"></span>${esc(project.category)}</span><span class="work-arrow" aria-hidden="true">↗</span>
-      <h3>${esc(project.title)}</h3><p>${esc(project.summary)}</p>${project.mediaType ? `<small class="work-media-type">${esc(project.mediaType)}</small>` : ''}
+      <h4>${esc(project.title)}</h4><p>${esc(project.summary)}</p>${project.mediaType ? `<small class="work-media-type">${esc(project.mediaType)}</small>` : ''}
     </div></a></li>`;
 }
 
 export function renderWorks() {
   return `<section id="works" class="work-gallery" aria-labelledby="work-gallery-heading">
     <header class="work-gallery-header"><h2 id="work-gallery-heading" lang="en">Works</h2><span>作品一覧</span>${renderGearRule()}</header>
-    <ul class="work-grid">${projectList.map(renderCard).join('')}</ul></section>`;
+    <h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
+    <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>
+    <h3 class="work-group-title work-group-title--others">その他の作品</h3>
+    <ul class="work-grid work-grid--others">${projectList.filter(p => !p.featured).map(renderCard).join('')}</ul></section>`;
 }
 
 function renderProjectImage(project) {
@@ -137,7 +165,8 @@ export function renderProject(kind) {
   return `<article class="work-story work-story-${kind}">
     <header class="work-story-head"><div class="work-story-nav"><a class="work-back" href="/#work-${kind}">← 作品一覧へ</a>${renderGearRule()}</div>
       <p class="work-category">${esc(project.category)}</p><h1>${esc(project.title)}</h1>
-      <p class="work-story-intro">${esc(kind === 'mania' ? '今出たら、何時の電車に乗れる？' : copy.summary)}</p></header>
+      <p class="work-story-intro">${esc(kind === 'mania' ? '今出たら、何時の電車に乗れる？' : copy.summary)}</p>
+      <dl class="work-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></header>
     <div class="work-spread"><div>${renderProjectImage(project)}</div><aside class="work-margin">
       <h2>設計メモ</h2><p class="work-margin-text">${esc(kind === 'mania' ? '発車時刻を一番上に置く' : insights[kind].reflectionTitle)}</p>
       <ul aria-label="使用技術">${project.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul></aside></div>

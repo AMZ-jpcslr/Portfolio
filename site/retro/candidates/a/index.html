@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>案A 昭和の駅コンコース ｜ 北岡 英磨（デザイン候補）</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../candidates.css">
+<style>
+:root {
+  --tile: #e9e4d6; --tile-line: #cfc8b6; --steel: #3b4045; --steel-hi: #5d646b;
+  --board: #141618; --amber: #f5b53f; --green: #2e8b57; --red: #c8432f; --cream: #f6efdc;
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --mono: "DIN Alternate", Bahnschrift, "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: #2a2620; background: #2b2a27; }
+.station {
+  position: relative; min-height: 100vh; overflow: hidden;
+  background:
+    linear-gradient(rgb(255 236 190 / .22), transparent 40%),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(var(--tile-line) 1px, transparent 1px) 0 0 / 46px 46px,
+    var(--tile);
+}
+/* wainscot band and floor */
+.station::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(#2e7a52 0 10px, #24663f 10px 14px, #8d8676 14px), repeating-linear-gradient(90deg, transparent 0 120px, rgb(0 0 0 / .08) 120px 122px); }
+.lamps { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-around; pointer-events: none; }
+.lamp { width: 2px; height: 46px; background: #333; position: relative; }
+.lamp::after { content: ""; position: absolute; left: -22px; top: 46px; width: 46px; height: 22px; border-radius: 0 0 24px 24px; background: linear-gradient(#4a4f55, #2f3337); box-shadow: 0 30px 80px 30px rgb(255 214 140 / .35); }
+
+.wrap { position: relative; max-width: 1180px; margin: 0 auto; padding: 84px 28px 230px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+
+/* hanging departure board */
+.board { position: relative; background: var(--board); border-radius: 6px; padding: 18px 22px 22px; color: #f4efe2;
+  box-shadow: inset 0 0 0 6px var(--steel), inset 0 0 0 8px var(--steel-hi), 0 24px 40px rgb(0 0 0 / .35); }
+.board::before, .board::after { content: ""; position: absolute; top: -84px; width: 6px; height: 84px; background: linear-gradient(90deg, #555, #999, #555); }
+.board::before { left: 18%; } .board::after { right: 18%; }
+.bolts { position: absolute; inset: 12px; pointer-events: none; background:
+  radial-gradient(circle at 4px 4px, #8a9096 2.5px, transparent 3px) top left / 8px 8px no-repeat,
+  radial-gradient(circle at 4px 4px, #8a9096 2.5px, transparent 3px) top right / 8px 8px no-repeat,
+  radial-gradient(circle at 4px 4px, #8a9096 2.5px, transparent 3px) bottom left / 8px 8px no-repeat,
+  radial-gradient(circle at 4px 4px, #8a9096 2.5px, transparent 3px) bottom right / 8px 8px no-repeat; }
+.board-top { display: flex; align-items: center; gap: 16px; padding: 6px 4px 14px; border-bottom: 2px solid #2b2f33; }
+.board-top .jp { white-space: nowrap; font-size: 1.35rem; font-weight: 800; letter-spacing: .3em; }
+.board-top .en { font: 700 .8rem var(--mono); letter-spacing: .4em; color: var(--amber); }
+.board-top .nowtime { margin-left: auto; font: 700 1rem var(--mono); color: var(--amber); }
+.namecard { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; padding: 18px 4px 16px; border-bottom: 2px solid #2b2f33; }
+.flaps { display: flex; gap: 5px; }
+.flap { width: 1.05em; text-align: center; font: 800 clamp(1.8rem, 4.4vw, 3.4rem)/1.2 var(--mono); border-radius: 4px; background: linear-gradient(#2d3135 0 49%, #08090a 49% 51%, #22262a 51%); position: relative; overflow: hidden; cursor: pointer; }
+.flap i { font-style: normal; display: block; }
+.flap.tick i { animation: drop .09s ease-out; }
+.flap.tick::after { content: ""; position: absolute; inset: 0 0 50%; background: rgb(0 0 0 / .5); animation: shade .09s ease-in forwards; transform-origin: bottom; }
+@keyframes drop { from { transform: scaleY(.4); } }
+@keyframes shade { to { transform: scaleY(0); } }
+.name-jp { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; font-size: 1.05rem; }
+.name-jp b { font-size: 1.4rem; letter-spacing: .2em; }
+.name-jp span { color: #aab0b6; font-size: .9rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li a { display: grid; grid-template-columns: 2.4em 4.4em minmax(0, 1fr) minmax(0, 1.2fr) 4em; gap: 12px; align-items: center; padding: 9px 4px; border-bottom: 1px solid #23272a; color: inherit; text-decoration: none; }
+.rows li a:hover { background: #1d2023; }
+.rows .no { font: 800 1.1rem var(--mono); color: var(--amber); }
+.type { font-size: .72rem; font-weight: 800; text-align: center; color: #fff; border-radius: 2px; padding: 1px 0; }
+.t-app { background: var(--red); } .t-bot { background: var(--green); } .t-lab { background: #2f69ad; } .t-tool { background: #d2771f; }
+.strip { display: block; padding: 4px 10px; border-radius: 3px; background: linear-gradient(#2b2f33 0 49%, #0a0b0c 49% 51%, #212528 51%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.strip.dest { color: var(--amber); font-weight: 600; }
+.strip.tick { animation: drop .09s ease-out; }
+.state { font-size: .75rem; color: #7ee2a2; text-align: right; }
+.state::before { content: "● "; }
+.state.trial { color: #ffd27a; }
+
+/* right column: clock + poster */
+.side { display: grid; gap: 26px; justify-items: center; }
+.clock { position: relative; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(#fffdf6 60%, #efe8d6); border: 12px solid #2f3337; box-shadow: 0 0 0 3px #6d747b, 0 16px 30px rgb(0 0 0 / .3); cursor: pointer; }
+.clock::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: repeating-conic-gradient(from -1.5deg, #222 0 3deg, transparent 3deg 30deg); -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 85%); mask: radial-gradient(closest-side, transparent 84%, #000 85%); }
+.clock .brand { position: absolute; top: 46px; width: 100%; text-align: center; font: 700 .55rem var(--mono); letter-spacing: .3em; color: #777; }
+.hand { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 3px; background: #1f1f1f; transition: transform .5s cubic-bezier(.4, 2.2, .5, 1); }
+.hand.h { width: 6px; height: 46px; margin-left: -3px; } .hand.m { width: 4px; height: 66px; margin-left: -2px; }
+.hand.s { width: 2px; height: 70px; margin-left: -1px; background: var(--red); }
+.clock .pin { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--red); }
+.clock-note { font-size: .72rem; color: #6a6355; margin: 12px 0 0; text-align: center; }
+
+.poster { position: relative; width: 260px; background: var(--cream); padding: 14px; border: 1px solid #c8bc9c; box-shadow: 0 14px 26px rgb(60 40 10 / .25); transform: rotate(1.5deg); transition: transform .25s; }
+.poster:hover { transform: rotate(0) scale(1.02); }
+.poster-art { position: relative; height: 250px; overflow: hidden; background: linear-gradient(#f2a66b, #f7d59a 55%, #9cc8b5 55.2%, #7fb39f); }
+.poster-art::before { content: ""; position: absolute; left: 50%; top: 34%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: #fff3d1; opacity: .8; }
+.poster-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, #4c3a2a 0 6px, transparent 6px 22px), linear-gradient(transparent 10px, #5a4636 10px 14px, transparent 14px); }
+.poster-art img { height: auto; position: absolute; bottom: 0; left: 50%; width: 190px; margin-left: -95px; transition: opacity .15s; }
+.poster-art .wave { opacity: 0; }
+.poster:hover .wave { opacity: 1; } .poster:hover .front { opacity: 0; }
+.poster h2 { margin: 12px 0 0; font-size: 1.6rem; letter-spacing: .12em; line-height: 1.2; color: #8b2f22; }
+.poster p { margin: 4px 0 0; font-size: .78rem; color: #5a5040; }
+.poster small { display: block; margin-top: 8px; font: 700 .65rem var(--mono); letter-spacing: .2em; color: #8a7d62; }
+
+/* ticket gates as navigation */
+.gates { position: absolute; left: 0; right: 0; bottom: 26px; z-index: 2; display: flex; justify-content: center; gap: clamp(8px, 2vw, 22px); padding: 0 16px; }
+.gate { position: relative; width: 150px; height: 128px; text-decoration: none; color: #fff; }
+.gate-body { position: absolute; left: 0; bottom: 0; width: 34px; height: 104px; border-radius: 6px 6px 2px 2px; background: linear-gradient(90deg, #c7ccd1, #f1f3f4 40%, #b5bbc1); box-shadow: 0 6px 10px rgb(0 0 0 / .3); }
+.gate-body.r { left: auto; right: 0; }
+.gate-body::before { content: ""; position: absolute; top: 14px; left: 7px; width: 20px; height: 12px; border-radius: 2px; background: #222; box-shadow: inset 0 0 0 2px #444; }
+.gate-body::after { content: ""; position: absolute; top: 34px; left: 11px; width: 12px; height: 12px; border-radius: 50%; background: #b52f22; box-shadow: 0 0 8px #b52f22; transition: background .15s, box-shadow .15s; }
+.gate:hover .gate-body::after, .gate:focus-visible .gate-body::after { background: #46d47d; box-shadow: 0 0 10px #46d47d; }
+.door { position: absolute; top: 46px; width: 41px; height: 26px; background: linear-gradient(#ff8f63, #e2552c); border-radius: 0 14px 14px 0; transform-origin: 0 50%; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+.door.l { left: 34px; } .door.r { right: 34px; border-radius: 14px 0 0 14px; transform-origin: 100% 50%; }
+.gate:hover .door.l, .gate:focus-visible .door.l { transform: rotateY(80deg) scaleX(.15); }
+.gate:hover .door.r, .gate:focus-visible .door.r { transform: rotateY(80deg) scaleX(.15); }
+.gate-sign { position: absolute; left: 0; right: 0; top: -2px; display: grid; justify-items: center; padding: 6px 0; border-radius: 4px; background: #1e4a8a; box-shadow: 0 3px 6px rgb(0 0 0 / .25); }
+.gate-sign b { font-size: 1.05rem; letter-spacing: .15em; }
+.gate-sign small { font: 700 .6rem var(--mono); letter-spacing: .25em; opacity: .8; }
+.gate-arrow { position: absolute; left: 50%; bottom: 8px; margin-left: -12px; font-size: 1.4rem; color: #46d47d; opacity: 0; transform: translateY(8px); transition: opacity .15s, transform .2s; }
+.gate:hover .gate-arrow, .gate:focus-visible .gate-arrow { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; padding: 70px 14px 250px; }
+  .side { grid-template-columns: auto auto; align-items: center; }
+  .clock { width: 140px; height: 140px; border-width: 9px; }
+  .hand.h { height: 34px; } .hand.m { height: 48px; } .hand.s { height: 52px; }
+  .clock .brand { top: 32px; }
+  .poster { width: 180px; } .poster-art { height: 170px; } .poster-art img { width: 130px; margin-left: -65px; } .poster h2 { font-size: 1.15rem; }
+  .rows li a { grid-template-columns: 2em 3.8em minmax(0, 1fr); }
+  .rows .dest, .rows .state { display: none; }
+  .gates { flex-wrap: wrap; bottom: 12px; }
+  .gate { width: 44%; max-width: 170px; height: 104px; }
+  .gate-body { height: 82px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="station">
+  <div class="lamps" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span></div>
+  <div class="wrap">
+    <section class="board" aria-label="出発案内">
+      <span class="bolts" aria-hidden="true"></span>
+      <div class="board-top"><span class="jp">出発案内</span><span class="en">DEPARTURES</span><span class="nowtime" data-now>--:--</span></div>
+      <div class="namecard">
+        <h1 style="margin:0"><span class="sr-only">北岡 英磨 YOMA KITAOKA</span>
+          <span class="flaps" data-flaps="YOMA" aria-hidden="true"></span>
+          <span class="flaps" data-flaps="KITAOKA" aria-hidden="true" style="margin-top:6px"></span></h1>
+        <p class="name-jp" style="margin:0"><b>北岡 英磨</b><span>立命館大学 情報理工学部 ／ 社会や身近な困りごとを、技術で減らす</span></p>
+      </div>
+      <ol class="rows">
+        <li><a href="#"><span class="no">01</span><span class="type t-app">アプリ</span><span class="strip">まにあう</span><span class="strip dest">次の電車がすぐ分かる</span><span class="state">運行中</span></a></li>
+        <li><a href="#"><span class="no">02</span><span class="type t-app">アプリ</span><span class="strip">しゅうかつ手帳</span><span class="strip dest">就活の日程をひとつに</span><span class="state">運行中</span></a></li>
+        <li><a href="#"><span class="no">03</span><span class="type t-tool">ツール</span><span class="strip">Streaming Screen</span><span class="strip dest">配信画面を自分で組む</span><span class="state">運行中</span></a></li>
+        <li><a href="#"><span class="no">04</span><span class="type t-bot">Bot</span><span class="strip">Yomiage Bot</span><span class="strip dest">声が出せなくても会話へ</span><span class="state">運行中</span></a></li>
+        <li><a href="#"><span class="no">05</span><span class="type t-lab">研究</span><span class="strip">Artificial Moral Architecture</span><span class="strip dest">行動の前に影響を考えるAI</span><span class="state trial">試運転</span></a></li>
+      </ol>
+    </section>
+    <aside class="side">
+      <div>
+        <div class="clock" data-clock role="img" aria-label="駅の時計。押すと針が合います">
+          <span class="brand">KITAOKA</span>
+          <span class="hand h"></span><span class="hand m"></span><span class="hand s"></span><span class="pin"></span>
+        </div>
+        <p class="clock-note">時計を押すと、針がいまの時刻に合います</p>
+      </div>
+      <figure class="poster" style="margin:0">
+        <div class="poster-art"><img class="front" src="/assets/workshop/front.webp" alt="" width="689" height="887"><img class="wave" src="/assets/workshop/wave.webp" alt="手を振る北岡英磨のイラスト" width="689" height="887"></div>
+        <h2>2112年 行き</h2>
+        <p>ドラえもんをつくる旅に、いっしょに出かけませんか。</p>
+        <small>RITSUMEIKAN · MxD LAB</small>
+      </figure>
+    </aside>
+  </div>
+  <nav class="gates" aria-label="ページ">
+    <a class="gate" href="#"><span class="gate-sign"><b>作品</b><small>WORKS</small></span><span class="gate-body"></span><span class="gate-body r"></span><span class="door l"></span><span class="door r"></span><span class="gate-arrow">↑</span></a>
+    <a class="gate" href="#"><span class="gate-sign"><b>歩み</b><small>ROUTE</small></span><span class="gate-body"></span><span class="gate-body r"></span><span class="door l"></span><span class="door r"></span><span class="gate-arrow">↑</span></a>
+    <a class="gate" href="#"><span class="gate-sign"><b>スキル</b><small>SKILLS</small></span><span class="gate-body"></span><span class="gate-body r"></span><span class="door l"></span><span class="door r"></span><span class="gate-arrow">↑</span></a>
+    <a class="gate" href="#"><span class="gate-sign"><b>連絡先</b><small>CONTACT</small></span><span class="gate-body"></span><span class="gate-body r"></span><span class="door l"></span><span class="door r"></span><span class="gate-arrow">↑</span></a>
+  </nav>
+</main>
+<script src="../candidates.js"></script>
+<script>
+(() => {
+  const L = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  document.querySelectorAll('[data-flaps]').forEach(group => {
+    [...group.dataset.flaps].forEach(ch => {
+      const cell = document.createElement('span'); cell.className = 'flap'; cell.innerHTML = '<i></i>';
+      cell.firstChild.textContent = ch; group.append(cell);
+      cell.addEventListener('pointerenter', () => flip(cell, ch));
+    });
+  });
+  function flip(cell, to) {
+    if (cell.busy || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cell.busy = true; let k = 7; const end = L.indexOf(to);
+    const step = () => {
+      cell.firstChild.textContent = k ? L[(end - k + L.length * 2) % L.length] : to;
+      cell.classList.remove('tick'); void cell.offsetWidth; cell.classList.add('tick');
+      if (k--) setTimeout(step, 55); else cell.busy = false;
+    };
+    step();
+  }
+  // rows: hovering re-rolls the strips
+  const titles = [...document.querySelectorAll('.rows .strip:not(.dest)')].map(s => s.textContent);
+  document.querySelectorAll('.rows a').forEach(a => a.addEventListener('pointerenter', () => {
+    a.querySelectorAll('.strip').forEach((s, i) => {
+      const final = s.dataset.final || (s.dataset.final = s.textContent);
+      let n = 2; const roll = () => {
+        s.textContent = n ? titles[Math.floor(Math.random() * titles.length)] : final;
+        s.classList.remove('tick'); void s.offsetWidth; s.classList.add('tick');
+        if (n--) setTimeout(roll, 70);
+      };
+      setTimeout(roll, i * 80);
+    });
+  }));
+  // station clock: shows time, press to sweep hands to now
+  const clock = document.querySelector('[data-clock]');
+  let turns = 0;
+  const set = spin => {
+    if (spin) turns++;
+    const d = new Date(), s = d.getSeconds(), m = d.getMinutes() + s / 60, h = d.getHours() % 12 + m / 60;
+    const extra = turns * 360;
+    clock.querySelector('.h').style.transform = `rotate(${h * 30 + extra}deg)`;
+    clock.querySelector('.m').style.transform = `rotate(${m * 6 + extra * 2}deg)`;
+    clock.querySelector('.s').style.transform = `rotate(${s * 6}deg)`;
+    document.querySelector('[data-now]').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+  set(false); clock.addEventListener('click', () => set(true));
+})();
+</script>
+</body>
+</html>
