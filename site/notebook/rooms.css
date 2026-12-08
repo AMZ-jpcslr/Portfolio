@@ -97,3 +97,5 @@ html:has(.site-header:not(.is-hidden)) .reading-hanger { opacity: 0 !important; 
   .room-medal::before { border-color: LinkText; }
 }
 @media print { .rooms, .site-header { position: static; } .rooms { display: none; } }
+/* With reduced motion the header never tucks away, so the hanging counter would sit on top of it. */
+@media (prefers-reduced-motion: reduce) { .reading-hanger { display: none; } }

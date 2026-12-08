@@ -1,0 +1,247 @@
+/* ---------- 素材の質: one brass, one iron, one paper — drawn the same way everywhere ----------
+   Brass  = cast base colour + a soft highlight + fine brushing + bevelled edge + engraved letters.
+   Iron   = blued gunmetal with a fine cast grain and a brass inlay line.
+   Paper  = a sparse fibre tooth under the existing dot grid; cards are a lighter stock of the same sheet.
+   Everything is CSS gradients and a few tiny inline SVG tiles: no extra requests, nothing moves. */
+:root {
+  --brass-cast: linear-gradient(180deg, #f5e2af 0%, #e8cc8d 20%, #d6b26e 52%, #c29a57 80%, #ad8548 100%);
+  --brass-cast-hover: linear-gradient(180deg, #faebc0 0%, #efd69b 20%, #dfbd7a 52%, #cba462 80%, #b68e50 100%);
+  --brass-sheen: radial-gradient(130% 90% at 22% -30%, #fffbe8a6, #fff7dc00 60%);
+  /* Brushing: long, fine streaks from stretched noise; each streak is either a touch lighter or darker. */
+  --brass-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .92' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 8 0 0 -3.6 0 7.6 0 0 -3.5 0 6 0 0 -3 .26 0 0 0 -.085'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  --brass-edge: #6b4c30;
+  --brass-bevel: inset 0 1px 0 #fff8dfd9, inset 0 -1px 0 #7a573299, inset 1px 0 0 #f6e4b673, inset -1px 0 0 #8f6a3c66;
+  --brass-drop: 0 1px 0 #5a3f28, 0 3px 5px -2px #3a291f55;
+  --brass-ink: #36261a;
+  --engrave: 0 1px 0 #fdf1cfb8;
+  /* A slotted screw head, lit from the top left. */
+  --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fdf0cc'/%3E%3Cstop offset='.55' stop-color='%23bd9552'/%3E%3Cstop offset='1' stop-color='%23654628'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5.3' r='4.4' fill='%233a291f' opacity='.35'/%3E%3Ccircle cx='5' cy='5' r='4.2' fill='url(%23g)' stroke='%23543a22' stroke-width='.7'/%3E%3Cpath d='M2.5 6.5 7.5 3.5' stroke='%233d2a18' stroke-width='1.05' stroke-linecap='round'/%3E%3Cpath d='M2.9 7.15 7.8 4.2' stroke='%23fbe6b3' stroke-width='.4' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
+  /* Paper tooth: only the peaks of the noise show, as sparse short fibres, so the sheet keeps its colour. */
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .43 0 0 0 0 .34 0 0 0 0 .2 1 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-fibre-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .95' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .72 .4 0 0 0 -.215'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --card-stock: linear-gradient(180deg, #fffdf7, #f8f1e0);
+  --card-edge: #d8c9a5;
+  --card-rule: #e4d6b6;
+  --iron-cast: linear-gradient(180deg, #595049 0%, #443b35 30%, #332b27 70%, #2a2320 100%);
+  --iron-cast-hover: linear-gradient(180deg, #635952 0%, #4d433d 30%, #3a322d 70%, #302925 100%);
+  --iron-sheen: linear-gradient(180deg, #ffffff1f, #fff0 42%);
+  --iron-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 6 0 0 -2.6 0 6 0 0 -2.6 0 5.4 0 0 -2.4 .4 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --iron-shadow: inset 0 1px 0 #ffffff26, inset 0 -1px 0 #0000004d, 0 2px 0 #17130f, 0 6px 10px -6px #17130fcc;
+}
+
+:root[data-workshop="night"] {
+  --paper-fibre: var(--paper-fibre-night);
+  --card-stock: linear-gradient(180deg, #372f29, #2f2823);
+  --card-edge: #4d4239;
+  --card-rule: #ffffff14;
+}
+
+/* ---------- Paper ---------- */
+body {
+  background-image: radial-gradient(#9e916724 .55px, transparent .8px), var(--paper-fibre);
+  background-size: 5px 6px, 240px 240px;
+}
+:root[data-workshop="night"] body { background-image: radial-gradient(#f3c46b14 .55px, transparent .8px), var(--paper-fibre); }
+/* The header is a strip of the same sheet: its band carries the fibre edge to edge, so no flat stripe shows.
+   While stuck, the same layer draws the hairline and the soft shadow under it. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0 -100vmax -12px; z-index: -1; height: auto; pointer-events: none;
+  background: var(--paper-fibre) 0 0 / 240px 240px; box-shadow: none;
+}
+.site-header.is-stuck::before {
+  inset: 0 -100vmax -12px; height: auto; box-shadow: none;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 calc(100% - 11px) / 100% 1px no-repeat,
+    linear-gradient(#3a291f24, #3a291f00) 0 100% / 100% 11px no-repeat,
+    var(--paper-fibre) 0 0 / 240px 240px;
+}
+
+/* ---------- Typography: Japanese set like a printed page ---------- */
+body { font-kerning: normal; }
+:is(h1, h2, h3, h4, .room-text strong, .site-nav a, .welcome-identity strong, .chapter-link, .workshop-entry) { font-feature-settings: "palt"; }
+:is(h1, h2, h3, h4) { text-wrap: balance; }
+:is(p, li, dd, small) { text-wrap: pretty; line-break: strict; }
+:lang(ja) :is(p, h1, h2, h3, h4, small, .room-text strong) { word-break: auto-phrase; }
+:is(.work-no, .room-en, .wordmark-sub) { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+
+/* ---------- Brass plates: header links, the wordmark and the welcome button ---------- */
+:is(.site-nav a, .wordmark-plate, .workshop-entry) {
+  border-color: var(--brass-edge);
+  background: var(--brass-sheen), var(--brass-grain), var(--brass-cast);
+  box-shadow: var(--brass-bevel), var(--brass-drop);
+  color: var(--brass-ink); text-shadow: var(--engrave);
+}
+:is(.site-nav a, .workshop-entry):is(:hover, :focus-visible),
+.wordmark:is(:hover, :focus-visible) .wordmark-plate {
+  background: var(--brass-sheen), var(--brass-grain), var(--brass-cast-hover);
+}
+.site-nav a:active, .workshop-entry:active { box-shadow: inset 0 1px 3px #5a3d2299, inset 0 -1px 0 #f4dfae66, 0 1px 0 #5a3f28; }
+/* The page you are on: the plate sits pressed into its housing, its pin lit. */
+.site-nav a:is([aria-current="page"], [data-current]) {
+  background: var(--brass-grain), linear-gradient(180deg, #c29a58, #d8b874 45%, #e6cc93);
+  box-shadow: inset 0 2px 3px #5a3d2280, inset 0 0 0 1px #7a573240, inset 0 -1px 0 #fff3cf99, 0 1px 0 #fff8e6cc;
+}
+.site-nav a:is([aria-current="page"], [data-current])::after {
+  background: radial-gradient(circle at 35% 30%, #ffe1d6 0 10%, #e46a5c 32%, var(--enamel) 64%, #6e1f17);
+  box-shadow: 0 1px 1px #3a291f88;
+}
+/* The little gear on each plate is engraved: one clean dark silhouette instead of a dimmed picture. */
+.site-nav a::before {
+  background: #4d3723; filter: none;
+  -webkit-mask: url("/notebook/gears/brass-12.svg") center / contain no-repeat;
+  mask: url("/notebook/gears/brass-12.svg") center / contain no-repeat;
+}
+.site-nav .github-link img { opacity: .88; }
+
+/* Four slotted screws on the wordmark instead of flat dots. */
+.wordmark-plate::before {
+  inset: 3px;
+  background: var(--screw) 0 0 / 6px 6px no-repeat, var(--screw) 100% 0 / 6px 6px no-repeat,
+    var(--screw) 0 100% / 6px 6px no-repeat, var(--screw) 100% 100% / 6px 6px no-repeat;
+}
+.wordmark-name { text-shadow: var(--engrave); }
+.wordmark-sub { color: #553b22; text-shadow: var(--engrave); }
+
+.workshop-entry { box-shadow: var(--brass-bevel), 0 2px 0 #5a3f28, 0 6px 10px -6px #3a291f88; }
+.workshop-entry:active { box-shadow: inset 0 1px 3px #5a3d2299, 0 1px 0 #5a3f28; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop-entry:is(:hover, :focus-visible) { box-shadow: var(--brass-bevel), 0 3px 0 #5a3f28, 0 10px 16px -8px #3a291f88; }
+}
+
+/* ---------- Iron plates: chapter lever, back lever and the telegraph key ---------- */
+:is(.chapter-link, .bio-back, .contact-links .contact-mail),
+:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail) {
+  border-color: #17130f;
+  background: var(--iron-grain) 0 0 / 120px 120px, var(--iron-sheen), var(--iron-cast);
+  box-shadow: var(--iron-shadow);
+  text-shadow: 0 -1px 0 #0009;
+}
+:is(.chapter-link, .bio-back, .contact-links .contact-mail):is(:hover, :focus-visible),
+:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail):is(:hover, :focus-visible) {
+  background: var(--iron-grain) 0 0 / 120px 120px, var(--iron-sheen), var(--iron-cast-hover);
+}
+/* The brass inlay: a hairline let into the plate, set in from the edge. */
+:is(.chapter-link, .bio-back, .contact-links .contact-mail):not(:focus-visible) { outline: 1px solid #c9a05c8c; outline-offset: -4px; }
+:is(.chapter-link, .bio-back):active { box-shadow: inset 0 1px 3px #000a, 0 1px 0 #17130f; }
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-link:is(:hover, :focus-visible) { box-shadow: inset 0 1px 0 #ffffff26, inset 0 -1px 0 #0000004d, 0 3px 0 #17130f, 0 10px 16px -10px #17130f; }
+}
+:is(.chapter-link::before, .bio-back::after) { filter: drop-shadow(0 1px 0 #0009); }
+:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail) { border-color: #0f0c0a; }
+
+/* ---------- Work cards: a mounted specimen with a cast brass viewing case ---------- */
+.work-card {
+  position: relative;
+  background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock);
+  border-color: var(--card-edge);
+  box-shadow: inset 0 1px #fff, 0 1px 0 #e3d6b6, 0 10px 18px -16px #5a3f28;
+}
+/* A thin inner rule, like a print mount. */
+.work-card::after {
+  content: ""; position: absolute; inset: 5px; border: 1px solid var(--card-rule); border-radius: .48rem; pointer-events: none;
+}
+.work-card:is(:hover, :focus-visible), .work-card.case-open { border-color: #b99357; box-shadow: inset 0 1px #fff, 0 1px 0 #d6c49c, 0 16px 24px -16px #5a3f28; }
+.case-bezel {
+  z-index: 1; border-color: var(--brass-edge);
+  background: var(--brass-sheen), var(--brass-grain), var(--brass-cast);
+  box-shadow: var(--brass-bevel), inset 0 0 0 2px #f3dfab40, 0 1px 0 #5a3f28, 0 4px 8px -5px #3a291f88;
+}
+/* Two screws hold the case shut. */
+.case-bezel::before {
+  width: 8px; height: 8px; border-radius: 0; box-shadow: none;
+  background: var(--screw) 0 0 / 8px 8px no-repeat;
+}
+.case-bezel::after {
+  content: ""; position: absolute; left: calc(.7rem + 14px); bottom: .45rem; width: 8px; height: 8px;
+  background: var(--screw) 0 0 / 8px 8px no-repeat;
+}
+/* The glass sits in a recessed lip: a dark seat, then a bright chamfer catching the light. */
+.case-window { box-shadow: 0 0 0 1px #4f3720, 0 0 0 2.5px #ecd6a0, 0 0 0 3.5px #8f6a3c80; }
+.case-glint { box-shadow: inset 0 0 0 1px #fff5, inset 0 10px 16px -10px #2a1d1288, inset 0 -6px 12px -10px #2a1d1266; }
+.work-no {
+  border-color: #8f6a3c;
+  background: var(--brass-grain), linear-gradient(180deg, #f3dfae, #d7b475);
+  color: var(--brass-ink); text-shadow: var(--engrave);
+  box-shadow: inset 0 1px #fff6d9, 0 1px 0 #8f6a3c55;
+}
+:root[data-workshop="night"] .work-no { color: var(--brass-ink); }
+:root[data-workshop="night"] .work-card { background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock); border-color: var(--card-edge); box-shadow: inset 0 1px #ffffff0d, 0 10px 18px -14px #000; }
+:root[data-workshop="night"] .work-card:is(:hover, :focus-visible), :root[data-workshop="night"] .work-card.case-open { border-color: var(--brass); }
+/* Lamp turned down: the brass keeps its colour but stops glaring. */
+:root[data-workshop="night"] :is(.case-bezel, .site-nav a, .workshop-entry, .work-no, .room-medal) { filter: brightness(.88) saturate(.94); }
+@media (max-width: 700px) {
+  .work-card::after { inset: 4px; }
+}
+@media (max-width: 30rem) {
+  .work-card::after { inset: 3px; border-radius: .42rem; }
+  .case-bezel::before { left: .5rem; bottom: .32rem; width: 6px; height: 6px; background-size: 6px 6px; }
+  .case-bezel::after { left: calc(.5rem + 10px); bottom: .32rem; width: 6px; height: 6px; background-size: 6px 6px; }
+}
+
+/* ---------- Contact: the GitHub card is cut from the same card stock ---------- */
+.contact-links a:not(.contact-mail) {
+  background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock);
+  box-shadow: inset 0 1px #ffffffb3, 0 2px 0 #6f513b44;
+}
+:root[data-workshop="night"] .contact-links a:not(.contact-mail) { box-shadow: inset 0 1px #ffffff0d, 0 2px 0 #00000066; }
+/* The black GitHub mark would vanish on the dark card. */
+:root[data-workshop="night"] .contact-github img { filter: invert(1) brightness(.92); }
+
+/* ---------- Room plaques: a letterpress card with a turned brass medal ---------- */
+.room-card {
+  background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock);
+  border-color: var(--card-edge);
+  box-shadow: inset 0 1px #fff, 0 1px 0 #e1d2ae, 0 10px 18px -16px #5a3f28;
+}
+/* A thick-and-thin printed rule set in from the edge. */
+.room-card::before {
+  content: ""; position: absolute; inset: 4px; border: 1px solid #d9c79d; border-radius: 5px; pointer-events: none;
+  box-shadow: inset 0 0 0 2px #fffdf7, inset 0 0 0 2.5px var(--card-rule);
+}
+/* The medal: a cut gear underneath, a lathe-turned disc with a raised rim on top. */
+.room-medal { isolation: isolate; background: none; box-shadow: none; }
+.room-medal::before {
+  inset: -7px; z-index: -1; border: 0; border-radius: 0;
+  background: url("/notebook/gears/brass-12.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1.5px 1px #3a291f59);
+}
+.room-medal::after {
+  content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle, #fff6d840 0 38%, #fff6d800 60%),
+    repeating-radial-gradient(circle, #ffffff1a 0 .6px, #0000 .6px 2.2px),
+    conic-gradient(from 35deg, #d9b872, #f8e9bd 9%, #d4b06c 21%, #b68d4d 33%, #d0ab66 46%, #f3e0ac 58%, #cfa965 70%, #b1884a 83%, #d9b872);
+  box-shadow:
+    inset 0 0 0 1px #6b4c30, inset 0 1px 0 2px #fff3cdcc, inset 0 0 0 2.5px #e6cb8e, inset 0 0 0 3.5px #8a653999,
+    inset 0 3px 4px 2px #5a3d2233, 0 1px 2px #3a291f73;
+}
+.room-icon { stroke: #33241a; filter: drop-shadow(0 1px 0 #fdf1cfcc); }
+.room-icon .fill { fill: #fff8e2; opacity: .5; }
+.room-icon .seal { fill: #b0352a; stroke: #5b1d16; }
+.room-arrow {
+  display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  border: 1px solid #c9ab76; background: radial-gradient(circle at 35% 30%, #fffdf6, #f1e4c6);
+  box-shadow: inset 0 1px #fff, 0 1px 0 #d9c79d66; font-size: .85rem; line-height: 1;
+}
+@media (max-width: 700px) {
+  .room-medal::before { inset: -6px; }
+  .room-arrow { width: 1.4rem; height: 1.4rem; font-size: .75rem; }
+}
+:root[data-workshop="night"] .room-card { background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock); }
+:root[data-workshop="night"] .room-card::before { border-color: var(--card-rule); box-shadow: none; }
+:root[data-workshop="night"] .room-arrow { background: #3a312b; border-color: #6f5a43; box-shadow: none; }
+
+@media (forced-colors: active) {
+  .work-card::after, .room-card::before, .room-medal::after, .site-header::before { display: none; }
+  .room-medal::before { background: none; filter: none; }
+  .site-nav a::before { background: CanvasText; }
+  .room-icon { stroke: CanvasText; filter: none; }
+  :root[data-workshop="night"] .contact-github img { filter: none; }
+  :is(.chapter-link, .bio-back, .contact-links .contact-mail):not(:focus-visible) { outline: 0; }
+}
+@media print {
+  body { background-image: none; }
+  .site-header::before { display: none; }
+  .work-card, .room-card { background: none; box-shadow: none; }
+  .work-card::after, .room-card::before { display: none; }
+}
