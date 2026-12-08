@@ -429,3 +429,16 @@ html:not(.js) .term-keys { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* research window */
+.viewer--chart .viewer-frame { background: #fff; }
+.viewer--chart .viewer-frame img { aspect-ratio: auto; object-fit: contain; }
+.overview--think { align-items: start; }
+.r-results { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.r-results li { padding: 12px 14px; border: 2px solid var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+.r-results p { margin: 8px 0 0; font-size: .88rem; }
+.r-fig { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; background: #161714; border-radius: 3px; }
+.r-fig b { font: 400 1.5rem var(--px); color: #ffd56b; }
+.r-fig small { font-size: .74rem; color: #e9e4d4; }
+.skill-proof { color: var(--title); font-size: .8rem !important; }
+@media (max-width: 760px) { .r-results { grid-template-columns: 1fr; } }

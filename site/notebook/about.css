@@ -253,3 +253,5 @@
   .bio-tool-track { border: 1px solid CanvasText; }
   .bio-tool-track span { background: CanvasText; }
 }
+
+.bio-evidence { display: block; margin-top: .55rem; color: var(--green); font-size: .82rem; line-height: 1.7; }

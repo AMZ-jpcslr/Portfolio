@@ -1,5 +1,6 @@
 import { aboutTools, renderDuration, renderToolName } from './about.mjs';
 import { renderWorks } from './projects.mjs';
+import { renderResearch } from './research.mjs';
 import { renderOpening } from './opening.mjs';
 import { renderGearPair, renderGearRule } from './gears.mjs';
 import { renderHomeContact } from './contact.mjs';
@@ -91,5 +92,5 @@ function renderAboutPreview() {
 }
 
 export function renderHome() {
-  return renderOpening() + renderWelcome() + renderMessage() + renderWorks() + renderAboutPreview() + renderHomeContact(renderGearRule());
+  return renderOpening() + renderWelcome() + renderMessage() + renderWorks() + renderResearch() + renderAboutPreview() + renderHomeContact(renderGearRule());
 }

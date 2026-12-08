@@ -86,3 +86,4 @@
   .q-others { grid-template-columns: 1fr; }
   .q-body .btn { min-height: 40px; }
 }
+.q-thumb--chart img { aspect-ratio: auto; object-fit: contain; }

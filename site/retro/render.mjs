@@ -6,6 +6,7 @@ import { narratives } from '../data/author-narratives.js';
 import { insights } from '../data/case-insights.js';
 import { aboutTools } from '../notebook/about.mjs';
 import { contactEmail, githubUrl } from '../notebook/contact.mjs';
+import { research, strengths } from '../data/research.js';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -34,14 +35,11 @@ const chapters = [
   { key: 'school', period: '2021.04 — 2024.03', title: '個人開発に没頭した高校時代', alt: 'パソコンの前で頭をかく制服姿のイラスト', text: ['須磨学園高等学校では、授業の外でも個人開発を続けていました。学校のシステムを電子化しようとしたものの、うまくいきませんでした。自分でつくったもので何かを変えようとして、人生で初めて挫折を味わった時期です。'] },
   { key: 'university', period: '2024.04 入学', title: '大学で広がった興味', alt: 'スケッチブックを抱え、手のひらにサッカーロボットを載せたイラスト', text: ['立命館大学の情報理工学部に入学し、ロボットサッカーの団体でRoboCupのSmall Size League（SSL）に取り組みました。個人開発を続けながら、新しい趣味としてイラストも描き始めました。いろいろなピッチコンテストにも足を運びました。'] },
   { key: 'ubc', period: '2025.09 — 2026.04', title: 'カナダで学び、挑戦した日々', alt: 'マフラーを巻き、開いた本から顔を上げるイラスト', text: ['カナダのブリティッシュコロンビア大学（UBC）では、社会学と経営学を学びました。着いて2日目の夜、ホームシックで泣いたのも今ではいい思い出です。', '情報理工学とは違う学問に触れるのは新鮮で、楽しい経験でした。現地のビジネスプランコンテストにも挑戦しましたが、結果は振るわず、力不足を痛感しました。'] },
-  { key: 'present', period: '現在', title: '就職活動中のいま', alt: 'スーツを着て、手帳を読むイラスト', text: ['大学ではMxD研究室に所属しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。'] },
+  { key: 'present', period: '現在', title: '就職活動中のいま', alt: 'スーツを着て、手帳を読むイラスト', text: ['大学ではMxD研究室に所属し、AIを使った異常検知を研究しています。技術で人の困りごとを解決するという軸を、どのような仕事で実現するかを、就職活動を通じて具体的にしているところです。'] },
 ];
 
-const skills = [
-  { title: 'Webアプリと画面設計', tech: 'TypeScript / Next.js / JavaScript', text: '応募の締切や選考予定を管理するカレンダーと、配信画面を編集するツールをつくりました。使う人が最初に何を知りたいかを聞き、いつ、どの画面で操作するかを考えて設計しています。' },
-  { title: '音声とリアルタイム通知', tech: 'VOICEVOX / Discord / WebSocket', text: 'Discordに入力した文章を通話中に読み上げるBotと、地震や気象の情報を届ける通知Botを開発しました。文字や外部の情報を、音声や通知としてDiscord上の会話へ届けています。' },
-  { title: 'AIの行動判断と検証', tech: 'Python / シミュレーション', text: 'AIが行動を選ぶ前に、周囲への影響を評価する仕組みを個人で研究しています。ロボットサッカーでは選手の位置を評価し、戦略をシミュレーションで試しています。' },
-];
+// 得意分野 are shared with the steampunk About page (site/data/research.js).
+const skills = strengths;
 
 const qualifications = [
   ['TOEIC Listening &amp; Reading 公開テスト', '905点', '2026年10月25日受験'],
@@ -57,6 +55,7 @@ const icons = {
   disk: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h13l1 1v13H1z" fill="#3b4aa0" stroke="#000"/><path d="M4 1h8v5H4z" fill="#ddd"/><path d="M9 2h2v3H9z" fill="#3b4aa0"/><path d="M3 9h10v6H3z" fill="#fff"/><path d="M5 11h6M5 13h4" stroke="#999"/></svg>',
   gear: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h12v12H2z" fill="#c9c3b4" stroke="#000"/><path d="M4 4h8v5H4z" fill="#2f6f73" stroke="#000"/><path d="M5 11h2v1H5zM9 11h2v1H9z"/><path d="M5 7l2-2 2 2 2-1" fill="none" stroke="#9fe0a8"/></svg>',
   mail: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 3h14v10H1z" fill="#fff" stroke="#000"/><path d="M1 3l7 6 7-6" fill="none" stroke="#000"/><path d="M11 10h3v2h-3z" fill="#c8432f"/></svg>',
+  lab: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h4v1H9v4l4 7v2H3v-2l4-7V2H6z" fill="#fff" stroke="#000"/><path d="M5 10h6l2 3v1H3v-1z" fill="#b48ad8"/><path d="M7 11h1v1H7zM9 12h1v1H9z" fill="#fff"/></svg>',
   trash: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 4h10l-1 11H4z" fill="#d8d8d8" stroke="#000"/><path d="M2 3h12v1H2zM6 1h4v2H6z" fill="#999" stroke="#000"/><path d="M6 6v7M8 6v7M10 6v7" stroke="#777"/><path d="M5 2h3v3H5z" fill="#fff" stroke="#000"/></svg>',
 };
 
@@ -188,8 +187,29 @@ function routeWindow() {
     </div>`, { cls: 'win--route', icon: 'disk' });
 }
 
+function researchWindow() {
+  const r = research;
+  const [crossload, early] = r.figures;
+  const chart = f => `<figure class="viewer viewer--chart"><button type="button" class="viewer-frame" data-zoom aria-pressed="false" aria-label="グラフを拡大する"><img src="${f.src}" alt="${esc(f.alt)}" width="${f.width}" height="${f.height}" loading="lazy" decoding="async"></button><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  const overview = `<div class="overview">
+      ${chart(early)}
+      <div class="ov-text">
+        <p class="ov-meta"><span class="chip" style="--c:#d7b7ea">研究</span><span>${r.lab}</span><span>進行中</span></p>
+        <dl class="ov-spec"><div><dt>期間</dt><dd>${r.period}</dd></div><div><dt>所属</dt><dd>${r.lab}</dd></div></dl>
+        <p class="ov-summary">${esc(r.lead)}</p>
+        <p>${esc(r.summary)}</p>
+        <p class="ov-tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
+      </div>
+    </div>`;
+  const results = `<ul class="r-results">${r.results.map(x => `<li><span class="r-fig"><b>${esc(x.fig)}</b><small>${esc(x.unit)}</small></span><p>${esc(x.line)}</p><p class="note">${esc(x.note)}</p></li>`).join('')}</ul>
+    <p class="note">データの出典：${r.sources.map(([name, url]) => `<a href="${url}" rel="noopener">${name}</a>`).join(' ／ ')}</p>`;
+  const thinking = `<div class="overview overview--think"><div class="prose"><h3>${esc(r.thinkingTitle)}</h3>${r.thinking.map(p => `<p>${esc(p)}</p>`).join('')}</div>${chart(crossload)}</div>`;
+  const device = `<div class="prose"><h3>実機での計測</h3><p>${esc(r.device)}</p></div><div class="prose"><h3>まだできていないこと</h3><p>${esc(r.limits)}</p></div>`;
+  return win('research', `研究 ─ ${r.short}.LAB`, tabs('rs', [['ov', '概要', overview], ['res', '結果', results], ['think', '考え方', thinking], ['dev', '実機・課題', device]]), { cls: 'win--work win--research', icon: 'lab' });
+}
+
 function skillsWindow() {
-  const general = `<ul class="skill-list">${skills.map(s => `<li><h3>${s.title}</h3><p class="mono">${s.tech}</p><p>${s.text}</p></li>`).join('')}</ul>`;
+  const general = `<ul class="skill-list">${skills.map(s => `<li><h3>${s.title}</h3><p class="mono">${s.tech}</p><p>${s.text}</p><p class="skill-proof">裏づけ：${s.evidence.join(' ／ ')}</p></li>`).join('')}</ul>`;
   const tools = `<ul class="meters" data-meters>${aboutTools.map(t => `<li><span class="m-name"><img src="/notebook/icons/${t.icon}.svg" alt="" width="18" height="18" loading="lazy">${t.name}</span><span class="m-bar"><span style="--w:${(t.months / 60 * 100).toFixed(1)}%"></span></span><span class="m-val">${t.duration}</span><span class="m-use">${t.use}</span></li>`).join('')}</ul><p class="note">バーの長さは5年を最大にしています。</p>`;
   const quals = `<ul class="certs">${qualifications.map(([name, value, date]) => `<li><span class="seal" aria-hidden="true">合格</span><span class="c-name">${name}</span><span class="c-val">${value}</span>${date ? `<span class="c-date">${date}</span>` : ''}</li>`).join('')}</ul>`;
   return win('skills', 'スキル ─ システム情報', tabs('sk', [['gen', '得意分野', general], ['tools', 'ツール使用歴', tools], ['quals', '資格', quals]]), { cls: 'win--skills', icon: 'gear' });
@@ -254,6 +274,20 @@ function readmeWindow() {
   const route = chapters.map(ch => `<li><span class="q-period">${ch.period}</span><span>${ch.title}</span></li>`).join('');
   const skillItems = skills.map(sk => `<li><h4>${sk.title}</h4><p class="q-mono">${sk.tech}</p></li>`).join('');
   const quals = qualifications.map(([name, value]) => `<li>${name}<b>${value}</b></li>`).join('');
+  const rs = research;
+  const researchBlock = `<section id="q-research" aria-labelledby="q-research-title"><h2 class="q-h" id="q-research-title">大学での研究<small>${rs.lab}</small></h2>
+            <article class="q-work">
+              <a class="q-thumb q-thumb--chart" href="#research" data-open="research" tabindex="-1" aria-hidden="true"><img src="${rs.figures[1].src}" alt="" width="320" height="143" loading="lazy" decoding="async"></a>
+              <div class="q-work-body">
+                <p class="q-cat"><span class="q-no">LAB</span>${esc(rs.category)}</p>
+                <h3>${esc(rs.title)}（${rs.short}）</h3>
+                <dl class="q-spec"><div><dt>期間</dt><dd>${rs.period}</dd></div><div><dt>所属</dt><dd>${rs.lab}</dd></div></dl>
+                ${rs.results.map(x => `<p class="q-result"><b class="q-fig">${esc(x.fig)}</b><span>${esc(x.line)}</span></p>`).join('')}
+                <p class="q-summary">${esc(rs.lead)}</p>
+                <p class="q-think"><em>考え方</em>${esc(rs.thinkingTitle)}</p>
+                <p class="q-links"><a class="btn" href="#research" data-open="research">詳しく見る</a></p>
+              </div>
+            </article></section>`;
   return win('readme', '最初にお読みください.TXT', `<div class="q-body">
           <header class="q-hero">
             <img class="q-portrait" src="/assets/workshop/front.webp" alt="" width="120" height="150" decoding="async">
@@ -267,6 +301,7 @@ function readmeWindow() {
           </header>
           <section class="q-motto" aria-labelledby="q-motto-title"><h2 id="q-motto-title">私の考え方</h2><p>${message[2]}</p></section>
           <section id="q-works" aria-labelledby="q-works-title"><h2 class="q-h" id="q-works-title">主要な作品<small>まず見てほしい4作品</small></h2>${featured}</section>
+          ${researchBlock}
           <section id="q-others" aria-labelledby="q-others-title"><h2 class="q-h" id="q-others-title">その他の作品</h2><ul class="q-others">${others}</ul></section>
           <div class="q-cols">
             <section id="q-route" aria-labelledby="q-route-title"><h2 class="q-h" id="q-route-title">歩み</h2><ol class="q-route">${route}</ol></section>
@@ -300,7 +335,7 @@ function quickRedirect() {
 }
 
 export function renderRetroPages() {
-  const windows = [readmeWindow(), profileWindow(), worksWindow(), ...projectList.map(workWindow), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
+  const windows = [readmeWindow(), profileWindow(), worksWindow(), ...projectList.map(workWindow), researchWindow(), routeWindow(), skillsWindow(), contactWindow(), trashWindow(), dialogWindow(), aboutWindow()].join('\n');
   const html = `<!doctype html>
 <html lang="ja">
 <head>
@@ -329,7 +364,7 @@ export function renderRetroPages() {
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ファイル</button>
             <ul class="menu-list"><li><a href="#readme" data-open="readme">最初にお読みくださいを開く</a></li><li><a href="#profile" data-open="profile">自己紹介を開く</a></li><li><a href="#works" data-open="works">作品フォルダを開く</a></li><li><button type="button" data-close-all>すべて閉じる</button></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">移動</button>
-            <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
+            <ul class="menu-list"><li><a href="#works" data-open="works">作品</a></li><li><a href="#research" data-open="research">研究</a></li><li><a href="#route" data-open="route">歩み</a></li><li><a href="#skills" data-open="skills">スキル</a></li><li><a href="#contact" data-open="contact">連絡先</a></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">特別</button>
             <ul class="menu-list"><li><button type="button" data-wallpaper>壁紙を変える</button></li><li><button type="button" data-tidy>ウィンドウを整列</button></li><li><button type="button" data-power>画面を消す</button></li></ul></div>
           <div class="menu"><button type="button" class="menu-btn" aria-haspopup="true">ヘルプ</button>
@@ -342,6 +377,7 @@ export function renderRetroPages() {
             ${desktopIcon('readme', '最初にお読みください.TXT', 'text')}
             ${desktopIcon('profile', '自己紹介.TXT', 'text')}
             ${desktopIcon('works', '作品', 'folder')}
+            ${desktopIcon('research', '研究.LAB', 'lab')}
             ${desktopIcon('route', '歩み.FD', 'disk')}
             ${desktopIcon('skills', 'スキル.SYS', 'gear')}
             ${desktopIcon('contact', '連絡先', 'mail')}
