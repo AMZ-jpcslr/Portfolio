@@ -190,7 +190,8 @@
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => {
     $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     let n = 0;
-    $$('li', files).forEach(li => { const show = b.dataset.filter === 'all' || li.dataset.type === b.dataset.filter; li.hidden = !show; n += show; });
+    $$('[data-group]', files).forEach(li => { li.hidden = b.dataset.filter !== 'all'; });
+    $$('li[data-type]', files).forEach(li => { const show = b.dataset.filter === 'all' || li.dataset.type === b.dataset.filter; li.hidden = !show; n += show; });
     $('#works [data-count]').textContent = `${n} 項目 ・ アイコンを押すと開きます`;
   }));
 
