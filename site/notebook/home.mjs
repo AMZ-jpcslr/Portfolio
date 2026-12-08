@@ -1,6 +1,5 @@
 import { renderWorks } from './projects.mjs';
-import { renderOpening } from './opening.mjs';
-import { renderGearPair, renderGearRule } from './gears.mjs';
+import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
 import { renderRoomIndex } from './rooms.mjs';
@@ -12,25 +11,31 @@ const message = [
   '私は、つくることだけでなく、誰のどんな課題を解決するのか、何を優先してつくるのかを考えることにも面白さを感じています。利用者の声と実際の使われ方を確かめ、異なる専門性を持つ方々と協力しながら、使われ続けるプロダクトに育てていきたいです。',
 ];
 
+// The three figures on the top page. Each appears verbatim in site/data (author-narratives.js, research.js).
+const figures = [
+  { figure: '20人近く', label: 'まにあう の利用者', note: '利用者の声から、電車の時刻を先に出す画面へ見直しました。', href: '/projects/mania/' },
+  { figure: '約1年半', label: 'Yomiage Bot の運用', note: '声を出せない友人の会話を、約10人のサーバーで支えています。', href: '/projects/voice/' },
+  { figure: '約86％→約1％', label: '研究での誤検知率', note: 'AUCが高くても誤検知が多いと気づき、学習条件を見直しました。', href: '/research/' },
+];
+
+function renderFigures() {
+  return `<ul class="welcome-figures" aria-label="数字で見る">${figures.map(item => `<li>
+      <a class="figure-plate" href="${item.href}">
+        <span class="figure-value">${item.figure}</span>
+        <span class="figure-label">${item.label}</span>
+        <span class="figure-note">${item.note}</span>
+      </a></li>`).join('')}</ul>`;
+}
+
 function renderWelcome() {
   return `<section class="welcome paper-width" aria-labelledby="welcome-title">
     <div class="welcome-copy">
-      <span class="type-label" lang="en" aria-hidden="true"><span class="type-text">Welcome</span></span>
-      <h1 id="welcome-title" lang="en"><span>Welcome to my</span> <span>portfolio site.</span></h1>
+      <p class="welcome-script" lang="en"><span>Welcome to my</span> <span>portfolio site.</span></p>
     </div>
     <div class="welcome-drawing">
       <span class="portrait-paper" aria-hidden="true"></span>
-      <svg class="pressure-gauge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <circle cx="32" cy="34" r="25" fill="#efe6cf" stroke="#8a6a3c" stroke-width="5"/>
-        <path d="M15 42A18 18 0 0 1 49 42" fill="none" stroke="#985333" stroke-width="2" stroke-dasharray="1.5 3.5"/>
-        <path d="M40 27A12 12 0 0 1 47 37" fill="none" stroke="#b0352a" stroke-width="3"/>
-        <rect x="28" y="4" width="8" height="6" rx="1" fill="#8a6a3c"/>
-        <g class="gauge-needle"><path d="M32 34L21 25" stroke="#3d3433" stroke-width="2.4" stroke-linecap="round"/></g>
-        <circle cx="32" cy="34" r="3.2" fill="#3d3433"/>
-        <g class="gauge-steam" fill="none" stroke="#c9c0aa" stroke-width="2.5" stroke-linecap="round"><path d="M38 3q5-5 0-10q-5-5 0-10"/></g>
-      </svg>
-      <button type="button" class="portrait" data-portrait aria-label="からくり修理屋に顔を上げてもらう" aria-pressed="false" disabled>
-        <img src="${illustrations}/working.webp" class="portrait-working" width="736" height="920" alt="懐中時計の歯車を調整しているからくり修理屋" fetchpriority="high">
+      <button type="button" class="portrait" data-portrait aria-label="イラストの人物に顔を上げてもらう" aria-pressed="false" disabled>
+        <img src="${illustrations}/working.webp" class="portrait-working" width="736" height="920" alt="懐中時計の歯車を調整している人物のイラスト" fetchpriority="high">
         <img src="${illustrations}/looking-up.webp" class="portrait-looking" width="736" height="920" alt="" aria-hidden="true">
         <svg class="watch-gear" viewBox="462 279 65 65" aria-hidden="true" focusable="false">
           <defs><clipPath id="watch-tool-edge"><path d="M462 279H527V344H462V321L474 320.4 478.6 318.4 477.6 315.9 472 313.5 462 311.4Z"/></clipPath></defs>
@@ -48,12 +53,11 @@ function renderWelcome() {
     </div>
     <div class="welcome-entry">
       <p class="welcome-identity"><strong>北岡 英磨</strong><span>立命館大学 情報理工学部</span></p>
+      <h1 id="welcome-title" class="welcome-strength">使う人の場面から考え、動き続けるものをつくる。</h1>
       <p class="welcome-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
-      <p class="welcome-tagline">紙と真鍮と歯車でできた、からくり修理屋の工房へようこそ。</p>
-      <a href="#message" class="workshop-entry" data-turn-gears>${renderGearPair()}<span>メッセージを読む</span><span class="workshop-entry-arrow" aria-hidden="true">↓</span></a>
+      <p class="welcome-actions"><a href="/works/" class="workshop-entry welcome-primary"><span>主要4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a href="#message" class="welcome-secondary">メッセージを読む <span aria-hidden="true">↓</span></a></p>
     </div>
-    <div class="welcome-mechanism" aria-hidden="true">${renderGearPair()}</div>
-    <span class="drive-belt welcome-belt" aria-hidden="true"></span>
+    ${renderFigures()}
   </section>`;
 }
 
@@ -70,7 +74,7 @@ function renderMessage() {
 
 
 export function renderHome() {
-  return renderOpening() + renderWelcome() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
+  return renderWelcome() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
 }
 
 export const renderWorksPage = () => renderWorks();

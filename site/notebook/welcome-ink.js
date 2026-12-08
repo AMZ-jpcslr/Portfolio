@@ -32,7 +32,7 @@ function strokeMask(id, letter, box, italic, start, duration) {
   const mask = svgElement('mask', { id, maskUnits: 'userSpaceOnUse', x: box.x - 1, y: box.y - 1, width: box.w + 2, height: box.h + 2 });
   const pen = svgElement('g', { transform: 'translate(' + box.x + ' ' + box.y + ') scale(' + box.w / 100 + ' ' + box.h / 100 + ')' });
   const tracks = svgElement('g', {
-    transform: italic ? 'matrix(.82 0 -.18 1 18 0)' : 'none',
+    transform: italic ? 'matrix(.82 0 -.18 1 18 0)' : 'matrix(1 0 0 1 0 0)',
     fill: 'none', stroke: 'white', 'stroke-width': inkWidth[letter] ?? 32,
     'stroke-linecap': 'round', 'stroke-linejoin': 'round',
   });
@@ -104,7 +104,7 @@ function renderLettering(heading) {
 export function introduceWelcome() {
   const cover = document.querySelector('.welcome');
   if (!cover) return;
-  const heading = cover.querySelector('h1');
+  const heading = cover.querySelector('.welcome-script');
   const working = cover.querySelector('.portrait-working');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let visit = 0;
@@ -139,9 +139,7 @@ export function introduceWelcome() {
   cover.addEventListener('animationend', event => {
     if (event.animationName === 'ink-underline') showStatic();
   });
-  document.addEventListener('notebook:openingstart', showStatic);
-  document.addEventListener('notebook:openingend', arrive);
   reduced.addEventListener('change', showStatic);
   window.addEventListener('pagehide', showStatic);
-  if (!document.querySelector('.notebook-opening[open]')) arrive();
+  arrive();
 }

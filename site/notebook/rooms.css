@@ -27,10 +27,12 @@
   background: var(--line); box-shadow: 0 6px 10px -6px #3a291f33;
 }
 .reading-progress { z-index: 30; }
-/* The hanging page counter only drops in while the header is tucked away, so it never covers the plates. */
-html:has(.site-header:not(.is-hidden)) .reading-hanger { opacity: 0 !important; pointer-events: none !important; }
+/* The page meter is always on show: it hangs just below the header while the header shows, and from the top edge once it tucks away. */
+.reading-progress { translate: 0 0; }
+html:has(.site-header:not(.is-hidden)) .reading-progress,
+html:has(.site-header:focus-within) .reading-progress { translate: 0 var(--header-h, 0px); }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header { transition: translate .24s var(--ease-out); }
+  .site-header, .reading-progress { transition: translate .24s var(--ease-out); }
   .site-header.is-hidden:not(:focus-within) { translate: 0 calc(-100% - 14px); }
 }
 
@@ -97,5 +99,9 @@ html:has(.site-header:not(.is-hidden)) .reading-hanger { opacity: 0 !important; 
   .room-medal::before { border-color: LinkText; }
 }
 @media print { .rooms, .site-header { position: static; } .rooms { display: none; } }
-/* With reduced motion the header never tucks away, so the hanging counter would sit on top of it. */
-@media (prefers-reduced-motion: reduce) { .reading-hanger { display: none; } }
+
+/* Room under the bar for the hanging page counter, so it never sits on a page's first link. */
+main#main { padding-top: 2.6rem; }
+main#main:has(> .welcome:first-child) { padding-top: 0; }
+/* With reduced motion the header never tucks away, so the meter always hangs below it. */
+@media (prefers-reduced-motion: reduce) { .reading-progress { translate: 0 var(--header-h, 0px) !important; } }

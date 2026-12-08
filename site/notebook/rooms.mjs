@@ -36,7 +36,7 @@ const card = room => `<li><a class="room-card" href="${room.path}">
 export function renderRoomIndex() {
   return `<nav class="rooms rooms--index paper-width" aria-labelledby="rooms-title">
     <div class="rooms-heading"><img src="/assets/workshop/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <p><em>つくる、試す、直す。</em><span id="rooms-title">工房の各部屋へどうぞ</span></p></div>
+      <p><span id="rooms-title">ほかのページ</span></p></div>
     <ul class="room-grid">${rooms.filter(r => r.path !== '/').map(card).join('')}</ul>
   </nav>`;
 }
@@ -44,7 +44,7 @@ export function renderRoomIndex() {
 // Other pages: every room except the one being read, just above the footer.
 export function renderRoomFooter(currentPath) {
   return `<nav class="rooms rooms--end paper-width" aria-labelledby="rooms-end-title">
-    <h2 id="rooms-end-title" class="rooms-end-title">ほかの部屋へ</h2>
+    <h2 id="rooms-end-title" class="rooms-end-title">ほかのページ</h2>
     <ul class="room-grid">${rooms.filter(r => r.path !== currentPath).map(card).join('')}</ul>
   </nav>`;
 }
