@@ -204,3 +204,10 @@
 .case-why { margin-top: 1rem !important; padding: .7rem .9rem; background: #f3ecdc; border-left: 3px solid var(--green, #405a50); }
 .case-why span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--rust, #985333); }
 :root[data-workshop="night"] .case-why { background: #312a25; }
+.case-looks { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.case-looks figure { margin: 0; }
+.case-looks img { display: block; width: 100%; height: auto; border-radius: .3rem; border: 1px solid var(--line, #c9c0aa); }
+.case-looks figcaption { margin-top: .45rem; font-size: .84rem; line-height: 1.6; }
+.case-looks b { display: block; font-size: .82rem; color: var(--rust, #985333); }
+.case-rules { margin-top: .8rem !important; font-size: .88rem !important; color: #4f4741; }
+@media (max-width: 700px) { .case-looks { grid-template-columns: 1fr; } }
