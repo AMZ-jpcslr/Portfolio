@@ -71,7 +71,7 @@ const catalogue = [
 ];
 
 // The four works shown first; the rest stay under "その他の作品".
-export const featuredKinds = ['voice', 'mania', 'soccer', 'proxy'];
+export const featuredKinds = ['mania', 'weather', 'soccer', 'proxy'];
 
 // One-line spec per work. team and role follow narratives[kind].collaboration.
 // period starts about two weeks before each GitHub repository was created (JST), as the author asked.
