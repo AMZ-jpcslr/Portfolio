@@ -2,7 +2,7 @@ import { renderWorks } from './projects.mjs';
 import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
-import { renderRoomIndex } from './rooms.mjs';
+import { renderRoomIndex, readingRoute } from './rooms.mjs';
 
 const illustrations = '/assets/workshop';
 const message = [
@@ -60,9 +60,53 @@ function renderWelcome() {
       <p class="welcome-identity"><strong>北岡 英磨</strong><span>立命館大学 情報理工学部</span></p>
       <h1 id="welcome-title" class="welcome-strength">使う人の場面から考え、動き続けるものをつくる。</h1>
       <p class="welcome-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
-      <p class="welcome-actions"><a href="/works/" class="workshop-entry welcome-primary"><span>主要4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a href="#message" class="welcome-secondary">メッセージを読む <span aria-hidden="true">↓</span></a></p>
+      <p class="welcome-actions"><a href="/works/" class="workshop-entry welcome-primary"><span>主要4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a href="#reading-guide" class="welcome-secondary">読む順番の案内 <span aria-hidden="true">↓</span></a></p>
     </div>
     ${renderFigures()}
+  </section>`;
+}
+
+// 開発で大事にしていること: wording approved by the author on 2026-12-08 (same as YOMA-OS and FORGE).
+const principles = [
+  ['使う人の場面から考える', '誰のどんな場面で役立つのかを、自分の感覚ではなく利用者の話から確かめます。', 'まにあう。20人近くに使ってもらう中で「経路検索アプリで足りる」という声を聞き、つくる前提から見直しました。', '/projects/mania/'],
+  ['良い数字が出ても、実際に通用するかを疑う', '一つの指標だけで判断せず、条件を変えて確かめます。', '異常検知AIの研究（PCRC）。ROC-AUCは0.997と高いままでも、別の負荷の正常データの約86％を異常と判定していました。学習条件を見直し、誤検知を約1％まで下げました。', '/research/'],
+  ['つくったら、動かし続ける', '失敗や「分からない」状態も想定して、使われ続ける仕組みにします。', 'Shindo Botでは、情報を取得できないときに「警報なし」と表示しないようにしています。Inspection Proxyは家族の会社で運用し、検出結果をログで確かめられるようにしました。', '/projects/weather/'],
+  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', '', ''],
+];
+
+// For a reader short on time: what to read first, and in which order. Steps 1 and 2 are on this page.
+const guide = [
+  { href: '#welcome-title', label: '強みと取り組みのハイライト', what: 'どんな人で、何をしてきたか', where: 'このページ' },
+  { href: '#principles', label: '開発で大事にしていること', what: '4つの考え方と、その根拠になった作品', where: 'このページ' },
+  ...readingRoute.slice(1, 3).map(step => ({ href: step.path, label: step.label, what: step.what, where: '別のページ' })),
+];
+
+function renderGuide() {
+  return `<section id="reading-guide" class="reading-guide paper-width" aria-labelledby="reading-guide-title" tabindex="-1">
+    <div class="reading-guide-head">
+      <span class="section-label" lang="en"><span class="type-text">Start here</span></span>
+      <h2 id="reading-guide-title">はじめにお読みください</h2>
+      <p>時間がない方は、この順番で読むと全体がつかめます。各ページの最後にも「次に読むページ」を置いています。</p>
+    </div>
+    <ol class="reading-steps">${guide.map((step, index) => `<li><a href="${step.href}">
+        <span class="reading-step-no" aria-hidden="true">${index + 1}</span>
+        <span class="reading-step-text"><strong>${step.label}</strong><small>${step.what}</small></span>
+        <span class="reading-step-where">${step.where}</span></a></li>`).join('')}</ol>
+    <p class="reading-guide-more">さらに知りたい方は <a href="/works/">ほかの作品</a> → <a href="/about/">経歴とスキル</a> → <a href="/contact/">連絡先</a> の順にどうぞ。</p>
+  </section>`;
+}
+
+function renderPrinciples() {
+  return `<section id="principles" class="principles paper-width" aria-labelledby="principles-title" tabindex="-1">
+    <div class="message-heading">
+      <span class="section-label" lang="en"><span class="type-text">Principles</span></span>
+      <h2 class="ink-heading" id="principles-title">開発で大事にしていること</h2>
+      ${renderGearRule()}
+    </div>
+    <ol class="principle-list">${principles.map(([title, text, proof, href], index) => `<li>
+      <span class="principle-no" aria-hidden="true">${index + 1}</span>
+      <div><h3>${title}</h3><p>${text}</p>${proof ? `<p class="principle-proof"><span>根拠になった取り組み</span>${proof} <a href="${href}">詳しく見る →</a></p>` : ''}</div>
+    </li>`).join('')}</ol>
   </section>`;
 }
 
@@ -79,7 +123,7 @@ function renderMessage() {
 
 
 export function renderHome() {
-  return renderWelcome() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
+  return renderWelcome() + renderGuide() + renderPrinciples() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
 }
 
 export const renderWorksPage = () => renderWorks();

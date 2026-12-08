@@ -105,3 +105,60 @@ main#main { padding-top: 2.6rem; }
 main#main:has(> .welcome:first-child) { padding-top: 0; }
 /* With reduced motion the header never tucks away, so the meter always hangs below it. */
 @media (prefers-reduced-motion: reduce) { .reading-progress { translate: 0 var(--header-h, 0px) !important; } }
+
+/* ---------- はじめにお読みください: the reading order for a busy reader ---------- */
+.reading-guide { padding-block: clamp(1.8rem, 4vw, 2.8rem); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.reading-guide-head h2 { margin: .3rem 0 .4rem; font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1.4 var(--hand); color: var(--green); }
+.reading-guide-head p { margin: 0 0 1.1rem; font-size: .93rem; color: #4f4741; }
+.reading-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; counter-reset: step; }
+.reading-steps li { position: relative; }
+.reading-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -.68rem; top: 50%; translate: 0 -50%; color: var(--rust); font-size: .85rem; }
+.reading-steps a {
+  display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; height: 100%; padding: .85rem .9rem; color: var(--ink); text-decoration: none;
+  background: #fbf7ec; border: 1px solid var(--line); border-radius: .25rem; box-shadow: 0 2px 0 #d3c8a459;
+}
+.reading-steps a:is(:hover, :focus-visible) { border-color: var(--green); }
+.reading-step-no {
+  grid-row: 1 / 3; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: linear-gradient(var(--brass-light, #e8cf9a), #b48c52); border: 1px solid var(--brass-dark, #6f513b); color: #3a291f; font: 700 .95rem/1 Georgia, serif;
+}
+.reading-step-text strong { display: block; font-size: .95rem; line-height: 1.45; color: var(--green); }
+.reading-step-text small { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.55; color: #5b524b; }
+.reading-step-where { grid-column: 2; font-size: .72rem; color: var(--rust); letter-spacing: .04em; }
+.reading-guide-more { margin: 1rem 0 0; font-size: .86rem; color: #4f4741; }
+.reading-guide-more a { color: var(--green); }
+
+/* ---------- 開発で大事にしていること ---------- */
+.principles { padding-block: clamp(2rem, 5vw, 3.4rem) clamp(1.4rem, 3vw, 2rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.principle-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.6rem; }
+.principle-list li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.principle-no { font: 600 1.6rem/1 Georgia, serif; color: var(--rust); }
+.principle-list h3 { margin: 0 0 .35rem; font: 700 1.08rem/1.5 var(--hand); color: var(--green); }
+.principle-list p { margin: 0; font-size: .92rem; line-height: 1.8; }
+.principle-proof { margin-top: .55rem !important; padding: .6rem .8rem; font-size: .84rem !important; line-height: 1.75 !important; color: #4f4741; background: #f3ecdc; border-left: 3px solid var(--brass, #b48c52); }
+.principle-proof span { display: block; font-size: .74rem; font-weight: 700; color: var(--rust); letter-spacing: .04em; }
+.principle-proof a { color: var(--green); white-space: nowrap; }
+
+/* ---------- 次に読むページ at the end of each page ---------- */
+.next-step {
+  position: relative; display: grid; gap: .15rem; margin: 0 0 1.6rem; padding: 1rem 3.4rem 1.05rem 1.2rem; color: var(--ink); text-decoration: none;
+  background: #fbf7ec; border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: .25rem; box-shadow: 0 2px 0 #d3c8a459;
+}
+.next-step:is(:hover, :focus-visible) { border-color: var(--green); }
+.next-step-order { font-size: .74rem; font-weight: 700; color: var(--rust); letter-spacing: .05em; }
+.next-step-label { font-size: .82rem; color: #5b524b; }
+.next-step strong { font: 700 clamp(1.1rem, 1.8vw, 1.3rem)/1.4 var(--hand); color: var(--green); }
+.next-step small { font-size: .86rem; color: #4f4741; }
+.next-step-arrow { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-size: 1.3rem; color: var(--rust); }
+:root[data-workshop="night"] :is(.reading-steps a, .next-step) { background: #312a25; color: inherit; }
+:root[data-workshop="night"] .principle-proof { background: #2b2420; color: #cfc5b6; }
+:root[data-workshop="night"] :is(.reading-guide-head p, .reading-step-text small, .reading-guide-more, .next-step small, .next-step-label) { color: #cfc5b6; }
+
+@media (max-width: 900px) {
+  .reading-steps { grid-template-columns: 1fr 1fr; }
+  .reading-steps li::after { display: none; }
+  .principle-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .reading-steps { grid-template-columns: 1fr; gap: .5rem; }
+}

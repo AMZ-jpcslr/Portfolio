@@ -88,7 +88,7 @@ export async function buildSocialMetadata() {
   for (const page of pages) {
     let body = await page.render();
     // Every page but the top ends with links to the other pages.
-    if (page.path !== '/') body += renderRoomFooter(page.path.startsWith('/projects/') ? '' : page.path);
+    if (page.path !== '/') body += renderRoomFooter(page.path);
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);
     let html = template.replace(meta, () => socialMetadata(origin, page)).replace(content, () => body);
     // Mark the navigation plate of the page being built.
