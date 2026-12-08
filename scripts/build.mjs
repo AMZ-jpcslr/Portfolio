@@ -5,6 +5,7 @@ import { renderAbout } from '../site/notebook/about.mjs';
 import { renderContact, renderHome, renderResearchPage, renderWorksPage } from '../site/notebook/home.mjs';
 import { projectList, renderProject } from '../site/notebook/projects.mjs';
 import { renderRetroPages } from '../site/retro/render.mjs';
+import { renderRoomFooter } from '../site/notebook/rooms.mjs';
 
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
@@ -77,7 +78,9 @@ export async function buildSocialMetadata() {
     await writeFile(new URL('index.html', folder), page.html);
   }
   for (const page of pages) {
-    const body = await page.render();
+    let body = await page.render();
+    // Every page but the top ends with links to the other pages.
+    if (page.path !== '/') body += renderRoomFooter(page.path.startsWith('/projects/') ? '' : page.path);
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);
     let html = template.replace(meta, () => socialMetadata(origin, page)).replace(content, () => body);
     // Mark the navigation plate of the page being built.

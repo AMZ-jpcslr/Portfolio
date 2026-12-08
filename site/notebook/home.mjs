@@ -3,6 +3,7 @@ import { renderOpening } from './opening.mjs';
 import { renderGearPair, renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
+import { renderRoomIndex } from './rooms.mjs';
 
 const illustrations = '/assets/workshop';
 const message = [
@@ -64,15 +65,12 @@ function renderMessage() {
       ${renderGearRule()}
     </div>
     <div class="message-body">${message.map(p => '<p data-reveal>' + p + '</p>').join('')}</div>
-    <a class="works-guide" href="#featured"><img src="${illustrations}/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <span><em>つくる、試す、直す。</em>作品一覧へ <b aria-hidden="true">↓</b></span>
-    </a>
   </section>`;
 }
 
 
 export function renderHome() {
-  return renderOpening() + renderWelcome() + renderMessage() + renderWorks({ preview: true });
+  return renderOpening() + renderWelcome() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
 }
 
 export const renderWorksPage = () => renderWorks();
