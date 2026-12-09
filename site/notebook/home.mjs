@@ -2,31 +2,10 @@ import { renderWorks } from './projects.mjs';
 import { renderGearRule } from './gears.mjs';
 import { renderResearch } from './research.mjs';
 import { renderContactPage } from './contact.mjs';
-import { renderRoomIndex, readingRoute } from './rooms.mjs';
-import { principles, message } from './thinking.mjs';
+import { renderNextPages } from './rooms.mjs';
+import { principles } from './thinking.mjs';
 
 const illustrations = '/assets/workshop';
-
-// Three short stories on the top page: which work, what happened, and what changed.
-// Figures only appear inside the sentences, verbatim from site/data (author-narratives.js, research.js).
-const highlights = [
-  { work: 'まにあう（交通アプリ）', title: '利用者の声を聞いて、画面を見直した', text: '次に乗れる電車が分かるアプリを、20人近くの人に使ってもらいました。候補画面を見てもらい、電車の時刻を先に表示する方向で見直しています。', href: '/projects/mania/' },
-  { work: 'Yomiage Bot（読み上げBot）', title: '友人のためにつくり、使われ続けている', text: '声を出せない友人も、文字でボイスチャットの会話に参加できるようにしたBotです。約10人のDiscordサーバーで、約1年半使ってもらっています。', href: '/projects/voice/' },
-  { work: '大学の研究（異常検知AI）', title: '評価の数字が良くても、通用するか確かめた', text: '評価の数字は高いのに、別の運転条件では正常なデータの多くを異常と判定していると気づきました。学習の条件を見直し、誤検知を大きく減らしました。', href: '/research/' },
-];
-
-function renderFigures() {
-  return `<section class="welcome-highlights" aria-labelledby="highlights-title">
-    <h2 id="highlights-title" class="highlights-title">取り組みのハイライト</h2>
-    <ul>${highlights.map(item => `<li>
-      <a class="highlight-card" href="${item.href}">
-        <span class="highlight-work">${item.work}</span>
-        <strong class="highlight-title">${item.title}</strong>
-        <span class="highlight-text">${item.text}</span>
-        <span class="highlight-more" aria-hidden="true">詳しく見る →</span>
-      </a></li>`).join('')}</ul>
-  </section>`;
-}
 
 function renderWelcome() {
   return `<section class="welcome paper-width" aria-labelledby="welcome-title">
@@ -56,30 +35,8 @@ function renderWelcome() {
       <p class="welcome-identity"><strong>北岡 英磨</strong><span>立命館大学 情報理工学部</span></p>
       <h1 id="welcome-title" class="welcome-strength">使う人の場面から考え、動き続けるものをつくる。</h1>
       <p class="welcome-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
-      <p class="welcome-actions"><a href="/works/" class="workshop-entry welcome-primary"><span>主要4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a href="#reading-guide" class="welcome-secondary">読む順番の案内 <span aria-hidden="true">↓</span></a></p>
+      <p class="welcome-actions"><a href="#featured" class="workshop-entry welcome-primary"><span>代表4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">↓</span></a><a href="/thinking/" class="welcome-secondary">考え方を読む <span aria-hidden="true">→</span></a></p>
     </div>
-    ${renderFigures()}
-  </section>`;
-}
-
-// For a reader short on time: what to read first, and in which order. Step 1 is this page.
-const guide = [
-  { href: '#welcome-title', label: '強みと取り組みのハイライト', what: 'どんな人で、何をしてきたか', where: 'このページ' },
-  ...readingRoute.slice(1, 4).map(step => ({ href: step.path, label: step.label, what: step.what, where: '別のページ' })),
-];
-
-function renderGuide() {
-  return `<section id="reading-guide" class="reading-guide paper-width" aria-labelledby="reading-guide-title" tabindex="-1">
-    <div class="reading-guide-head">
-      <span class="section-label" lang="en"><span class="type-text">Start here</span></span>
-      <h2 id="reading-guide-title">はじめにお読みください</h2>
-      <p>時間がない方は、この順番で読むと全体がつかめます。各ページの最後にも「次に読むページ」を置いています。</p>
-    </div>
-    <ol class="reading-steps">${guide.map((step, index) => `<li><a href="${step.href}">
-        <span class="reading-step-no" aria-hidden="true">${index + 1}</span>
-        <span class="reading-step-text"><strong>${step.label}</strong><small>${step.what}</small></span>
-        <span class="reading-step-where">${step.where}</span></a></li>`).join('')}</ol>
-    <p class="reading-guide-more">さらに知りたい方は <a href="/works/">ほかの作品</a> → <a href="/about/">経歴とスキル</a> → <a href="/contact/">連絡先</a> の順にどうぞ。</p>
   </section>`;
 }
 
@@ -99,20 +56,9 @@ function renderPrinciples() {
   </section>`;
 }
 
-function renderMessage() {
-  return `<section id="message" class="message paper-width" aria-labelledby="message-title" tabindex="-1">
-    <div class="message-heading" data-reveal>
-      <span class="section-label" lang="en"><span class="type-text">Message</span></span>
-      <h2 class="ink-heading" id="message-title">一緒につくりたいこと</h2>
-      ${renderGearRule()}
-    </div>
-    <div class="message-body">${message.map(p => '<p data-reveal>' + p + '</p>').join('')}</div>
-  </section>`;
-}
-
-
 export function renderHome() {
-  return renderWelcome() + renderGuide() + renderPrinciples() + renderMessage() + renderRoomIndex() + renderWorks({ preview: true });
+  // Top to bottom: welcome, what I value (short), the four featured works, then which page to read next.
+  return renderWelcome() + renderPrinciples() + renderWorks({ preview: true }) + renderNextPages();
 }
 
 export const renderWorksPage = () => renderWorks();

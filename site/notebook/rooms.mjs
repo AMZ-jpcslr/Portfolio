@@ -21,7 +21,7 @@ const icons = {
 };
 
 export const rooms = [
-  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・読む順番・メッセージ' },
+  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・大事にしていること・代表4作品' },
   { path: '/thinking/', key: 'thinking', label: '考え方', en: 'Thinking', note: '大事にしていることと学んだこと' },
   { path: '/works/', key: 'works', label: '作品', en: 'Works', note: '主要4作品とその他の作品' },
   { path: '/research/', key: 'research', label: '研究', en: 'Research', note: '異常検知AI（PCRC）' },
@@ -37,7 +37,7 @@ const card = room => `<li><a class="room-card" href="${room.path}">
 
 // The suggested reading order for a busy reader. The top page lists it; every other page ends with its next step.
 export const readingRoute = [
-  { path: '/', label: 'トップ', what: '強み・取り組みのハイライト' },
+  { path: '/', label: 'トップ', what: '強みと代表4作品' },
   { path: '/thinking/', label: '考え方', what: '開発で大事にしていることと、作品や研究から学んだこと' },
   { path: '/projects/mania/', label: '主要作品「まにあう」', what: '利用者の声を聞いて画面を見直した交通アプリ' },
   { path: '/research/', label: '大学の研究', what: '正常な動きだけを学ぶ異常検知AI' },
@@ -62,12 +62,21 @@ function renderNext(path) {
       <strong>${next.label}</strong><small>${next.what}</small><span class="next-step-arrow" aria-hidden="true">→</span></a>`;
 }
 
-// Home: the four rooms under the message.
-export function renderRoomIndex() {
-  return `<nav class="rooms rooms--index paper-width" aria-labelledby="rooms-title">
+// Home, after the four featured works: the page to read next, shown large, then the rest side by side.
+export function renderNextPages() {
+  const [first, ...rest] = ['/thinking/', '/research/', '/works/', '/about/', '/contact/'].map(path => rooms.find(r => r.path === path));
+  const lead = readingRoute.find(step => step.path === first.path);
+  return `<nav id="next-pages" class="rooms rooms--next paper-width" aria-labelledby="next-pages-title">
     <div class="rooms-heading"><img src="/assets/workshop/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <p><span id="rooms-title">ほかのページ</span></p></div>
-    <ul class="room-grid">${rooms.filter(r => r.path !== '/').map(card).join('')}</ul>
+      <p><span id="next-pages-title">次に見るページ</span></p></div>
+    <a class="room-card room-card--feature" href="${first.path}">
+      <span class="room-feature-badge">まずはこちら</span>
+      <span class="room-medal">${icons[first.key]}</span>
+      <span class="room-text"><span class="room-en" lang="en">${first.en}</span><strong>${first.label}</strong><small>${lead.what}</small></span>
+      <span class="room-arrow" aria-hidden="true">読む →</span>
+    </a>
+    <p class="rooms-next-sub">そのほかのページ</p>
+    <ul class="room-grid">${rest.map(card).join('')}</ul>
   </nav>`;
 }
 
