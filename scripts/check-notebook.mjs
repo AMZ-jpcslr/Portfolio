@@ -26,6 +26,13 @@ for (const pathname of routes) {
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `Invalid primary heading count on ${pathname}`);
   assert.doesNotMatch(html, /notebook-opening|gantry/, `Removed opening or page-change animation is back on ${pathname}`);
   assert.doesNotMatch(html, /<!-- notebook-content -->|採用担当の方へ|href="[^"]*#search"|role="search"|id="search"/);
+  // The header menu: a button that names the list it opens, and the list itself with every page in it.
+  const menu = html.match(/<button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>[\s\S]*?<nav class="site-nav" id="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(menu, `Missing header menu on ${pathname}`);
+  for (const target of ['/thinking/', '/works/', '/research/', '/about/', '/contact/']) {
+    assert.match(menu, new RegExp(`<a (?:class="[^"]*" )?href="${target}"`), `Menu is missing ${target} on ${pathname}`);
+  }
+  assert.equal((menu.match(/aria-current="page"/g) || []).length, menu.includes(`href="${pathname}"`) ? 1 : 0, `Current page is not marked in the menu on ${pathname}`);
   const pageIds = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(pageIds).size, pageIds.length, `Duplicate id on ${pathname}`);
   ids.set(pathname, new Set(pageIds));

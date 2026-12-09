@@ -223,7 +223,8 @@ function addLantern() {
   const night = document.documentElement.dataset.workshop === 'night';
   button.setAttribute('aria-checked', String(night));
   setNight(night, false);
-  header.append(button);
+  // The lamp sits before the menu, so the menu button keeps the corner and the tab order matches what is seen.
+  header.insertBefore(button, header.querySelector('.site-menu'));
   // The room changes at once; only the sky dial turns, in a quarter of a second.
   button.addEventListener('click', () => {
     const on = button.getAttribute('aria-checked') !== 'true';
