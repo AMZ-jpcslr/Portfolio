@@ -132,7 +132,7 @@ function followHeader() {
     const y = Math.max(0, scrollY);
     header.classList.toggle('is-stuck', y > 4);
     if (Math.abs(y - last) < 6) return;
-    header.classList.toggle('is-hidden', y > last && y > header.offsetHeight * 2);
+    header.classList.toggle('is-hidden', !header.classList.contains('menu-open') && y > last && y > header.offsetHeight * 2);
     last = y;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -143,6 +143,42 @@ function followHeader() {
   update();
 }
 
+// The page links fold into one brass button. Without this script the links stay in the header as plain plates.
+function wireMenu() {
+  const header = document.querySelector('.site-header');
+  const button = header?.querySelector('.menu-button');
+  const panel = header?.querySelector('.site-nav');
+  if (!button || !panel) { document.documentElement.classList.remove('menu-js'); return; }
+  const menu = button.parentElement;
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  function setOpen(open, { focus = false } = {}) {
+    if (open === isOpen()) return;
+    button.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('menu-open', open);
+    if (open) {
+      header.classList.remove('is-hidden');
+      if (focus) panel.querySelector('a')?.focus({ preventScroll: true });
+    } else if (focus) button.focus({ preventScroll: true });
+  }
+  button.hidden = false;
+  document.documentElement.classList.add('menu-js');
+  button.addEventListener('click', () => setOpen(!isOpen(), { focus: true }));
+  panel.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    // Focus returns to the button unless the reader has already moved on to something else.
+    setOpen(false, { focus: menu.contains(document.activeElement) || document.activeElement === document.body });
+  });
+  document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) setOpen(false); });
+  // Tabbing past the last link closes the list behind the reader.
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) setOpen(false);
+  });
+  // A page restored from the back/forward cache comes back with the list closed.
+  addEventListener('pageshow', () => setOpen(false));
+}
+
+wireMenu();
 openLegacyBookmark();
 followHeader();
 rememberWorkPosition();

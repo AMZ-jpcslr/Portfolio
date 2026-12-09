@@ -93,6 +93,7 @@ body { font-kerning: normal; }
   -webkit-mask: var(--nav-icon) center / contain no-repeat;
   mask: var(--nav-icon) center / contain no-repeat;
 }
+.site-nav a[href="/"]::before { --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.6 7.7 8 2.3l6.4 5.4M3.4 6.3v7.45h9.2V6.3'/%3E%3Cpath d='M6.6 13.75v-2.6a1.4 1.4 0 0 1 2.8 0v2.6'/%3E%3Cpath stroke-width='1' d='M10.9 4.3V2.4h1.5v3.2'/%3E%3C/svg%3E"); }
 .site-nav a[href="/thinking/"]::before { --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 3.6c2.1-.8 4.2-.5 6.25.8 2.05-1.3 4.15-1.6 6.25-.8v8.9c-2.1-.8-4.2-.5-6.25.8-2.05-1.3-4.15-1.6-6.25-.8zM8 4.4v8.9'/%3E%3Cpath stroke-width='1' d='M4 6.9c.7-.1 1.4 0 2 .3M4 9.3c.7-.1 1.4 0 2 .3M10 7.2c.6-.3 1.3-.4 2-.3M10 9.6c.6-.3 1.3-.4 2-.3'/%3E%3C/svg%3E"); }
 .site-nav a[href="/works/"]::before { --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2' width='12.5' height='9.25' rx='1.3'/%3E%3Cpath d='M8 11.25V14M4.75 14h6.5'/%3E%3Ccircle cx='8' cy='6.6' r='1.45' stroke-width='1.2'/%3E%3Cpath stroke-width='1' d='M9.85 7.37L10.54 7.65M8.77 8.45L9.05 9.14M7.23 8.45L6.95 9.14M6.15 7.37L5.46 7.65M6.15 5.83L5.46 5.55M7.23 4.75L6.95 4.06M8.77 4.75L9.05 4.06M9.85 5.83L10.54 5.55'/%3E%3C/svg%3E"); }
 .site-nav a[href="/research/"]::before { --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.75 1.75h4.5M6.6 1.75v4.3l-3.9 6.7a1 1 0 0 0 .87 1.5h8.86a1 1 0 0 0 .87-1.5l-3.9-6.7v-4.3'/%3E%3Cpath fill='%23000' stroke-width='1' d='M5 10.2h6l1.6 3.3H3.4z'/%3E%3C/svg%3E"); }
@@ -256,3 +257,105 @@ body { font-kerning: normal; }
   .work-card, .room-card { background: none; box-shadow: none; }
   .work-card::after, .room-card::before { display: none; }
 }
+
+/* ---------- Menu: the page plates fold into one brass button; the list opens as a card of the same stock ----------
+   Without the script (.menu-js absent) the plates stay in the header exactly as before. */
+.site-menu { display: contents; }
+:root:not(.menu-js) .menu-button { display: none; }
+.menu-js .site-menu { display: block; flex: none; }
+.menu-js .site-header { flex-wrap: nowrap; }
+.menu-js .site-header .lantern-switch { order: 0; margin-left: auto; }
+.menu-js .menu-button {
+  position: relative; display: inline-flex; align-items: center; gap: .55rem;
+  min-height: 44px; padding: 0 .9rem 0 .75rem;
+  border: 1px solid var(--brass-edge); border-radius: 4px;
+  background: var(--brass-sheen), var(--brass-grain), var(--brass-cast);
+  box-shadow: var(--brass-bevel), var(--brass-drop);
+  color: var(--brass-ink); text-shadow: var(--engrave);
+  font-size: .87rem; font-weight: 700; font-feature-settings: "palt"; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.menu-button:is(:hover, :focus-visible) { background: var(--brass-sheen), var(--brass-grain), var(--brass-cast-hover); }
+.menu-button:active { scale: .93; box-shadow: inset 0 1px 3px #5a3d2299, inset 0 -1px 0 #f4dfae66, 0 1px 0 #5a3f28; }
+/* While the list is open the button sits pressed in, like the plate of the current page. */
+.menu-button[aria-expanded="true"] {
+  background: var(--brass-grain), linear-gradient(180deg, #c29a58, #d8b874 45%, #e6cc93);
+  box-shadow: inset 0 2px 3px #5a3d2280, inset 0 0 0 1px #7a573240, inset 0 -1px 0 #fff3cf99, 0 1px 0 #fff8e6cc;
+}
+/* Three engraved bars; they cross into an X while the list is open. */
+.menu-bars, .menu-bars::before, .menu-bars::after {
+  display: block; width: 16px; height: 2px; border-radius: 1px; background: var(--brass-ink);
+}
+.menu-bars { position: relative; flex: none; }
+.menu-bars::before, .menu-bars::after { content: ""; position: absolute; left: 0; }
+.menu-bars::before { top: -5px; }
+.menu-bars::after { top: 5px; }
+.menu-button[aria-expanded="true"] .menu-bars { background: transparent; }
+.menu-button[aria-expanded="true"] .menu-bars::before { top: 0; rotate: 45deg; }
+.menu-button[aria-expanded="true"] .menu-bars::after { top: 0; rotate: -45deg; }
+
+.menu-js .site-nav {
+  display: none; position: absolute; top: calc(100% + 10px); right: 0;
+  width: min(18.5rem, 100%); max-height: calc(100vh - var(--header-h, 4.8rem) - 1.5rem); max-height: calc(100dvh - var(--header-h, 4.8rem) - 1.5rem);
+  overflow-y: auto; overscroll-behavior: contain;
+  flex-direction: column; align-items: stretch; justify-content: flex-start; gap: .5rem; margin: 0; padding: .85rem;
+  border: 1px solid var(--card-edge); border-radius: 8px;
+  background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock);
+  box-shadow: inset 0 1px #fff, 0 1px 0 #e1d2ae, 0 20px 30px -18px #3a291fb3, 0 4px 10px -4px #3a291f40;
+  /* The printed rule set in from the edge, as on the page cards. */
+  outline: 1px solid var(--card-rule); outline-offset: -5px;
+}
+.menu-js .menu-button[aria-expanded="true"] + .site-nav { display: flex; }
+.menu-js .site-nav a {
+  display: flex; justify-content: flex-start; flex: none; gap: .7rem;
+  min-width: 0; min-height: 46px; margin: 0; padding: 0 .9rem 0 .8rem; font-size: .95rem;
+}
+.menu-js .site-nav a:not(.github-link)::before { display: block; --nav-icon-size: 18px; }
+/* GitHub leaves the site, so it sits apart under a dashed rule. */
+.menu-js .site-nav .github-link { display: flex !important; margin-top: .6rem; }
+.menu-js .site-nav .github-link::after {
+  content: ""; position: absolute; inset: calc(-.55rem - 2px) 0 auto; border-top: 1px dashed #b99d6b;
+}
+.menu-js .site-nav .github-link img { width: 18px; height: 18px; }
+.menu-js .site-nav .github-link span { margin-left: auto; }
+
+/* The open list hangs below the header, so the header stops clipping itself and rises above the page meter. */
+.site-header.menu-open { z-index: 31; clip-path: none; box-shadow: none; }
+.site-header.menu-open::before {
+  background: var(--paper-fibre) 0 0 / 240px 240px, linear-gradient(var(--paper), var(--paper)) 0 0 / 100% calc(100% - 12px) no-repeat;
+}
+.site-header.menu-open.is-stuck::before {
+  background:
+    linear-gradient(var(--line), var(--line)) 0 calc(100% - 11px) / 100% 1px no-repeat,
+    linear-gradient(#3a291f24, #3a291f00) 0 100% / 100% 11px no-repeat,
+    var(--paper-fibre) 0 0 / 240px 240px,
+    linear-gradient(var(--paper), var(--paper)) 0 0 / 100% calc(100% - 12px) no-repeat;
+}
+
+:root[data-workshop="night"] .menu-button { filter: brightness(.88) saturate(.94); }
+:root[data-workshop="night"] .menu-js .site-nav,
+:root[data-workshop="night"].menu-js .site-nav { box-shadow: inset 0 1px #ffffff0d, 0 20px 30px -16px #000, 0 4px 10px -4px #000a; }
+:root[data-workshop="night"].menu-js .site-nav .github-link::after { border-top-color: #6f5a43; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-button { transition: translate var(--quick) var(--ease-out), box-shadow var(--quick) var(--ease-out), background-color var(--quick); }
+  .menu-button:is(:hover, :focus-visible) { translate: 0 -1px; }
+  .menu-bars, .menu-bars::before, .menu-bars::after { transition: rotate var(--quick) var(--ease-out), top var(--quick) var(--ease-out), background-color var(--quick); }
+  .menu-js .menu-button[aria-expanded="true"] + .site-nav { animation: menu-drop .16s var(--ease-out); }
+}
+@keyframes menu-drop { from { opacity: 0; translate: 0 -6px; } }
+@media (max-width: 700px) {
+  .menu-js .site-header { padding-block: .35rem; }
+  .menu-js .menu-button { padding: 0 .7rem 0 .6rem; gap: .45rem; font-size: .8rem; }
+  .menu-js .site-header .lantern-switch { min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .menu-js .menu-button { padding: 0 .55rem 0 .5rem; gap: .4rem; }
+}
+@media (forced-colors: active) {
+  .menu-js .menu-button { border-color: ButtonText; }
+  .menu-bars, .menu-bars::before, .menu-bars::after { forced-color-adjust: none; background: ButtonText; }
+  .menu-button[aria-expanded="true"] .menu-bars { background: transparent; }
+  .menu-js .site-nav { background: Canvas; border-color: CanvasText; outline: 0; box-shadow: none; }
+  .menu-js .site-nav .github-link::after { border-top-color: CanvasText; }
+}
+@media print { .menu-js .menu-button { display: none; } .menu-js .site-nav { display: none !important; } }
