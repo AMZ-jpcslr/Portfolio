@@ -225,3 +225,18 @@ html, body { overflow-x: clip; }
   .room-card--feature .room-arrow { position: static; grid-column: 1 / -1; justify-self: end; }
 }
 @media (forced-colors: active) { .room-feature-badge { border: 1px solid CanvasText; } }
+
+/* ---------- Home: 最新の個人開発 (Help Me SSD) ---------- */
+.spotlight { padding-block: clamp(1.6rem, 4vw, 2.8rem) clamp(.6rem, 2vw, 1.2rem); scroll-margin-top: calc(var(--header-h, 0px) + 1rem); }
+.spotlight .message-heading { max-width: none; margin-inline: 0; margin-bottom: .8rem; }
+.spotlight-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: center;
+  padding: clamp(.8rem, 2vw, 1.2rem); background: #fbf7ec; border: 2px solid #b99357; border-left-width: 6px; border-radius: .25rem; box-shadow: 0 3px 0 #d3c8a459; }
+.spotlight-shot { display: block; }
+.spotlight-shot img { display: block; width: 100%; height: auto; border: 1px solid #2a2a2a; border-radius: .2rem; box-shadow: 0 6px 18px #3d343329; }
+.spotlight-copy > p { margin: 0 0 .7rem; font-size: .95rem; line-height: 1.85; }
+.spotlight-copy .spotlight-cat { margin-bottom: .2rem; font-size: .8rem; font-weight: 700; color: var(--rust); letter-spacing: .04em; }
+.spotlight-copy h3 { margin: 0; font: 700 clamp(1.5rem, 3vw, 2rem)/1.3 var(--hand); color: var(--green); }
+.spotlight-copy .spotlight-q { margin: .2rem 0 .7rem; font: 600 1.05rem/1.6 var(--hand); color: var(--plum); }
+.spotlight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: 1rem !important; }
+:root[data-workshop="night"] .spotlight-body { background: #312a25; }
+@media (max-width: 800px) { .spotlight-body { grid-template-columns: 1fr; } }

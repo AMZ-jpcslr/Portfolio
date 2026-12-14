@@ -28,6 +28,7 @@ const svg = (name, cls = '') => {
 
 // One decision line per work, shortened from narratives[kind].engineering / insights[kind].decision.
 const decisions = {
+  ssd: '候補を見るだけでは、ファイルを何も変えない',
   mania: insights.mania.decision.choice,
   weather: '情報を取得できないときに「警報なし」と表示しない',
   soccer: '位置の良し悪しを点数にし、成功と失敗で重みを更新する',
@@ -51,7 +52,7 @@ const principles = [
   ['使う人の場面から考える', '誰のどんな場面で役立つのかを、自分の感覚ではなく利用者の話から確かめます。', 'まにあう。20人近くに使ってもらう中で「経路検索アプリで足りる」という声を聞き、つくる前提から見直しました。', `${base}/works/mania/`],
   ['良い数字が出ても、実際に通用するかを疑う', '一つの指標だけで判断せず、条件を変えて確かめます。', '異常検知AIの研究（PCRC）。ROC-AUCは0.997と高いままでも、別の負荷の正常データの約86％を異常と判定していました。学習条件を見直し、誤検知を約1％まで下げました。', `${base}/research/`],
   ['つくったら、動かし続ける', '失敗や「分からない」状態も想定して、使われ続ける仕組みにします。', 'Shindo Botでは、情報を取得できないときに「警報なし」と表示しないようにしています。Inspection Proxyは家族の会社で運用し、検出結果をログで確かめられるようにしました。', `${base}/works/weather/`],
-  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', '', ''],
+  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', 'Help Me SSD。最初の公開から1週間で18回のリリースを重ねながら、外部レビューで見つかったデータの消失につながる不具合も、すぐに直して出し直しました。', `${base}/works/ssd/`],
 ];
 
 // 経歴: same lines as the YOMA-OS readme (facts from the chapters text only).
@@ -193,7 +194,7 @@ function home() {
     <p class="hero-eyebrow">立命館大学 情報理工学部 ・ MxD研究室</p>
     <h1 id="hero-title"><span>使う人の場面から考え、</span><span>動き続けるものをつくる。</span></h1>
     <p class="hero-who">北岡 英磨（AMZ-jpcslr）。利用者の声を聞いて画面を直し、つくったものを運用し、AIの研究では「良い数字」を疑ってきました。誰のどんな課題を解くかを考える、プロダクトづくりの仕事を目指しています。</p>
-    <p class="hero-actions"><a class="btn btn--brass" href="${base}/works/">主要4作品を見る</a><a class="btn btn--ghost" href="#principles">考え方を読む</a></p>
+    <p class="hero-actions"><a class="btn btn--brass" href="${base}/works/">主要5作品を見る</a><a class="btn btn--ghost" href="#principles">考え方を読む</a></p>
   </div>
   <div class="hero-engine" data-engine>
     <button class="engine-switch" type="button" aria-pressed="false" data-engine-toggle><span class="engine-dot" aria-hidden="true"></span><span data-engine-label>工房を動かす</span></button>
@@ -208,7 +209,7 @@ function home() {
 </section>
 
 <section class="sec" aria-labelledby="featured-title">
-  ${heading('featured-title', 'Featured Works', 'まず見てほしい4作品', '各作品で「何を判断したか」を1行で添えています。')}
+  ${heading('featured-title', 'Featured Works', 'まず見てほしい5作品', '各作品で「何を判断したか」を1行で添えています。')}
   <ul class="spec-grid">${featured.map(workCard).join('')}</ul>
   <p class="sec-more"><a href="${base}/works/">その他の作品も見る（4件）→</a></p>
 </section>
@@ -232,7 +233,7 @@ function worksPage() {
   return `
 <section class="page-head" aria-labelledby="works-title">
   <p class="sec-en" lang="en">Works</p><h1 id="works-title">作品</h1>
-  <p class="sec-lead">個人開発と研究の8作品です。まず主要な4作品を、それぞれ「課題・判断・結果」の記録票にまとめています。</p>
+  <p class="sec-lead">個人開発と研究の9作品です。まず主要な5作品を、それぞれ「課題・判断・結果」の記録票にまとめています。</p>
 </section>
 <section class="sec" aria-labelledby="f-title">
   <h2 id="f-title" class="sub-title">主要な作品</h2>
@@ -284,7 +285,7 @@ function casePage(w) {
   <p class="brief-note">「要点だけ」がオンのため、本文を畳んでいます。右上のレバーで全文を表示します。</p>
 
   <nav class="case-links" aria-label="作品のリンク">
-    ${w.live ? `<a class="btn btn--brass" href="${w.live}">公開版を開く ↗</a>` : ''}
+    ${w.live ? `<a class="btn btn--brass" href="${w.live}">${w.liveLabel || '公開版を開く'} ↗</a>` : ''}
     <a class="btn btn--ghost" href="${w.repository}">GitHubで見る ↗</a>
   </nav>
   <p class="case-next"><a href="${next.url}">次の作品：${esc(next.title)} →</a></p>
@@ -363,7 +364,7 @@ export function renderForgePages(origin) {
   const site = '北岡 英磨 ｜ 機巧工房 FORGE';
   const pages = [
     { key: 'home', path: '/', title: site, description: '使う人の場面から考え、動き続けるものをつくる。北岡 英磨のポートフォリオ（試作）。', body: home() },
-    { key: 'works', path: '/works/', title: `作品 ｜ ${site}`, description: '個人開発と研究の8作品。主要4作品を課題・判断・結果でまとめています。', body: worksPage() },
+    { key: 'works', path: '/works/', title: `作品 ｜ ${site}`, description: '個人開発と研究の9作品。主要5作品を課題・判断・結果でまとめています。', body: worksPage() },
     ...works.map(w => ({ key: 'works', path: `/works/${w.kind}/`, title: `${w.title} ｜ ${site}`, description: w.summary, body: casePage(w) })),
     { key: 'research', path: '/research/', title: `研究 ｜ ${site}`, description: research.lead, body: researchPage() },
     { key: 'about', path: '/about/', title: `経歴 ｜ ${site}`, description: '経歴、得意分野、抱負と資格。', body: aboutPage() },

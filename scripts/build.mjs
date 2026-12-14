@@ -12,7 +12,7 @@ import { renderThinking } from '../site/notebook/thinking.mjs';
 const source = new URL('../site/', import.meta.url);
 const output = new URL('../dist/', import.meta.url);
 const siteName = 'AMZ-jpcslr';
-const homeDescription = 'AMZ-jpcslr（北岡 英磨）のポートフォリオ。個人開発と研究の8作品を、実際の画面と動画で紹介します。';
+const homeDescription = 'AMZ-jpcslr（北岡 英磨）のポートフォリオ。個人開発と研究の9作品を、実際の画面と動画で紹介します。';
 
 export function siteOrigin(env = process.env) {
   const value = env.SITE_URL || 'https://portfolio-amz-jpcslr.vercel.app';
@@ -64,7 +64,7 @@ export async function buildSocialMetadata() {
   const pages = [
     { path: '/', title: `北岡 英磨のポートフォリオ ｜ ${siteName}`, description: homeDescription, render: renderHome },
     { path: '/thinking/', title: `考え方 ｜ ${siteName}`, description: '開発で大事にしている4つの考え方と、その根拠になった作品、作品や研究から学んだことをまとめています。', render: renderThinking },
-    { path: '/works/', title: `作品一覧 ｜ ${siteName}`, description: '主要な4作品とその他の作品を、課題・担当・期間とあわせて紹介します。', render: renderWorksPage },
+    { path: '/works/', title: `作品一覧 ｜ ${siteName}`, description: '主要な5作品とその他の作品を、課題・担当・期間とあわせて紹介します。', render: renderWorksPage },
     { path: '/research/', title: `研究 ｜ ${siteName}`, description: '正常な動きだけを学ぶ異常検知AI（PCRC）の研究。結果、考え方、実機での計測を紹介します。', render: renderResearchPage },
     { path: '/contact/', title: `連絡先 ｜ ${siteName}`, description: '北岡 英磨への連絡先（メール・GitHub）です。', render: renderContact },
     { path: '/about/', title: `経歴とスキル ｜ ${siteName}`, description: '高校・大学・UBC交換留学・現在の4章から、北岡 英磨の歩みと制作に使っている技術、資格を紹介します。', render: renderAbout },

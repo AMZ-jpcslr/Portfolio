@@ -15,6 +15,7 @@ const esc = value => String(value).replace(/[&<>"']/g, c => ({
 const base = '/retro';
 
 const kinds = {
+  ssd: { type: 'app', label: 'アプリ', color: '#c8e86a', state: '公開中' },
   mania: { type: 'app', label: 'アプリ', color: '#f2c14e', state: '運用中' },
   career: { type: 'app', label: 'アプリ', color: '#f29a7d', state: '運用中' },
   stream: { type: 'tool', label: 'ツール', color: '#9ed0c4', state: '運用中' },
@@ -76,12 +77,13 @@ const principles = [
   ['使う人の場面から考える', '誰のどんな場面で役立つのかを、自分の感覚ではなく利用者の話から確かめます。', 'まにあう。20人近くに使ってもらう中で「経路検索アプリで足りる」という声を聞き、つくる前提から見直しました。'],
   ['良い数字が出ても、実際に通用するかを疑う', '一つの指標だけで判断せず、条件を変えて確かめます。', '異常検知AIの研究（PCRC）。ROC-AUCは0.997と高いままでも、別の負荷の正常データの約86％を異常と判定していました。学習条件を見直し、誤検知を約1％まで下げました。'],
   ['つくったら、動かし続ける', '失敗や「分からない」状態も想定して、使われ続ける仕組みにします。', 'Shindo Botでは、情報を取得できないときに「警報なし」と表示しないようにしています。Inspection Proxyは家族の会社で運用し、検出結果をログで確かめられるようにしました。'],
-  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', ''],
+  ['AIを使っても、スピードと質を両立させる', 'AIはあくまで道具の一つとして使い、速くつくれる分、コードレビューや動作の検証はこれまで以上に丁寧に行います。', 'Help Me SSD。最初の公開から1週間で18回のリリースを重ねながら、外部レビューで見つかったデータの消失につながる不具合も、すぐに直して出し直しました。'],
 ];
 
 /* ── one line per work for the readme: a figure and an outcome ──
    Figures and phrases are shortened from narratives[kind].audience / impact; nothing new is claimed. */
 const highlights = [
+  ['ssd', '100超', '累計DL', '公開から1週間で、累計ダウンロードが100を超えた'],
   ['voice', '約1年半', '運用期間', '約10人のサーバーで使われ続けている'],
   ['mania', '20人近く', '利用者数', '20人近くに使ってもらっている'],
   ['soccer', 'Ri-one', '導入', 'チームの導入用プロトタイプとして活用'],
@@ -139,7 +141,7 @@ function worksWindow() {
     </div>
     <div class="list-head" aria-hidden="true"><span>名前</span><span>種別</span><span>技術</span><span>状態</span></div>
     <ul class="files" data-files>${items}</ul>
-    <p class="win-status" data-count>8 項目 ・ アイコンを押すと開きます</p>`, { cls: 'win--works', icon: 'folder' });
+    <p class="win-status" data-count>9 項目 ・ アイコンを押すと開きます</p>`, { cls: 'win--works', icon: 'folder' });
 }
 
 function workWindow(project) {
@@ -149,7 +151,7 @@ function workWindow(project) {
   const recorded = !['voice', 'weather'].includes(project.kind);
   const media = recorded ? 'recordings' : 'interaction-demos';
   const links = [
-    project.live ? `<a class="btn btn--primary" href="${project.live}" rel="noopener">公開版を開く ↗</a>` : '',
+    project.live ? `<a class="btn btn--primary" href="${project.live}" rel="noopener">${project.liveLabel || '公開版を開く'} ↗</a>` : '',
     `<a class="btn" href="${project.repository}" rel="noopener">GitHub ↗</a>`,
   ].join('');
   const overview = `<div class="overview">
@@ -174,7 +176,7 @@ function workWindow(project) {
     ['craft', '工夫', prose('設計で工夫したこと', copy.engineering) + (insight.decision ? prose(`判断：${insight.decision.choice}`, insight.decision.reason) : '')],
     ['result', '結果', prose('使ってもらった結果', copy.impact) + prose(insight.reflectionTitle || '分かったこと', insight.reflection)],
     ['limit', '課題', prose('まだできていないこと', copy.limits) + (copy.outlook ? prose('これから', copy.outlook) : '')],
-    ['film', '動画', video],
+    ...(project.noVideo ? [] : [['film', '動画', video]]),
   ]), { cls: 'win--work', icon: 'text' });
 }
 
@@ -314,7 +316,7 @@ function readmeWindow() {
             </div>
           </header>
           <section class="q-motto" aria-labelledby="q-motto-title"><h2 id="q-motto-title">開発で大事にしていること</h2><ol class="q-principles">${principles.map(([t, d, proof]) => `<li><h3>${t}</h3><p>${d}</p>${proof ? `<p class="q-proof"><em>根拠</em>${proof}</p>` : ''}</li>`).join('')}</ol></section>
-          <section id="q-works" aria-labelledby="q-works-title"><h2 class="q-h" id="q-works-title">主要な作品<small>まず見てほしい4作品</small></h2>${featured}</section>
+          <section id="q-works" aria-labelledby="q-works-title"><h2 class="q-h" id="q-works-title">主要な作品<small>まず見てほしい5作品</small></h2>${featured}</section>
           ${researchBlock}
           <section id="q-others" aria-labelledby="q-others-title"><h2 class="q-h" id="q-others-title">その他の作品</h2><ul class="q-others">${others}</ul></section>
           <div class="q-cols">
