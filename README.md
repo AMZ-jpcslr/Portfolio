@@ -1,6 +1,6 @@
 # 北岡英磨の制作ノート / Yoma Kitaoka Portfolio
 
-社会や身近な困りごとに取り組む、北岡英磨の個人開発と研究をまとめたポートフォリオサイトです。からくり修理屋の工房と制作ノートをテーマに、8つの作品を実際の画面と操作動画で紹介しています。
+社会や身近な困りごとに取り組む、北岡英磨の個人開発と研究をまとめたポートフォリオサイトです。からくり修理屋の工房と制作ノートをテーマに、9つの作品を実際の画面と操作動画で紹介しています。
 
 [公開サイト](https://portfolio-amz-jpcslr.vercel.app/) · [作品一覧](https://portfolio-amz-jpcslr.vercel.app/works/) · [About Me](https://portfolio-amz-jpcslr.vercel.app/about/) · [GitHub](https://github.com/AMZ-jpcslr)
 
@@ -8,19 +8,19 @@
 
 | ページ | URL | 内容 |
 | --- | --- | --- |
-| トップ | `/` | オープニング、Welcome、メッセージ、各ページへの案内、主要な4作品 |
-| 作品一覧 | `/works/` | 主要な4作品とその他の作品のカード |
+| トップ | `/` | オープニング、Welcome、最新作（Help Me SSD）、メッセージ、各ページへの案内、主要な5作品 |
+| 作品一覧 | `/works/` | 主要な5作品とその他の作品のカード |
 | 研究 | `/research/` | 異常検知AI（PCRC）の研究、結果のグラフ、考え方 |
 | 連絡先 | `/contact/` | メールとGitHub |
 | 経歴とスキル | `/about/` | 高校・大学・UBC交換留学・現在の4章の歩み、制作で使っている技術、資格、ツール使用歴 |
-| 作品詳細 | `/projects/<作品>/` | 8作品それぞれの画面、課題・自分の担当・設計判断・試して分かったこと、操作動画、公開アプリとGitHubへのリンク |
+| 作品詳細 | `/projects/<作品>/` | 9作品それぞれの画面、課題・自分の担当・設計判断・試して分かったこと、操作動画、公開アプリとGitHubへのリンク |
 
 ### トップページ
 
 - **オープニング**：タブを開いて最初にトップページを表示したときだけ、からくり修理屋が登場する短いイントロを再生します（スキップできます）。同じタブで2回目以降に開いたとき、`#works` などのリンクで直接来たとき、動きを減らす設定のときは再生しません。
 - **Welcome**：最初の画面に、名前・所属と取り組んでいることを一文で出しています。イラストは懐中時計を修理するからくり修理屋で、押すと修理屋が顔を上げ、手元の歯車が回ります。
 - **Message**：「社会の役に立ってから死ぬ」という抱負と、一緒につくりたいことを書いています。
-- **Works**：主要な4作品のカードです。その他の作品は `/works/` にあります。作品ページの「作品一覧へ」は `/works/` の元のカード位置に戻ります。
+- **Works**：主要な5作品のカードです。その他の作品は `/works/` にあります。作品ページの「作品一覧へ」は `/works/` の元のカード位置に戻ります。
 
 ### 全ページ共通の動き
 
@@ -36,6 +36,7 @@
 
 | 作品 | 分類 | 主な技術 | リンク |
 | --- | --- | --- | --- |
+| Help Me SSD | Windowsアプリ（最新作） | C# / WPF / .NET | [ダウンロード](https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases/releases/latest) · [配布ページ](https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases) |
 | まにあう | 交通アプリ | React / TypeScript / Vite | [公開版](https://train-time-three.vercel.app/) · [GitHub](https://github.com/AMZ-jpcslr/train_time) |
 | しゅうかつ手帳 | 就活カレンダー | Next.js / TypeScript / Supabase | [公開版](https://syukatu-note.vercel.app/) · [GitHub](https://github.com/AMZ-jpcslr/Syukatu-Note) |
 | Streaming Screen | 配信ツール | JavaScript / Node.js / OBS | [GitHub](https://github.com/AMZ-jpcslr/Streaming-Screen) |

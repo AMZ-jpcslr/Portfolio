@@ -212,3 +212,17 @@
 .case-rules { margin-top: .8rem !important; font-size: .88rem !important; color: #4f4741; }
 @media (max-width: 700px) { .case-looks { grid-template-columns: 1fr; } }
 .case-looks .is-chosen img { outline: 3px solid var(--green, #405a50); outline-offset: 2px; }
+
+/* Landscape screens (Help Me SSD): stack before/after so both stay readable. */
+.case-before-after--wide { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+.case-before-after--wide .case-arrow { justify-self: center; rotate: 90deg; }
+
+/* The newest work (first featured card) is shown twice as large. */
+.work-grid:not(.work-grid--others) > li:first-child { grid-column: span 2; grid-row: span 2; }
+.work-grid:not(.work-grid--others) > li:first-child h4 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.work-grid:not(.work-grid--others) > li:first-child p { font-size: 1rem; }
+@media (max-width: 57rem) {
+  .work-grid:not(.work-grid--others) > li:first-child { grid-row: auto; }
+}
+.work-card .work-highlight { margin-top: .6rem; padding: .5rem .7rem; font-size: .9rem !important; line-height: 1.7; color: #4f4741; background: #f3ecdc; border-left: 3px solid var(--brass, #b48c52); }
+:root[data-workshop="night"] .work-card .work-highlight { background: #2b2420; color: #cfc5b6; }

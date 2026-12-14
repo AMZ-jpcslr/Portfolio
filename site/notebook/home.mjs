@@ -35,7 +35,28 @@ function renderWelcome() {
       <p class="welcome-identity"><strong>北岡 英磨</strong><span>立命館大学 情報理工学部</span></p>
       <h1 id="welcome-title" class="welcome-strength">使う人の場面から考え、動き続けるものをつくる。</h1>
       <p class="welcome-lead">社会や身近な困りごとに取り組む、個人開発と研究をしています。</p>
-      <p class="welcome-actions"><a href="#featured" class="workshop-entry welcome-primary"><span>代表4作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">↓</span></a><a href="/thinking/" class="welcome-secondary">考え方を読む <span aria-hidden="true">→</span></a></p>
+      <p class="welcome-actions"><a href="#featured" class="workshop-entry welcome-primary"><span>代表5作品を見る</span><span class="workshop-entry-arrow" aria-hidden="true">↓</span></a><a href="/thinking/" class="welcome-secondary">考え方を読む <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>`;
+}
+
+// The newest work, shown large right after the welcome. Wording comes from author-narratives.js.
+function renderSpotlight() {
+  return `<section id="spotlight" class="spotlight paper-width" aria-labelledby="spotlight-title">
+    <div class="message-heading">
+      <span class="section-label" lang="en"><span class="type-text">Latest work</span></span>
+      <h2 class="ink-heading" id="spotlight-title">最新の個人開発</h2>
+      ${renderGearRule()}
+    </div>
+    <div class="spotlight-body">
+      <a class="spotlight-shot" href="/projects/ssd/" tabindex="-1" aria-hidden="true"><img src="/assets/works/ssd.webp" width="1264" height="761" alt="" loading="lazy" decoding="async"></a>
+      <div class="spotlight-copy">
+        <p class="spotlight-cat">Windowsアプリ・一人で企画から配布まで</p>
+        <h3>Help Me SSD</h3>
+        <p class="spotlight-q">次のゲーム、今の空き容量で入る？</p>
+        <p>Steam・Epic Gamesなどのゲームを容量順にまとめ、新作を入れるために何を移せば足りるかを提案するアプリです。2026年12月7日に公開し、1週間で18回のリリースを重ねて、配布ページからの累計ダウンロードは100を超えました。</p>
+        <p class="spotlight-actions"><a class="workshop-entry welcome-primary" href="/projects/ssd/"><span>作品の詳細を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a class="welcome-secondary" href="https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases/releases/latest">ダウンロードページ <span aria-hidden="true">↗</span></a></p>
+      </div>
     </div>
   </section>`;
 }
@@ -57,8 +78,8 @@ function renderPrinciples() {
 }
 
 export function renderHome() {
-  // Top to bottom: welcome, what I value (short), the four featured works, then which page to read next.
-  return renderWelcome() + renderPrinciples() + renderWorks({ preview: true }) + renderNextPages();
+  // Top to bottom: welcome, the newest work, what I value (short), the four featured works, then which page to read next.
+  return renderWelcome() + renderSpotlight() + renderPrinciples() + renderWorks({ preview: true }) + renderNextPages();
 }
 
 export const renderWorksPage = () => renderWorks();

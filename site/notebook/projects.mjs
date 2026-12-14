@@ -4,6 +4,16 @@ import { renderGearRule } from './gears.mjs';
 
 const catalogue = [
   {
+    kind: 'ssd', title: 'Help Me SSD', category: 'Windowsアプリ', device: 'laptop', repo: 'Help-Me-SSD-Releases',
+    summary: '次のゲームが今の空き容量で入るか、何を片付ければ入るかが分かるアプリ。',
+    image: '/assets/works/ssd.webp',
+    alt: 'ドライブごとの使用率、いちばん大きいゲーム、空き容量の警告、容量順のゲーム一覧が並ぶHelp Me SSDのホーム画面',
+    caption: 'v0.9.0のホーム画面。表示しているゲームと容量はサンプルデータです。',
+    tags: ['C#', 'WPF', '.NET'], live: 'https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases/releases/latest',
+    highlight: '最新作。2026年12月7日に公開し、1週間で18回のリリースを重ねて、累計ダウンロードは100を超えました。',
+    liveLabel: 'ダウンロードページを開く', repoLabel: 'GitHubで配布ページを見る', noVideo: true
+  },
+  {
     kind: 'mania', title: 'まにあう', category: '交通アプリ', device: 'phone', repo: 'train_time',
     summary: '歩く時間も含めて、次に乗れる電車が分かるアプリ。',
     image: '/assets/works/mania.webp', thumb: '/assets/works/mania-mobile.webp',
@@ -70,12 +80,13 @@ const catalogue = [
   }
 ];
 
-// The four works shown first; the rest stay under "その他の作品".
-export const featuredKinds = ['mania', 'weather', 'soccer', 'proxy'];
+// The works shown first (Help Me SSD leads as the newest work); the rest stay under "その他の作品".
+export const featuredKinds = ['ssd', 'mania', 'weather', 'soccer', 'proxy'];
 
 // One-line spec per work. team and role follow narratives[kind].collaboration.
 // period starts about two weeks before each GitHub repository was created (JST), as the author asked.
 const specs = {
+  ssd: { period: '2026年11月22日〜', team: '1人', role: '企画・設計・開発・配布' },
   voice: { period: '2025年6月17日〜', team: '1人', role: '企画・開発・運用' },
   mania: { period: '2026年10月8日〜', team: '1人', role: '課題設定・UIの検討・開発' },
   soccer: { period: '2026年1月13日〜', team: '個人で試作（Ri-one SSLチーム所属）', role: '位置評価の試作・ゴールキーパーの戦略' },
@@ -119,14 +130,14 @@ function renderCard(project) {
       <span class="case-glint"></span></div>
       <span class="case-crank"><img class="case-gear" src="/notebook/gears/brass-12.svg" width="96" height="96" alt=""><i></i></span></div>
     <div class="work-card-copy"><span class="work-category"><span class="work-no" aria-hidden="true"></span>${esc(project.category)}</span><span class="work-arrow" aria-hidden="true">↗</span>
-      <h4>${esc(project.title)}</h4><p>${esc(project.summary)}</p>${project.mediaType ? `<small class="work-media-type">${esc(project.mediaType)}</small>` : ''}
+      <h4>${esc(project.title)}</h4><p>${esc(project.summary)}</p>${project.highlight ? `<p class="work-highlight">${esc(project.highlight)}</p>` : ''}${project.mediaType ? `<small class="work-media-type">${esc(project.mediaType)}</small>` : ''}
     </div></a></li>`;
 }
 
 // The works page lists every work; the home page shows only the featured four and links to the rest.
 export function renderWorks({ preview = false } = {}) {
   const h = preview ? 'h2' : 'h1';
-  const featured = `<h3 class="work-group-title">主要な作品<small>まず見てほしい4作品</small></h3>
+  const featured = `<h3 class="work-group-title">主要な作品<small>まず見てほしい${featuredKinds.length}作品</small></h3>
     <ul class="work-grid">${projectList.filter(p => p.featured).map(renderCard).join('')}</ul>`;
   const rest = preview
     ? `<p class="work-more"><a class="chapter-link" href="/works/">その他の作品も見る <span aria-hidden="true">→</span></a></p>`
@@ -183,6 +194,18 @@ const caseExtras = {
       ],
     },
   },
+  // Screens from the app's own README and release page. The later one uses sample data.
+  ssd: {
+    evolution: {
+      note: '最初に公開したころの画面と、1週間後のv0.9.0の画面です。どちらも配布ページやREADMEに載せたもので、v0.9.0はサンプルデータで表示しています。',
+      width: 1164, height: 567,
+      before: { src: '/assets/works/ssd-process/1207-before.webp', width: 1164, height: 567, caption: '2026年12月7日ごろ：ゲームとソフトを容量順に並べた一覧が中心', alt: '初期のHelp Me SSD。明るい画面に、ドライブの使用率とゲーム・ソフトの容量順の一覧が並んでいる' },
+      after: { src: '/assets/works/ssd.webp', width: 1264, height: 761, caption: '2026年12月13日 v0.9.0：空き容量の警告から「空き容量を作る」に進め、前回からの変化と最近遊んだゲームもホームで見られる', alt: 'v0.9.0のHelp Me SSD。暗い画面に、空き容量の警告と「空き容量を作る」ボタン、前回からの変化、最近遊んだゲーム、容量順の一覧が並んでいる' },
+    },
+    priority: {
+      first: '最初の日に、ドライブ全体を速く集計する仕組みと、ゲーム・ソフトごとの実測サイズの一覧をつくりました。続けて、アンインストール、別ドライブへの移動、Steamの削除残りの掃除を加えています。',
+    },
+  },
   weather: { priority: {
     first: '地震情報を取得して、Botがテキストで送ってくるだけのプロトタイプから作りました。',
     cut: '地図の表示は後回しにしました。', cutReason: '一番仕様が複雑になりそうだったためです。' } },
@@ -212,7 +235,7 @@ function renderNotes(project, copy) {
   const process = insight.process ? `<ol class="case-process">${insight.process.map(step => `<li><strong>${esc(step.title)}</strong><span>${esc(step.body)}</span></li>`).join('')}</ol>` : '';
   const flow = copy.flow ? `<p class="case-flow" aria-label="使う流れ">${copy.flow.map(step => `<span>${esc(step)}</span>`).join('<b aria-hidden="true">→</b>')}</p>` : '';
   const evo = caseExtras[project.kind]?.evolution;
-  const beforeAfter = evo ? `<h3 class="case-sub">画面の変遷</h3><p>${esc(evo.note)}</p><div class="case-before-after">${['before', 'after'].map(key => `<figure class="case-shot case-shot--${key}"><a href="${evo[key].src}" aria-label="${key === 'before' ? '改善前' : '改善後'}の画面を大きく開く"><img src="${evo[key].src}" alt="${esc(evo[key].alt)}" width="600" height="1022" loading="lazy" decoding="async"></a><figcaption>${esc(evo[key].caption)}</figcaption></figure>`).join('<span class="case-arrow" aria-hidden="true">→</span>')}</div>` : '';
+  const beforeAfter = evo ? `<h3 class="case-sub">画面の変遷</h3><p>${esc(evo.note)}</p><div class="case-before-after${evo.width > evo.height ? ' case-before-after--wide' : ''}">${['before', 'after'].map(key => `<figure class="case-shot case-shot--${key}"><a href="${evo[key].src}" aria-label="${key === 'before' ? '改善前' : '改善後'}の画面を大きく開く"><img src="${evo[key].src}" alt="${esc(evo[key].alt)}" width="${evo[key].width || 600}" height="${evo[key].height || 1022}" loading="lazy" decoding="async"></a><figcaption>${esc(evo[key].caption)}</figcaption></figure>`).join('<span class="case-arrow" aria-hidden="true">→</span>')}</div>` : '';
   const opt = caseExtras[project.kind]?.options;
   const options = opt ? `<h3 class="case-sub">見せ方の3案</h3><p>${esc(opt.note)}</p><ul class="case-options">${opt.items.map(item => `<li class="${item.key === opt.chosen ? 'is-chosen' : ''}"><figure><a href="${item.src}" aria-label="${esc(item.key === '現行' ? '比較の基準' : '案' + item.key)}の画面を大きく開く"><img src="${item.src}" alt="${esc(item.alt)}" width="600" height="1298" loading="lazy" decoding="async"></a><figcaption><b>${item.key === '現行' ? '比較の基準' : '案' + item.key}${item.key === opt.chosen ? '<span class="case-chosen">採用</span>' : ''}</b>${esc(item.label)}</figcaption></figure></li>`).join('')}</ul>` +
     (insight.decision ? `<p class="case-why"><span>案Bを選んだ考え方</span>${esc(insight.decision.reason)}</p>` : '') : '';
@@ -227,6 +250,7 @@ function renderNotes(project, copy) {
 }
 
 function renderMedia(project) {
+  if (project.noVideo) return '';
   const recorded = !['voice', 'weather'].includes(project.kind);
   const path = recorded ? 'recordings' : 'interaction-demos';
   return `<section class="work-film work-note"><div class="work-note-heading"><h2>${recorded ? '操作の記録' : '操作の再現'}</h2></div>
@@ -250,7 +274,7 @@ export function renderProject(kind) {
     <div class="work-notes">${renderNotes(project, copy)}${renderMedia(project)}</div>
     <nav class="work-links" aria-label="作品の関連リンク">
       <a class="work-back" href="/works/#work-${kind}">← 作品一覧に戻る</a>
-      ${project.live ? `<a href="${project.live}">公開アプリを開く ↗</a>` : ''}
-      <a class="github-link" href="${project.repository}"><img src="/notebook/icons/github.svg" alt="" width="16" height="16">GitHubで作品を見る <span aria-hidden="true">↗</span></a></nav>
+      ${project.live ? `<a href="${project.live}">${esc(project.liveLabel || '公開アプリを開く')} ↗</a>` : ''}
+      <a class="github-link" href="${project.repository}"><img src="/notebook/icons/github.svg" alt="" width="16" height="16">${esc(project.repoLabel || 'GitHubで作品を見る')} <span aria-hidden="true">↗</span></a></nav>
   </article>`;
 }
