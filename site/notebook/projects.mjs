@@ -84,9 +84,9 @@ const catalogue = [
 export const featuredKinds = ['ssd', 'mania', 'weather', 'soccer', 'proxy'];
 
 // One-line spec per work. team and role follow narratives[kind].collaboration.
-// period starts about two weeks before each GitHub repository was created (JST), as the author asked.
+// period: ssd uses the author's own answer (2026-12-14); others start about two weeks before each GitHub repository was created (JST), as the author asked.
 const specs = {
-  ssd: { period: '2026年11月22日〜', team: '1人', role: '企画・設計・開発・配布' },
+  ssd: { period: '2026年11月初め〜', team: '1人', role: '企画・設計・開発・配布' },
   voice: { period: '2025年6月17日〜', team: '1人', role: '企画・開発・運用' },
   mania: { period: '2026年10月8日〜', team: '1人', role: '課題設定・UIの検討・開発' },
   soccer: { period: '2026年1月13日〜', team: '個人で試作（Ri-one SSLチーム所属）', role: '位置評価の試作・ゴールキーパーの戦略' },
@@ -204,6 +204,7 @@ const caseExtras = {
     },
     priority: {
       first: '最初の日に、ドライブ全体を速く集計する仕組みと、ゲーム・ソフトごとの実測サイズの一覧をつくりました。続けて、アンインストール、別ドライブへの移動、Steamの削除残りの掃除を加えています。',
+      cut: 'コード署名（有料の電子証明書）は後回しにしました。', cutReason: 'まず一度公開し、使った人のレビューを参考に改善したかったためです。',
     },
   },
   weather: { priority: {
