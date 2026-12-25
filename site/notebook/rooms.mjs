@@ -38,7 +38,7 @@ const card = room => `<li><a class="room-card" href="${room.path}">
 // The suggested reading order for a busy reader. The top page lists it; every other page ends with its next step.
 export const readingRoute = [
   { path: '/', label: 'トップ', what: '強みと代表5作品' },
-  { path: '/projects/ssd/', label: '最新作「Help Me SSD」', what: '公開1週間で累計100ダウンロードを超えたWindowsアプリ' },
+  { path: '/projects/ssd/', label: '最新作「Help Me SSD」', what: '窓の杜に掲載され、累計300ダウンロードを超えたWindowsアプリ' },
   { path: '/thinking/', label: '考え方', what: '開発で大事にしていることと、作品や研究から学んだこと' },
   { path: '/projects/mania/', label: '主要作品「まにあう」', what: '利用者の声を聞いて画面を見直した交通アプリ' },
   { path: '/research/', label: '大学の研究', what: '正常な動きだけを学ぶ異常検知AI' },

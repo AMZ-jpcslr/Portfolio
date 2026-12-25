@@ -10,7 +10,8 @@ const catalogue = [
     alt: 'ドライブごとの使用率、いちばん大きいゲーム、空き容量の警告、容量順のゲーム一覧が並ぶHelp Me SSDのホーム画面',
     caption: 'v0.9.0のホーム画面。表示しているゲームと容量はサンプルデータです。',
     tags: ['C#', 'WPF', '.NET'], live: 'https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases/releases/latest',
-    highlight: '最新作。2026年12月7日に公開し、1週間で18回のリリースを重ねて、累計ダウンロードは100を超えました。',
+    highlight: '最新作。2026年12月7日に公開し、1週間で18回のリリースを重ねました。「窓の杜」のダイジェストニュースに掲載され、累計ダウンロードは300を超えました。',
+    press: { label: '窓の杜の掲載記事を読む（2026年12月22日）', url: 'https://forest.watch.impress.co.jp/docs/digest/2167108.html' },
     liveLabel: 'ダウンロードページを開く', repoLabel: 'GitHubで配布ページを見る', noVideo: true
   },
   {
@@ -245,7 +246,7 @@ function renderNotes(project, copy) {
   steps.push(['設計と改善', '画面や仕組みをどう決め、どう見直したか',
     flow + p(mania ? maniaText[2] : copy.engineering) + process + beforeAfter + options + lookList]);
   steps.push(['検証結果と学び', 'どう使われ、何が分かったか',
-    p(copy.impact) + (insight.reflectionTitle ? `<p class="case-lesson"><span>学んだこと</span><strong>${esc(insight.reflectionTitle)}</strong>${esc(insight.reflection)}</p>` : '') +
+    p(copy.impact) + (project.press ? `<p class="case-press"><a href="${project.press.url}">${esc(project.press.label)} <span aria-hidden="true">↗</span></a></p>` : '') + (insight.reflectionTitle ? `<p class="case-lesson"><span>学んだこと</span><strong>${esc(insight.reflectionTitle)}</strong>${esc(insight.reflection)}</p>` : '') +
     (copy.limits ? `<p class="case-limits"><span>まだ確かめられていないこと・限界</span>${esc(copy.limits)}</p>` : '')]);
   return steps.map(([label, question, body], index) => `<section class="work-note case-step"><div class="work-note-heading"><h2><span class="case-no" aria-hidden="true">${index + 1}</span>${label}</h2><p class="case-question">${question}</p></div><div>${body}</div></section>`).join('');
 }

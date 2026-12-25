@@ -54,7 +54,8 @@ function renderSpotlight() {
         <p class="spotlight-cat">Windowsアプリ・一人で企画から配布まで</p>
         <h3>Help Me SSD</h3>
         <p class="spotlight-q">次のゲーム、今の空き容量で入る？</p>
-        <p>Steam・Epic Gamesなどのゲームを容量順にまとめ、新作を入れるために何を移せば足りるかを提案するアプリです。2026年12月7日に公開し、1週間で18回のリリースを重ねて、配布ページからの累計ダウンロードは100を超えました。</p>
+        <p>Steam・Epic Gamesなどのゲームを容量順にまとめ、新作を入れるために何を移せば足りるかを提案するアプリです。2026年12月7日に公開し、1週間で18回のリリースを重ねました。</p>
+        <p>ソフトウェア情報サイト<a href="https://forest.watch.impress.co.jp/docs/digest/2167108.html">「窓の杜」のダイジェストニュース <span aria-hidden="true">↗</span></a>に掲載され、配布ページからの累計ダウンロードは300を超えました。</p>
         <p class="spotlight-actions"><a class="workshop-entry welcome-primary" href="/projects/ssd/"><span>作品の詳細を見る</span><span class="workshop-entry-arrow" aria-hidden="true">→</span></a><a class="welcome-secondary" href="https://github.com/AMZ-jpcslr/Help-Me-SSD-Releases/releases/latest">ダウンロードページ <span aria-hidden="true">↗</span></a></p>
       </div>
     </div>
