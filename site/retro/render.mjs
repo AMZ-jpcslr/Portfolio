@@ -83,7 +83,7 @@ const principles = [
 /* ── one line per work for the readme: a figure and an outcome ──
    Figures and phrases are shortened from narratives[kind].audience / impact; nothing new is claimed. */
 const highlights = [
-  ['ssd', '100超', '累計DL', '公開から1週間で、累計ダウンロードが100を超えた'],
+  ['ssd', '300超', '累計DL', '窓の杜に掲載され、累計ダウンロードが300を超えた'],
   ['voice', '約1年半', '運用期間', '約10人のサーバーで使われ続けている'],
   ['mania', '20人近く', '利用者数', '20人近くに使ってもらっている'],
   ['soccer', 'Ri-one', '導入', 'チームの導入用プロトタイプとして活用'],
