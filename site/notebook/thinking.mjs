@@ -44,7 +44,7 @@ function renderLessons() {
 
 export function renderThinking() {
   return `<article class="thinking paper-width" aria-labelledby="thinking-heading">
-    <header class="work-gallery-header"><h1 id="thinking-heading" lang="en">Thinking</h1><span>考え方</span>${renderGearRule()}</header>
+    <header class="page-head"><h1 id="thinking-heading">考え方</h1><span lang="en">Thinking</span>${renderGearRule()}</header>
     <p class="thinking-lead">作品や研究で大事にしてきたことを、根拠になった取り組みとあわせてまとめています。</p>
     <nav class="bio-index thinking-index" aria-label="考え方の目次"><a href="#principles-title">開発で大事にしていること</a><a href="#lessons-title">作品と研究から学んだこと</a><a href="#vision-title">これから目指すこと</a></nav>
     <section class="thinking-section" aria-labelledby="principles-title">

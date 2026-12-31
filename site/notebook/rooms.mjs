@@ -21,17 +21,17 @@ const icons = {
 };
 
 export const rooms = [
-  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・大事にしていること・代表5作品' },
-  { path: '/thinking/', key: 'thinking', label: '考え方', en: 'Thinking', note: '大事にしていることと学んだこと' },
-  { path: '/works/', key: 'works', label: '作品', en: 'Works', note: '主要5作品とその他の作品' },
-  { path: '/research/', key: 'research', label: '研究', en: 'Research', note: '異常検知AI（PCRC）' },
-  { path: '/about/', key: 'about', label: '経歴とスキル', en: 'About Me', note: '歩み・得意なこと・資格' },
-  { path: '/contact/', key: 'contact', label: '連絡先', en: 'Contact', note: 'メールとGitHub' },
+  { path: '/', key: 'home', label: 'トップ', note: '強み・大事にしていること・代表5作品' },
+  { path: '/thinking/', key: 'thinking', label: '考え方', note: '大事にしていることと学んだこと' },
+  { path: '/works/', key: 'works', label: '作品', note: '主要5作品とその他の作品' },
+  { path: '/research/', key: 'research', label: '研究', note: '異常検知AI（PCRC）' },
+  { path: '/about/', key: 'about', label: '経歴とスキル', note: '歩み・得意なこと・資格' },
+  { path: '/contact/', key: 'contact', label: '連絡先', note: 'メールとGitHub' },
 ];
 
 const card = room => `<li><a class="room-card" href="${room.path}">
       <span class="room-medal">${icons[room.key]}</span>
-      <span class="room-text"><span class="room-en" lang="en">${room.en}</span><strong>${room.label}</strong><small>${room.note}</small></span>
+      <span class="room-text"><strong>${room.label}</strong><small>${room.note}</small></span>
       <span class="room-arrow" aria-hidden="true">→</span>
     </a></li>`;
 
@@ -63,21 +63,11 @@ function renderNext(path) {
       <strong>${next.label}</strong><small>${next.what}</small><span class="next-step-arrow" aria-hidden="true">→</span></a>`;
 }
 
-// Home, after the four featured works: the page to read next, shown large, then the rest side by side.
-export function renderNextPages() {
-  const [first, ...rest] = ['/thinking/', '/research/', '/works/', '/about/', '/contact/'].map(path => rooms.find(r => r.path === path));
-  const lead = readingRoute.find(step => step.path === first.path);
-  return `<nav id="next-pages" class="rooms rooms--next paper-width" aria-labelledby="next-pages-title">
-    <div class="rooms-heading"><img src="/assets/workshop/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <p><span id="next-pages-title">次に見るページ</span></p></div>
-    <a class="room-card room-card--feature" href="${first.path}">
-      <span class="room-feature-badge">まずはこちら</span>
-      <span class="room-medal">${icons[first.key]}</span>
-      <span class="room-text"><span class="room-en" lang="en">${first.en}</span><strong>${first.label}</strong><small>${lead.what}</small></span>
-      <span class="room-arrow" aria-hidden="true">読む →</span>
-    </a>
-    <p class="rooms-next-sub">そのほかのページ</p>
-    <ul class="room-grid">${rest.map(card).join('')}</ul>
+// Home: every other page side by side.
+export function renderOtherPages() {
+  return `<nav class="rooms rooms--home paper-width" aria-labelledby="rooms-home-title">
+    <h2 id="rooms-home-title" class="rooms-end-title">ほかのページ</h2>
+    <ul class="room-grid">${rooms.filter(room => room.path !== '/').map(card).join('')}</ul>
   </nav>`;
 }
 
@@ -87,6 +77,6 @@ export function renderRoomFooter(path) {
   return `<nav class="rooms rooms--end paper-width" aria-labelledby="rooms-end-title">
     ${renderNext(path)}
     <h2 id="rooms-end-title" class="rooms-end-title">ほかのページ</h2>
-    <ul class="room-grid">${rooms.filter(r => r.path !== currentPath).map(card).join('')}</ul>
+    <ul class="room-grid">${rooms.filter(room => room.path !== currentPath && room.path !== nextStep(path)?.path).map(card).join('')}</ul>
   </nav>`;
 }

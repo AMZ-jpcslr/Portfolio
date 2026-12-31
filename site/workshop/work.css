@@ -1,0 +1,14 @@
+/* A featured work's page: the title and facts on the left, its place in the model on the right. */
+.work-story { padding-top: 0; }
+.work-story-head.has-scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.work-scene { position: relative; display: grid; }
+.work-scene .stage { position: relative; aspect-ratio: 8 / 7; mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 7% 90%, transparent); mask-composite: intersect; }
+.work-scene :is(.stage-still, canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.is-3d .stage-still { display: none; }
+:root[data-workshop="night"] .stage-still { filter: brightness(.66) saturate(.9); }
+.work-scene .scene-motion { justify-self: end; }
+@media (max-width: 860px) {
+  .work-story-head.has-scene { grid-template-columns: 1fr; }
+  .work-scene { order: 2; }
+}
+@media print { .work-scene { display: none; } }

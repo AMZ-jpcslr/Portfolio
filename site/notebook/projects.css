@@ -6,18 +6,7 @@
   color: var(--ink, #3d3433);
 }
 .work-gallery { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); scroll-margin-top: 2rem; }
-.work-gallery-header { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: center; margin-bottom: clamp(1.2rem, 2.8vw, 2.2rem); border-top: 1px solid var(--line); padding-top: clamp(1.4rem, 3.5vw, 2.8rem); }
-.work-gallery:not(.work-gallery--preview) .work-gallery-header, .research-section .work-gallery-header { border-top: 0; padding-top: clamp(.6rem, 2vw, 1.4rem); }
-.work-gallery-header :is(h1, h2) {
-  position: relative;
-  width: fit-content;
-  margin: 0;
-  color: var(--green, #405a50);
-  font: 400 clamp(3.1rem, 6.8vw, 6rem)/1.05 Georgia, "Times New Roman", serif;
-  letter-spacing: -.055em;
-}
-.work-gallery-header > span:not(.gear-rule) { grid-area: 2 / 1; color: var(--green); font-size: .9rem; }
-.work-gallery-header .gear-rule { grid-area: 1 / 2 / 3; width: clamp(4.5rem, 15vw, 12rem); }
+
 .work-grid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(.85rem, 1.65vw, 1.5rem); padding: 0; margin: 0; list-style: none;
@@ -32,7 +21,7 @@
 }
 .work-card-copy { position: relative; padding: .9rem clamp(.7rem, 1.5vw, 1.2rem) 1.1rem; }
 .work-category { color: var(--green, #405a50); font-size: .78rem; }
-.work-arrow { position: absolute; right: .9rem; top: .85rem; color: var(--rust, #985333); }
+
 .work-card h4 {
   margin: .25rem 0 .45rem; font-size: clamp(1rem, 1.55vw, 1.28rem);
   line-height: 1.38; overflow-wrap: anywhere;
@@ -77,7 +66,6 @@
 }
 .work-note h2 { margin: 0; font: 500 clamp(1.27rem, 2.45vw, 1.95rem)/1.6 var(--hand, serif); color: var(--green, #405a50); }
 .work-note p { margin: .25rem 0 0; max-width: 48em; font-size: clamp(.96rem, 1.5vw, 1.08rem); line-height: 1.95; overflow-wrap: anywhere; }
-.work-repairer { display: block; margin: .6rem 0 0 1rem; width: 5.2rem; height: 6rem; object-fit: contain; }
 .work-film video { display: block; width: 100%; max-height: 30rem; margin: .85rem 0; background: #262b28; border-radius: .25rem; }
 .work-film a { font-size: .86rem; }
 .work-links { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 1rem 1.75rem; padding-block: 1.65rem; }
@@ -90,14 +78,13 @@
   .work-spread { gap: 1.9rem; }
   .work-note { gap: .55rem; }
   .work-note-heading { display: flex; align-items: center; justify-content: space-between; }
-  .work-repairer { width: 3.6rem; height: 4rem; margin: 0; }
   .work-links { justify-content: flex-start; }
   .work-links .work-back { width: 100%; }
 }
 @media (max-width: 30rem) {
   .work-grid { gap: .65rem; }
   .work-card-copy { padding: .68rem .59rem .8rem; }
-  .work-arrow { top: .65rem; right: .6rem; }
+  
   .work-card p { font-size: .82rem; }
   .work-category { font-size: .67rem; }
 }
@@ -144,7 +131,7 @@
   border: 1px solid color-mix(in srgb, var(--line, #c9c0aa) 72%, transparent);
 }
 .research-fig { display: flex; align-items: baseline; gap: .5rem; color: var(--green, #405a50); font: 400 clamp(2rem, 3.6vw, 2.8rem)/1.1 Georgia, "Times New Roman", serif; }
-.research-fig small { font: 600 .78rem/1.4 "Portfolio Sans", sans-serif; color: var(--rust, #985333); }
+.research-fig small { font: 600 .78rem/1.4 "Portfolio Sans", "Portfolio Sans Extra", sans-serif; color: var(--rust, #985333); }
 .research-results p { margin: .5rem 0 0; font-size: .92rem; line-height: 1.7; }
 .research-results .research-note { font-size: .74rem; color: var(--green, #405a50); }
 .research-thinking { border-top: 1px dashed var(--line, #c9c0aa); padding-top: clamp(1.4rem, 3.5vw, 2.4rem); }

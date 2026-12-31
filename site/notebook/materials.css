@@ -58,11 +58,11 @@ body {
 
 /* ---------- Typography: Japanese set like a printed page ---------- */
 body { font-kerning: normal; }
-:is(h1, h2, h3, h4, .room-text strong, .site-nav a, .welcome-identity strong, .chapter-link, .workshop-entry) { font-feature-settings: "palt"; }
+:is(h1, h2, h3, h4, .room-text strong, .site-nav a, .chapter-link, .workshop-entry) { font-feature-settings: "palt"; }
 :is(h1, h2, h3, h4) { text-wrap: balance; }
 :is(p, li, dd, small) { text-wrap: pretty; line-break: strict; }
 :lang(ja) :is(p, h1, h2, h3, h4, small, .room-text strong) { word-break: auto-phrase; }
-:is(.work-no, .room-en, .wordmark-sub) { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+:is(.wordmark-sub) { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 
 /* ---------- Brass plates: header links, the wordmark and the welcome button ---------- */
 :is(.site-nav a, .wordmark-plate, .workshop-entry) {
@@ -121,25 +121,25 @@ body { font-kerning: normal; }
 }
 
 /* ---------- Iron plates: chapter lever, back lever and the telegraph key ---------- */
-:is(.chapter-link, .bio-back, .contact-links .contact-mail),
-:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail) {
+:is(.chapter-link, .contact-links .contact-mail),
+:root[data-workshop="night"] :is(.chapter-link, .contact-links .contact-mail) {
   border-color: #17130f;
   background: var(--iron-grain) 0 0 / 120px 120px, var(--iron-sheen), var(--iron-cast);
   box-shadow: var(--iron-shadow);
   text-shadow: 0 -1px 0 #0009;
 }
-:is(.chapter-link, .bio-back, .contact-links .contact-mail):is(:hover, :focus-visible),
-:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail):is(:hover, :focus-visible) {
+:is(.chapter-link, .contact-links .contact-mail):is(:hover, :focus-visible),
+:root[data-workshop="night"] :is(.chapter-link, .contact-links .contact-mail):is(:hover, :focus-visible) {
   background: var(--iron-grain) 0 0 / 120px 120px, var(--iron-sheen), var(--iron-cast-hover);
 }
 /* The brass inlay: a hairline let into the plate, set in from the edge. */
-:is(.chapter-link, .bio-back, .contact-links .contact-mail):not(:focus-visible) { outline: 1px solid #c9a05c8c; outline-offset: -4px; }
-:is(.chapter-link, .bio-back):active { box-shadow: inset 0 1px 3px #000a, 0 1px 0 #17130f; }
+:is(.chapter-link, .contact-links .contact-mail):not(:focus-visible) { outline: 1px solid #c9a05c8c; outline-offset: -4px; }
+:is(.chapter-link):active { box-shadow: inset 0 1px 3px #000a, 0 1px 0 #17130f; }
 @media (prefers-reduced-motion: no-preference) {
   .chapter-link:is(:hover, :focus-visible) { box-shadow: inset 0 1px 0 #ffffff26, inset 0 -1px 0 #0000004d, 0 3px 0 #17130f, 0 10px 16px -10px #17130f; }
 }
-:is(.chapter-link::before, .bio-back::after) { filter: drop-shadow(0 1px 0 #0009); }
-:root[data-workshop="night"] :is(.chapter-link, .bio-back, .contact-links .contact-mail) { border-color: #0f0c0a; }
+:is(.chapter-link::before) { filter: drop-shadow(0 1px 0 #0009); }
+:root[data-workshop="night"] :is(.chapter-link, .contact-links .contact-mail) { border-color: #0f0c0a; }
 
 /* ---------- Work cards: a mounted specimen with a cast brass viewing case ---------- */
 .work-card {
@@ -170,17 +170,11 @@ body { font-kerning: normal; }
 /* The glass sits in a recessed lip: a dark seat, then a bright chamfer catching the light. */
 .case-window { box-shadow: 0 0 0 1px #4f3720, 0 0 0 2.5px #ecd6a0, 0 0 0 3.5px #8f6a3c80; }
 .case-glint { box-shadow: inset 0 0 0 1px #fff5, inset 0 10px 16px -10px #2a1d1288, inset 0 -6px 12px -10px #2a1d1266; }
-.work-no {
-  border-color: #8f6a3c;
-  background: var(--brass-grain), linear-gradient(180deg, #f3dfae, #d7b475);
-  color: var(--brass-ink); text-shadow: var(--engrave);
-  box-shadow: inset 0 1px #fff6d9, 0 1px 0 #8f6a3c55;
-}
-:root[data-workshop="night"] .work-no { color: var(--brass-ink); }
+
 :root[data-workshop="night"] .work-card { background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock); border-color: var(--card-edge); box-shadow: inset 0 1px #ffffff0d, 0 10px 18px -14px #000; }
 :root[data-workshop="night"] .work-card:is(:hover, :focus-visible), :root[data-workshop="night"] .work-card.case-open { border-color: var(--brass); }
 /* Lamp turned down: the brass keeps its colour but stops glaring. */
-:root[data-workshop="night"] :is(.case-bezel, .site-nav a, .workshop-entry, .work-no, .room-medal) { filter: brightness(.88) saturate(.94); }
+:root[data-workshop="night"] :is(.case-bezel, .site-nav a, .workshop-entry, .room-medal) { filter: brightness(.88) saturate(.94); }
 @media (max-width: 700px) {
   .work-card::after { inset: 4px; }
 }
@@ -249,7 +243,7 @@ body { font-kerning: normal; }
   .site-nav a::before, .site-nav a[href="/contact/"]::before { background: CanvasText; }
   .room-icon { stroke: CanvasText; filter: none; }
   :root[data-workshop="night"] .contact-github img { filter: none; }
-  :is(.chapter-link, .bio-back, .contact-links .contact-mail):not(:focus-visible) { outline: 0; }
+  :is(.chapter-link, .contact-links .contact-mail):not(:focus-visible) { outline: 0; }
 }
 @media print {
   body { background-image: none; }

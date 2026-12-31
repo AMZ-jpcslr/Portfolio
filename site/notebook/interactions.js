@@ -1,4 +1,3 @@
-import { introduceWelcome } from './welcome-ink.js';
 import { wireWorkshopMechanisms } from './mechanism.js';
 
 const legacyProjects = new Map([
@@ -49,29 +48,6 @@ function rememberWorkPosition() {
     card.focus({ preventScroll: true });
     card.scrollIntoView({ behavior: 'instant', block: 'start' });
   } catch { /* Native fragment navigation works without session storage. */ }
-}
-
-function wirePortrait() {
-  const portrait = document.querySelector('[data-portrait]');
-  if (!portrait) return;
-  const images = portrait.querySelectorAll('img');
-  let pointerType;
-  Promise.all(Array.from(images, image => image.decode())).then(
-    () => { portrait.disabled = false; },
-    () => { /* Leave the available artwork static. */ }
-  );
-  portrait.addEventListener('pointerdown', event => { pointerType = event.pointerType; });
-  portrait.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') portrait.setAttribute('aria-pressed', 'true');
-  });
-  portrait.addEventListener('click', event => {
-    // WebKit can label the synthesized click after a tap as a mouse click.
-    if (event.detail > 0 && pointerType === 'mouse') return;
-    portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
-  });
-  portrait.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') portrait.setAttribute('aria-pressed', 'false');
-  });
 }
 
 function trackReadingProgress() {
@@ -184,7 +160,5 @@ followHeader();
 rememberWorkPosition();
 trackReadingProgress();
 window.addEventListener('hashchange', openLegacyBookmark);
-wirePortrait();
-introduceWelcome();
 animateNotebookEntries();
 wireWorkshopMechanisms();
