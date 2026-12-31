@@ -13,7 +13,8 @@ export function renderContactLinks() {
 // The contact page at /contact/.
 export function renderContactPage(gearRule) {
   return `<section id="contact" class="contact contact-page paper-width" aria-labelledby="contact-title" tabindex="-1">
-    <div class="contact-heading"><h1 id="contact-title" class="english-heading" lang="en">Contact</h1>${gearRule}<img class="contact-wave" src="/assets/workshop/wave.webp" alt="手を振るからくり修理屋" width="689" height="887" loading="lazy"></div>
+    <header class="page-head"><h1 id="contact-title">連絡先</h1><span lang="en">Contact</span>${gearRule}</header>
+    <div class="wave-figure"><span class="portrait-paper" aria-hidden="true"></span><img src="/assets/workshop/wave.webp" alt="手を振るからくり修理屋" width="689" height="887"></div>
     <div class="contact-body">
       <p>${lead}</p>
       ${renderContactLinks()}

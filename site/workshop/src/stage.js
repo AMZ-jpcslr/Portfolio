@@ -1,4 +1,4 @@
-// The 3D stage behind the home page: one canvas, one camera that travels between the works.
+// The 3D stage: one canvas, one camera that travels between the works (home page) or stays at one of them (`view`, a work's own page).
 // Built into site/workshop/stage.js with `npm run build:stage`.
 import { PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderer } from 'three';
 import { createTown, views } from './town.js';
@@ -21,7 +21,7 @@ const frames = { home: [0.202, 0.005], homeTall: [0, 0], work: [-0.255, 0.03] };
 // Full-size screens, fetched when the reader reaches the work.
 const fullScreens = { ssd: '/assets/works/ssd.webp', mania: '/assets/works/mania.webp', weather: '/assets/works/weather.webp', soccer: '/recordings/media/soccer.jpg', proxy: '/recordings/media/proxy.jpg' };
 
-export async function startStage(host, { night = false, still = false, paused = false, wide = true, build = false, onPick, onHover } = {}) {
+export async function startStage(host, { night = false, still = false, paused = false, wide = true, build = false, view = null, onPick, onHover } = {}) {
   const canvas = document.createElement('canvas');
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.outputColorSpace = SRGBColorSpace;
@@ -46,7 +46,7 @@ export async function startStage(host, { night = false, still = false, paused = 
   const pose = name => {
     let { pos, target } = views[name];
     if (close[name]) [pos, target] = [close[name].slice(0, 3), close[name].slice(3)];
-    const [x, y] = frames[name] || frames.work;
+    const [x, y] = view ? [0, 0] : frames[name] || frames.work;
     return { a: Math.atan2(pos[0], pos[2]), r: Math.hypot(pos[0], pos[2]), y: pos[1], tx: target[0], ty: target[1], tz: target[2], fx: x, fy: y };
   };
   const sharpen = async kind => {
@@ -63,8 +63,8 @@ export async function startStage(host, { night = false, still = false, paused = 
       request();
     } catch { /* The small screen stays. */ }
   };
-  let stop = 'home', hover = null, active = null;
-  let now = pose(homeName());
+  let stop = view || 'home', hover = null, active = view;
+  let now = pose(view || homeName());
   const goal = () => {
     if (stop !== 'home') return pose(stop);
     const home = pose(homeName());
@@ -139,7 +139,13 @@ export async function startStage(host, { night = false, still = false, paused = 
   }
   function halt() { cancelAnimationFrame(frame); frame = 0; }
 
-  if (wide && matchMedia('(hover: hover)').matches) {
+  if (view && matchMedia('(hover: hover)').matches) {
+    host.addEventListener('pointermove', event => {
+      const box = host.getBoundingClientRect();
+      pointer.x = ((event.clientX - box.left) / box.width * 2 - 1) * 2; pointer.y = (event.clientY - box.top) / box.height * 2 - 1;
+      request();
+    }, { passive: true });
+  } else if (wide && matchMedia('(hover: hover)').matches) {
     const ray = new Raycaster(), at = new Vector2();
     const pick = event => {
       if (event.target.closest('a, button, .hero-copy h1')) return null;
@@ -172,6 +178,7 @@ export async function startStage(host, { night = false, still = false, paused = 
   new ResizeObserver(resize).observe(host);
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); halt(); canvas.remove(); host.dispatchEvent(new CustomEvent('stage:lost')); });
 
+  if (view) sharpen(view);
   host.append(canvas);
   if (build && !still && !paused && scrollY < 80) { intro = 0; introAt = 0; }
   resize();

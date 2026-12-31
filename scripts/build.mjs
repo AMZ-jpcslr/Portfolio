@@ -45,20 +45,13 @@ export function socialMetadata(origin, page = {}) {
   ].join('\n    ');
 }
 
-function buildHomeTemplate(template) {
-  const headerLinks = `<a class="header-link" href="/contact/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/></svg><span>連絡先</span></a>
-      <a class="header-link" href="https://github.com/AMZ-jpcslr"><img src="/notebook/icons/github.svg" width="19" height="19" alt=""><span>GitHub</span></a>
-      `;
+// Pages with the 3D model add its styles and script to the shared template.
+function withModel(template, name) {
   // On the first visit the model is put together before the reader's eyes.
-  const firstVisit = "<script>try{if(!sessionStorage.getItem('town-built')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('town-paused')!=='yes'){sessionStorage.setItem('town-built','1');document.documentElement.classList.add('will-build')}}catch{}</script>";
-  const home = template
-    .replace('<div class="site-menu">', headerLinks + '<div class="site-menu">')
-    .replace('  </head>', `    <link rel="stylesheet" href="/workshop/home.css">
-    ${firstVisit}
-    <script type="module" src="/workshop/home.js"></script>
+  const firstVisit = name === 'home' ? "<script>try{if(!sessionStorage.getItem('town-built')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('town-paused')!=='yes'){sessionStorage.setItem('town-built','1');document.documentElement.classList.add('will-build')}}catch{}</script>\n    " : '';
+  return template.replace('  </head>', `    <link rel="stylesheet" href="/workshop/${name}.css">
+    ${firstVisit}<script type="module" src="/workshop/${name}.js"></script>
   </head>`);
-  if (!home.includes('header-link') || !home.includes('/workshop/home.css')) throw new Error('The shared template no longer fits the home page');
-  return home;
 }
 
 export async function buildSocialMetadata() {
@@ -78,14 +71,13 @@ export async function buildSocialMetadata() {
   for (const file of ['fonts.css', 'favicon.svg', 'og-image.png']) {
     await cp(new URL(file, source), new URL(file, output));
   }
-  // The home page adds a 3D model, its own styles and two direct links in the header to the shared template.
+  // The 3D model: shown on the home page and on the pages of the five featured works.
   await cp(new URL('workshop/', source), new URL('workshop/', output), {
     recursive: true,
     filter: from => !from.endsWith('.mjs') && !/[\\/]src$/.test(from)
   });
-  const homeTemplate = buildHomeTemplate(template);
   const pages = [
-    { path: '/', title: `北岡 英磨のポートフォリオ ｜ ${siteName}`, description: homeDescription, render: renderHome, template: homeTemplate },
+    { path: '/', title: `北岡 英磨のポートフォリオ ｜ ${siteName}`, description: homeDescription, render: renderHome, template: withModel(template, 'home') },
     { path: '/thinking/', title: `考え方 ｜ ${siteName}`, description: '開発で大事にしている4つの考え方と、その根拠になった作品、作品や研究から学んだことをまとめています。', render: renderThinking },
     { path: '/works/', title: `作品一覧 ｜ ${siteName}`, description: '主要な5作品とその他の作品を、課題・担当・期間とあわせて紹介します。', render: renderWorksPage },
     { path: '/research/', title: `研究 ｜ ${siteName}`, description: '正常な動きだけを学ぶ異常検知AI（PCRC）の研究。結果、考え方、実機での計測を紹介します。', render: renderResearchPage },
@@ -93,7 +85,8 @@ export async function buildSocialMetadata() {
     { path: '/about/', title: `経歴とスキル ｜ ${siteName}`, description: '高校・大学・UBC交換留学・現在の4章から、北岡 英磨の歩みと制作に使っている技術、資格を紹介します。', render: renderAbout },
     ...projectList.map(project => ({
       path: project.path, title: `${project.title} ｜ ${siteName}`,
-      description: project.summary, render: () => renderProject(project.kind)
+      description: project.summary, render: () => renderProject(project.kind),
+      ...(project.featured && { template: withModel(template, 'work') })
     }))
   ];
   // Prototype of a separate retro design, served at /retro/ without touching the current pages.
@@ -117,7 +110,7 @@ export async function buildSocialMetadata() {
     if (typeof body !== 'string' || !body.trim()) throw new Error(`Missing content for ${page.path}`);
     let html = (page.template || template).replace(meta, () => socialMetadata(origin, page)).replace(content, () => body);
     // Mark the navigation plate of the page being built.
-    html = html.replace(new RegExp(`(<a (?:class="[^"]*" )?href="${page.path}")>`), '$1 aria-current="page">');
+    html = html.replace(new RegExp(`(<a (?:class="[^"]*" )?href="${page.path}")>`, 'g'), '$1 aria-current="page">');
     const folder = new URL('.' + page.path, output);
     await mkdir(folder, { recursive: true });
     await writeFile(new URL('index.html', folder), html.replace(/^[ \t]+(?=\r?$)/gm, ''));

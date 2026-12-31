@@ -105,7 +105,7 @@ function renderResearch() {
 
 function renderClose() {
   return `<section class="close" aria-labelledby="close-title"><div class="wrap close-grid">
-    <div class="close-figure"><span class="portrait-paper" aria-hidden="true"></span><img class="close-yoma" src="/workshop/shots/yoma-wave.webp" width="630" height="887" alt="手を振る北岡のイラスト" loading="lazy" decoding="async"></div>
+    <div class="wave-figure"><span class="portrait-paper" aria-hidden="true"></span><img src="/workshop/shots/yoma-wave.webp" width="630" height="887" alt="手を振る北岡のイラスト" loading="lazy" decoding="async"></div>
     <div class="close-copy"><h2 id="close-title" class="ink-heading">「社会の役に立ってから死ぬ」</h2>
       <p>${message[0].replace('「社会の役に立ってから死ぬ」。これは、', 'これは、')}</p>
       <p>${message[1]}</p>

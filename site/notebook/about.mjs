@@ -90,16 +90,15 @@ function renderTool(tool) {
 
 export function renderAbout() {
   return `<article class="bio-notebook" aria-labelledby="bio-title">
-    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
     <header class="bio-header">
-      <h1 id="bio-title">経歴とスキル</h1>
+      <div class="page-head"><h1 id="bio-title">経歴とスキル</h1><span lang="en">About Me</span>${renderGearRule()}</div>
       <p>北岡 英磨 <span lang="en">/ Yoma Kitaoka</span></p>
       <nav class="bio-index" aria-label="経歴とスキルの目次">
         <a href="#history">経歴</a><a href="#skills">得意なこと</a><a href="#qualifications">資格</a><a href="#tools">ツール使用歴</a><a href="#contact">連絡先</a>
       </nav>
     </header>
     <section class="bio-section" aria-labelledby="history">
-      <div class="bio-history-heading"><h2 id="history">これまでの歩み</h2>${renderGearRule()}</div>
+      <h2 id="history">これまでの歩み</h2>
       <ol class="bio-timeline">${chapters.map(renderChapter).join('')}</ol>
     </section>
     <section class="bio-section" aria-labelledby="skills">
@@ -118,6 +117,5 @@ export function renderAbout() {
       <ul class="bio-tools">${aboutTools.map(renderTool).join('')}</ul>
     </section>
     ${renderAboutContact()}
-    <a class="bio-back" href="/"><span aria-hidden="true">←</span> トップに戻る</a>
   </article>`;
 }

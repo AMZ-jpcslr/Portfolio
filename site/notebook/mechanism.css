@@ -31,15 +31,14 @@
 :root[data-workshop="night"] .message { background: linear-gradient(90deg, transparent, #2f2823d9 22% 78%, transparent); }
 :root[data-workshop="night"] .reading-track::before { background: #3a312b; }
 :root[data-workshop="night"] .work-figure { background: #352d27; box-shadow: 0 4px 14px #0008; }
-:root[data-workshop="night"] .tool-summary i { background: linear-gradient(to right, var(--brass) var(--period), #40362f var(--period)); }
 :root[data-workshop="night"] .bio-illustration { background: #352d27; }
 :root[data-workshop="night"] .work-card { background: #322a25; }
 :root[data-workshop="night"] .portrait-paper { filter: sepia(.35) brightness(.82); }
 :root[data-workshop="night"] .site-footer .github-link img,
 :root[data-workshop="night"] .tool-brand img[src$="vercel.svg"],
 :root[data-workshop="night"] .tool-brand img[src$="github.svg"] { filter: invert(.9); }
-:root[data-workshop="night"] .chapter-link:is(:hover,:focus-visible) { background: #d3e2cf; }
-:root[data-workshop="night"] :is(.chapter-link, .bio-back) { color: #231d19; }
+:root[data-workshop="night"] .chapter-link:is(:hover, :focus-visible) { background: #d3e2cf; }
+:root[data-workshop="night"] :is(.chapter-link) { color: #231d19; }
 @media (prefers-reduced-motion: no-preference) {
   :root.workshop-switching :is(body, .site-header, .work-card) {
     transition: background-color .2s ease, color .2s ease, border-color .2s ease;
@@ -129,10 +128,7 @@
   font-size: .78rem; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase;
 }
 .type-text { display: inline-block; white-space: nowrap; vertical-align: bottom; letter-spacing: 0; }
-.welcome-copy .type-label { position: absolute; left: .1em; bottom: calc(100% + .8rem); }
-@media (max-width: 700px) { .welcome-copy .type-label { position: static; margin-bottom: .6rem; } }
 .flap-word { display: inline-block; white-space: nowrap; }
-.flapping .flap-char { overflow: hidden; vertical-align: bottom; }
 .flap-char { display: inline-block; text-align: center; backface-visibility: hidden; transform-origin: 50% 50%; }
 .type-text .flap-char {
   min-width: 1.15em; margin-right: 2px; padding: .12em .1em; border-radius: 2px; color: var(--ivory); line-height: 1.2;
@@ -161,10 +157,6 @@
     linear-gradient(var(--brass), var(--brass)) right bottom / 6px 22px no-repeat;
   filter: drop-shadow(0 1px 0 var(--brass-dark));
 }
-.welcome-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin: 0 0 .35rem; color: var(--ink); }
-.welcome-identity strong { font: 700 clamp(1.3rem, 2.2vw, 1.65rem)/1.3 var(--hand); letter-spacing: .06em; }
-.welcome-identity span { font-size: .92rem; color: var(--green); }
-.welcome-lead { margin: 0 0 .6rem; font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.7; color: var(--ink); }
 .workshop-entry {
   padding: .4rem 1.1rem .4rem .6rem; border: 1px solid var(--brass-dark); border-radius: 5px;
   background: linear-gradient(var(--brass-light), #c49b5c); color: #3a291f; text-decoration: none;
@@ -172,8 +164,6 @@
 }
 .workshop-entry:is(:hover, :focus-visible) { background: linear-gradient(#f3e0b0, #d2aa6b); }
 .workshop-entry:active { translate: 0 2px; box-shadow: inset 0 1px #fff6d6aa, 0 1px 0 #6f513b66; }
-.workshop-entry-arrow { color: var(--rust); }
-
 
 /* ---------- Section entries advance like a ratchet: tick, tick, tick ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -230,12 +220,7 @@
 @keyframes case-shimmer { to { background-position: -150% 0; } }
 .work-card-copy { padding-top: .75rem; }
 .work-category { display: inline-flex; align-items: center; gap: .45rem; }
-.work-no {
-  counter-increment: work; padding: .05rem .4rem; border: 1px solid #a37d45; border-radius: 3px;
-  background: #cba56959; color: #5b4128; font: .66rem/1.5 ui-monospace, monospace; letter-spacing: .05em;
-}
-.work-no::before { content: "No." counter(work, decimal-leading-zero); }
-:root[data-workshop="night"] .work-no { color: #f1dcae; }
+
 @media (max-width: 30rem) {
   .case-bezel { margin: .45rem .45rem 0; padding: .35rem .35rem 1.1rem; border-radius: .5rem; }
   .case-bezel::before { left: .5rem; bottom: .35rem; width: 6px; height: 6px; box-shadow: 10px 0 var(--brass-dark); }
@@ -265,7 +250,7 @@
 }
 
 /* Every brass button gives a little under the thumb. */
-:is(.workshop-entry, .welcome-primary, .site-nav a):active { scale: .93; }
+:is(.workshop-entry, .site-nav a):active { scale: .93; }
 
 /* Narrow screens: name and valve share the first row, the brass plates take the second. */
 @media (max-width: 700px) {
@@ -350,25 +335,6 @@
   .contact-links .contact-mail:is(:hover, :focus-visible)::after { rotate: 25deg; }
 }
 :root[data-workshop="night"] .contact-links .contact-mail { color: var(--ivory); background: linear-gradient(#5a4e46, #3a312b); }
-
-/* ---------- Back to About Me: the iron lever plate, with its gear turning the other way ---------- */
-.bio-back {
-  position: relative; border-color: #1d1915; border-radius: 5px; color: var(--ivory);
-  background: linear-gradient(#4a403a, #2c2521); box-shadow: inset 0 0 0 2px #c69a5666, inset 0 1px #ffffff22, 0 3px 0 #1d1915aa;
-}
-.bio-back::after {
-  content: ""; flex: none; order: -1; width: 1.15rem; height: 1.15rem; background: url("/notebook/gears/brass-12.svg") center / contain no-repeat;
-}
-.bio-back > span[aria-hidden] { color: var(--lamp); }
-.bio-back:is(:hover, :focus-visible) { background: linear-gradient(#564b44, #352d28); }
-.bio-back:active { translate: 0 2px; box-shadow: inset 0 0 0 2px #c69a5666, 0 1px 0 #1d1915aa; }
-@media (prefers-reduced-motion: no-preference) {
-  .bio-back::after { transition: rotate .5s var(--tick); }
-  .bio-back > span[aria-hidden] { display: inline-block; transition: translate .2s var(--tick); }
-  .bio-back:is(:hover, :focus-visible)::after { rotate: -120deg; }
-  .bio-back:is(:hover, :focus-visible) > span[aria-hidden] { translate: -3px 0; }
-}
-:root[data-workshop="night"] .bio-back, :root[data-workshop="night"] .bio-back:is(:hover, :focus-visible) { color: var(--ivory); background: linear-gradient(#5a4e46, #3a312b); }
 
 /* ---------- The hanging tag can be grabbed and dragged along the bar to scroll ---------- */
 .reading-hanger { pointer-events: auto; cursor: grab; touch-action: none; padding: 0 8px 6px; }

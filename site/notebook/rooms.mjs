@@ -21,17 +21,17 @@ const icons = {
 };
 
 export const rooms = [
-  { path: '/', key: 'home', label: 'トップ', en: 'Top', note: '強み・大事にしていること・代表5作品' },
-  { path: '/thinking/', key: 'thinking', label: '考え方', en: 'Thinking', note: '大事にしていることと学んだこと' },
-  { path: '/works/', key: 'works', label: '作品', en: 'Works', note: '主要5作品とその他の作品' },
-  { path: '/research/', key: 'research', label: '研究', en: 'Research', note: '異常検知AI（PCRC）' },
-  { path: '/about/', key: 'about', label: '経歴とスキル', en: 'About Me', note: '歩み・得意なこと・資格' },
-  { path: '/contact/', key: 'contact', label: '連絡先', en: 'Contact', note: 'メールとGitHub' },
+  { path: '/', key: 'home', label: 'トップ', note: '強み・大事にしていること・代表5作品' },
+  { path: '/thinking/', key: 'thinking', label: '考え方', note: '大事にしていることと学んだこと' },
+  { path: '/works/', key: 'works', label: '作品', note: '主要5作品とその他の作品' },
+  { path: '/research/', key: 'research', label: '研究', note: '異常検知AI（PCRC）' },
+  { path: '/about/', key: 'about', label: '経歴とスキル', note: '歩み・得意なこと・資格' },
+  { path: '/contact/', key: 'contact', label: '連絡先', note: 'メールとGitHub' },
 ];
 
 const card = room => `<li><a class="room-card" href="${room.path}">
       <span class="room-medal">${icons[room.key]}</span>
-      <span class="room-text"><span class="room-en" lang="en">${room.en}</span><strong>${room.label}</strong><small>${room.note}</small></span>
+      <span class="room-text"><strong>${room.label}</strong><small>${room.note}</small></span>
       <span class="room-arrow" aria-hidden="true">→</span>
     </a></li>`;
 
@@ -77,6 +77,6 @@ export function renderRoomFooter(path) {
   return `<nav class="rooms rooms--end paper-width" aria-labelledby="rooms-end-title">
     ${renderNext(path)}
     <h2 id="rooms-end-title" class="rooms-end-title">ほかのページ</h2>
-    <ul class="room-grid">${rooms.filter(r => r.path !== currentPath).map(card).join('')}</ul>
+    <ul class="room-grid">${rooms.filter(room => room.path !== currentPath && room.path !== nextStep(path)?.path).map(card).join('')}</ul>
   </nav>`;
 }

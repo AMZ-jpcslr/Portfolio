@@ -1,28 +1,9 @@
 /* The home page: the same paper-and-brass workshop, with the clockwork model town on the bench.
    Tokens and materials come from notebook/style.css, mechanism.css and materials.css. */
-.icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
-/* One sheet of paper: the dot grid and fibre of the page, for the sections that cover the model. */
-:root { --sheet: radial-gradient(#9e916724 .55px, transparent .8px) 0 0 / 5px 6px, var(--paper-fibre) 0 0 / 240px 240px, var(--paper); }
-:root[data-workshop="night"] { --sheet: radial-gradient(#f3c46b14 .55px, transparent .8px) 0 0 / 5px 6px, var(--paper-fibre) 0 0 / 240px 240px, var(--paper); }
 main#main:has(> .hero:first-child) { padding-top: 0; }
-html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 0; }
-.home-link { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: var(--green); font-weight: 700; text-underline-offset: .35em; text-decoration-thickness: 1px; }
-.home-link:hover { color: var(--rust); }
 .home-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .home-heading .gear-rule { flex: 0 1 12rem; }
-
-/* Header: the two ways to reach him stay outside the menu. */
-.site-header .header-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; padding: 0 .55rem; color: var(--green); font-weight: 700; font-size: .95rem; text-decoration: none; }
-.site-header .header-link span { text-decoration: underline transparent 1px; text-underline-offset: .35em; }
-.site-header .header-link:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
-.header-link svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
-:root[data-workshop="night"] .header-link img { filter: invert(.9); }
-.wordmark { margin-right: auto; }
-.menu-js .site-header .lantern-switch { margin-left: .5rem; }
-/* Without the script the full row of plates already holds both links. */
-:root:not(.menu-js) .header-link { display: none; }
 
 /* First screen: the drafting sheet lies on the bench, the model stands on it. */
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(35rem, calc(100svh - var(--header-h, 4.8rem)), 58rem); }
@@ -48,7 +29,6 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 .hero-lead { max-width: 20em; margin: .2rem 0 0; font-size: 1.05rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1.3rem 0 0; }
 .hero-actions .workshop-entry { min-height: 50px; padding: .4rem 1.1rem; font-size: 1.05rem; }
-.is-over-place { cursor: pointer; }
 
 /* Five name tickets along the front of the bench. */
 .hero-works { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); width: min(calc(100% - var(--gutter) * 2), 82rem); margin: auto auto 1.2rem; padding: 0; list-style: none; border: 1px solid var(--card-edge); border-radius: 8px; background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock); box-shadow: 0 1px 0 #e1d2ae, 0 14px 22px -16px #3a291f; }
@@ -58,10 +38,8 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 .hero-works a:is(:hover, :focus-visible), .hero-works .is-near { background: var(--brass-sheen), var(--brass-grain), var(--brass-cast); color: var(--brass-ink); }
 .hero-works li:first-child a { border-radius: 7px 0 0 7px; } .hero-works li:last-child a { border-radius: 0 7px 7px 0; }
 .hero-works :is(a:hover, a:focus-visible, .is-near) strong { color: inherit; }
-.scene-motion { position: absolute; z-index: 3; right: max(var(--gutter), (100% - 74rem) / 2); top: 1rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--green); font-size: .9rem; cursor: pointer; }
-.scene-motion[hidden] { display: none; }
-.scene-motion:hover { border-color: var(--rust); }
-.scene-motion .when-off, .is-paused .when-on { display: none; } .is-paused .when-off { display: inline; }
+
+.hero .scene-motion { position: absolute; z-index: 3; right: max(var(--gutter), (100% - 74rem) / 2); top: 1rem; }
 
 /* Principles */
 .principles { position: relative; z-index: 2; padding-block: clamp(2.6rem, 5vw, 4rem); background: var(--sheet); }
@@ -81,8 +59,6 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 :root[data-workshop="night"] :is(.work, .works-others, .hero-works) { box-shadow: 0 18px 28px -18px #000; }
 .work { perspective: 1100px; }
 .work-screen { margin: 0; padding: .9rem .9rem 0; }
-.screen-case { position: relative; display: block; padding: .65rem .65rem 1.35rem; border: 1px solid var(--brass-edge); border-radius: 10px; background: var(--screw) .5rem calc(100% - .4rem) / 9px 9px no-repeat, var(--screw) calc(100% - .5rem) calc(100% - .4rem) / 9px 9px no-repeat, var(--brass-sheen), var(--brass-grain), var(--brass-cast); box-shadow: var(--brass-bevel), 0 6px 10px -6px #3a291f88; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease-out); }
-.screen-case img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; border-radius: 4px; box-shadow: 0 0 0 1px #4f3720, 0 0 0 2.5px #ecd6a0; }
 .work--lead .screen-case img { aspect-ratio: 1264 / 761; }
 #work-weather .screen-case img { object-position: 50% 35%; }
 .work-screen figcaption { margin-top: .7rem; font-size: .9rem; line-height: 1.6; }
@@ -95,8 +71,6 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 .work-copy dl, .research dl { display: grid; gap: .45rem; margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.7; }
 .work-copy dl div, .research dl div { display: grid; grid-template-columns: 4em 1fr; }
 .work-copy dt, .research dt { color: var(--rust); font-weight: 700; } .work-copy dd, .research dd { margin: 0; }
-.tech { display: flex; flex-wrap: wrap; gap: .35rem .45rem; margin: 0; padding: 0; list-style: none; }
-.tech li { padding: 0 .6rem; border: 1px solid var(--line); border-radius: 4px; color: var(--green); }
 .work .work-links { justify-content: flex-start; gap: .5rem 1.3rem; margin: 1.3rem 0 0; padding: 0; }
 .work-links .chapter-link, .work-links .chapter-link:hover { color: var(--ivory); text-decoration: none; }
 .works-others { margin-top: 3.5rem; }
@@ -119,15 +93,9 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 /* Close */
 .close { position: relative; z-index: 2; overflow: clip; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); background: var(--sheet); }
 .close-grid { display: grid; grid-template-columns: minmax(15rem, 24rem) 1fr; gap: 1.5rem 4.5rem; align-items: center; width: min(calc(100% - var(--gutter) * 2), 74rem); margin-inline: auto; }
-.close-figure { position: relative; isolation: isolate; display: grid; justify-items: center; }
-.close-figure .portrait-paper { inset: 14% 0 6%; }
-.close-yoma { width: 78%; height: auto; }
 .close-copy p { margin: .8rem 0 0; } .close-copy .close-invite { margin: 1.4rem 0 .8rem; font-weight: 700; }
 .close .contact-links { max-width: 34rem; }
 .rooms--home { position: relative; z-index: 2; padding-block: 2.5rem 4rem; border-top: 1px solid var(--line); }
-@media (min-width: 701px) { .rooms--home .room-grid { grid-template-columns: repeat(3, 1fr); } }
-.rooms--home .room-en { display: none; }
-.rooms--home .room-text small { font-size: .9rem; }
 .site-footer { position: relative; z-index: 2; }
 
 @media (min-width: 1000px) {
@@ -153,16 +121,10 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
   .hero-works li:first-child { grid-column: 1 / -1; }
   .hero-works li:nth-child(even) { border-left: 0; } .hero-works li + li { border-top: 1px solid var(--card-rule); }
   .hero-works a { min-height: 64px; } .hero-works li a { border-radius: 0 !important; } .hero-works { overflow: clip; }
-  .scene-motion { order: 4; position: static; align-self: center; }
+  .hero .scene-motion { order: 4; position: static; align-self: center; }
   .principles-grid, .research-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .site-header { gap: .3rem; }
-  :root:not(.menu-js) .site-header .site-nav { flex-wrap: wrap; justify-content: flex-start; }
-  .site-header .header-link { padding: 0; }
-  .header-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .menu-js .site-header .lantern-switch { margin-left: .1rem; }
-  .menu-js .menu-button { width: 44px; justify-content: center; padding: 0; gap: 0; font-size: 0; }
   .hero-copy { padding-top: 2.9rem; } .hero-welcome { margin-bottom: .5rem; }
   .hero h1 { font-size: min(1.95rem, 7.6vw); } .hero-name { margin-top: .5rem; } .hero-name span { display: inline-block; }
 .hero-name strong { font-size: 1.3rem; } .hero-lead { font-size: 1rem; }
@@ -171,17 +133,15 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
   .work-list { gap: 1.8rem; } .work-screen { padding: .55rem .55rem 0; }
   .works-others li a { grid-template-columns: 1fr; }
   .research figure { padding: .5rem; }
-  .close-grid { grid-template-columns: 1fr; } .close-figure { order: 2; width: 15rem; justify-self: center; }
-  .rooms--home .room-grid { grid-template-columns: 1fr; } .rooms--home .room-card { grid-template-columns: auto 1fr auto; align-items: center; } .rooms--home .room-arrow { position: static; }
+  .close-grid { grid-template-columns: 1fr; } .wave-figure { order: 2; width: 15rem; justify-self: center; }
 }
-@media (max-width: 350px) { .wordmark > img { display: none; } }
 
 /* Panels swing up to face the reader as they arrive. Browsers without scroll timelines show them flat. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .work-screen { animation: face-reader linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 50% 100%; }
     .research figure { animation: turn-in linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
-    .close-yoma { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .wave-figure img { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
   }
 }
 @keyframes face-reader { from { transform: perspective(1100px) rotateX(24deg) translateY(30px); } }
