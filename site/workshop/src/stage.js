@@ -1,6 +1,6 @@
 // The 3D stage behind the home page: one canvas, one camera that travels between the works.
 // Built into site/workshop/stage.js with `npm run build:stage`.
-import { PCFShadowMap, PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderer } from 'three';
+import { PerspectiveCamera, Raycaster, Scene, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderer } from 'three';
 import { createTown, views } from './town.js';
 
 // Close-ups seen while reading: the screen faces the reader and its scene is laid out below it.
@@ -25,21 +25,19 @@ export async function startStage(host, { night = false, still = false, paused = 
   const canvas = document.createElement('canvas');
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
   let ratio = Math.min(devicePixelRatio || 1, wide ? 1.75 : 2);
 
   const loader = new TextureLoader();
   const names = [...kinds.map(k => [k, `tex-${k}`]), ['yoma', 'yoma']];
   const textures = Object.fromEntries(await Promise.all(names.map(async ([key, file]) => {
-    const texture = await loader.loadAsync(`/workshop/shots/${file}.webp`);
+    const texture = await loader.loadAsync(key === 'yoma' ? '/workshop/model/yoma.webp' : `/workshop/shots/${file}.webp`);
     texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return [key, texture];
   })));
 
   const scene = new Scene();
-  const town = createTown(textures);
+  const town = await createTown(textures, { renderer, wide });
   scene.add(town.group);
   const camera = new PerspectiveCamera(32, 1, 1, 200);
 
