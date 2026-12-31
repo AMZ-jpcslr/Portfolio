@@ -1,5 +1,5 @@
-export default [{
-  files: ['scripts/*.mjs', 'site/notebook/**/*.{js,mjs}'],
+export default [{ ignores: ['site/workshop/stage.js'] }, {
+  files: ['scripts/*.mjs', 'site/notebook/**/*.{js,mjs}', 'site/workshop/**/*.{js,mjs}'],
   languageOptions: { ecmaVersion: 2024, sourceType: 'module' },
   rules: {
     'constructor-super': 'error',

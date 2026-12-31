@@ -144,7 +144,7 @@
   border: 1px solid color-mix(in srgb, var(--line, #c9c0aa) 72%, transparent);
 }
 .research-fig { display: flex; align-items: baseline; gap: .5rem; color: var(--green, #405a50); font: 400 clamp(2rem, 3.6vw, 2.8rem)/1.1 Georgia, "Times New Roman", serif; }
-.research-fig small { font: 600 .78rem/1.4 "Portfolio Sans", sans-serif; color: var(--rust, #985333); }
+.research-fig small { font: 600 .78rem/1.4 "Portfolio Sans", "Portfolio Sans Extra", sans-serif; color: var(--rust, #985333); }
 .research-results p { margin: .5rem 0 0; font-size: .92rem; line-height: 1.7; }
 .research-results .research-note { font-size: .74rem; color: var(--green, #405a50); }
 .research-thinking { border-top: 1px dashed var(--line, #c9c0aa); padding-top: clamp(1.4rem, 3.5vw, 2.4rem); }

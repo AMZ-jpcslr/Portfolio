@@ -63,21 +63,11 @@ function renderNext(path) {
       <strong>${next.label}</strong><small>${next.what}</small><span class="next-step-arrow" aria-hidden="true">→</span></a>`;
 }
 
-// Home, after the four featured works: the page to read next, shown large, then the rest side by side.
-export function renderNextPages() {
-  const [first, ...rest] = ['/thinking/', '/research/', '/works/', '/about/', '/contact/'].map(path => rooms.find(r => r.path === path));
-  const lead = readingRoute.find(step => step.path === first.path);
-  return `<nav id="next-pages" class="rooms rooms--next paper-width" aria-labelledby="next-pages-title">
-    <div class="rooms-heading"><img src="/assets/workshop/guide.webp" width="920" height="885" alt="" loading="lazy">
-      <p><span id="next-pages-title">次に見るページ</span></p></div>
-    <a class="room-card room-card--feature" href="${first.path}">
-      <span class="room-feature-badge">まずはこちら</span>
-      <span class="room-medal">${icons[first.key]}</span>
-      <span class="room-text"><span class="room-en" lang="en">${first.en}</span><strong>${first.label}</strong><small>${lead.what}</small></span>
-      <span class="room-arrow" aria-hidden="true">読む →</span>
-    </a>
-    <p class="rooms-next-sub">そのほかのページ</p>
-    <ul class="room-grid">${rest.map(card).join('')}</ul>
+// Home: every other page side by side.
+export function renderOtherPages() {
+  return `<nav class="rooms rooms--home paper-width" aria-labelledby="rooms-home-title">
+    <h2 id="rooms-home-title" class="rooms-end-title">ほかのページ</h2>
+    <ul class="room-grid">${rooms.filter(room => room.path !== '/').map(card).join('')}</ul>
   </nav>`;
 }
 

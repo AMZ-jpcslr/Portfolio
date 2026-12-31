@@ -4,8 +4,15 @@
 
 @font-face {
   font-family: "Workshop Klee";
-  src: url("/assets/workshop/notebook-klee.ttf") format("truetype");
+  src: url("/assets/workshop/notebook-klee.woff2") format("woff2");
   font-display: swap;
+}
+/* Characters the first subset lacks. */
+@font-face {
+  font-family: "Workshop Klee";
+  src: url("/assets/workshop/notebook-klee-2.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+301C,U+304A,U+305C,U+305E,U+307C,U+30A7,U+30B2,U+30CB,U+30D8,U+30D9,U+30DA,U+4E01,U+4E0B,U+4ED6,U+4EE5,U+4F59,U+5074,U+5177,U+524A,U+5272,U+5358,U+53F7,U+544A,U+547C,U+56E0,U+5727,U+5747,U+578B,U+5897,U+597D,U+5B57,U+5BE7,U+5DEE,U+5E03,U+5E73,U+5F37,U+5F84,U+60AA,U+6253,U+62E0,U+6307,U+632F,U+6383,U+6388,U+63A1,U+63A8,U+63B2,U+64AE,U+6545,U+6599,U+65CF,U+66F8,U+66FF,U+675C,U+6839,U+68B0,U+6A29,U+6B04,U+6C42,U+6CD5,U+6D88,U+6DF7,U+7167,U+7247,U+7387,U+73CD,U+7591,U+75DB,U+767B,U+77AC,U+77F3,U+79D2,U+7A2E,U+7A93,U+7B26,U+7B54,U+7C21,U+7CFB,U+7D2F,U+7D30,U+7D61,U+7DF4,U+7E2E,U+7F72,U+8272,U+8377,U+88CF,U+8A00,U+8A73,U+8AD6,U+8CEA,U+8D85,U+8EE2,U+8EF8,U+8F2A,U+9003,U+9010,U+9014,U+9031,U+9032,U+9045,U+904A,U+9077,U+91CE,U+95BE,U+9664,U+969C,U+96D1,U+985E,U+9999,U+FF05,U+FF0F,U+FF1A;
 }
 :root {
   --paper: #f8f3e7;
@@ -26,7 +33,7 @@ body {
   background: var(--paper);
   background-image: radial-gradient(#9e916724 .55px, transparent .8px);
   background-size: 5px 6px;
-  font: 1rem/1.8 "Portfolio Sans", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  font: 1rem/1.8 "Portfolio Sans", "Portfolio Sans Extra", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
   overflow-wrap: break-word;
 }
 img { max-width: 100%; }
@@ -34,7 +41,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid #814322; outline-offset: 4px; }
 ::selection { color: #302822; background: #e8c78d; }
-.skip-link { position: absolute; left: 1rem; top: 0; z-index: 10; transform: translateY(-130%); padding: .6rem 1.2rem; background: var(--green); color: white; }
+.skip-link { position: absolute; left: 1rem; top: 0; z-index: 40; transform: translateY(-130%); padding: .6rem 1.2rem; background: var(--green); color: white; }
 .skip-link:focus { transform: none; }
 .reading-progress {
   position: fixed;
@@ -174,7 +181,7 @@ button { font: inherit; color: inherit; }
 .nameplate { background: linear-gradient(105deg,#384e44,#71856d); position: relative; margin-top: 4.5rem; height: clamp(15rem, 23vw, 19.5rem); padding: 1rem 1.2rem; color: #fff8e8; }
 .nameplate-type { font: 500 clamp(3.3rem, 6.4vw, 6.5rem)/.94 Georgia, serif; }
 .nameplate-jp { display: block; position: absolute; bottom: 1.1rem; left: 1.3rem; max-width: 55%; font: 1.3rem var(--hand); }
-.nameplate-jp small { display: block; margin-top: .4rem; font: .76rem/1.4 "Portfolio Sans", sans-serif; }
+.nameplate-jp small { display: block; margin-top: .4rem; font: .76rem/1.4 "Portfolio Sans", "Portfolio Sans Extra", sans-serif; }
 .nameplate img { position: absolute; width: 50%; height: 132%; object-fit: contain; object-position: bottom center; bottom: -.5rem; right: -.4rem; }
 .about-info h3 { font: 500 1.45rem/1.5 var(--hand); color: var(--green); margin: 1.3rem 0 .7rem; }
 .tool-summary, .skill-stamps { list-style: none; padding: 0; margin: 0; }
