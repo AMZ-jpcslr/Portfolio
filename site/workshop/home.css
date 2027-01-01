@@ -4,6 +4,7 @@ main#main:has(> .hero:first-child) { padding-top: 0; }
 section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 0; }
 .home-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .home-heading .gear-rule { flex: 0 1 12rem; }
+.home-heading:has(.ai-note) { flex-wrap: wrap; row-gap: .2rem; } .home-heading .ai-note { flex-basis: 100%; }
 
 /* First screen: the drafting sheet lies on the bench, the model stands on it. */
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(35rem, calc(100svh - var(--header-h, 4.8rem)), 58rem); }

@@ -1,7 +1,7 @@
 // The home page: a clockwork model town where each work stands in the place it is used.
 // Every sentence and figure comes from site/data and the approved text in site/notebook.
 import { renderContactLinks } from '../notebook/contact.mjs';
-import { projectList } from '../notebook/projects.mjs';
+import { aiNote, projectList } from '../notebook/projects.mjs';
 import { renderGearRule } from '../notebook/gears.mjs';
 import { renderOtherPages } from '../notebook/rooms.mjs';
 import { message, principles } from '../notebook/thinking.mjs';
@@ -82,7 +82,7 @@ function renderWork(p) {
 function renderWorks() {
   return `<section id="featured" class="works" aria-labelledby="works-title" tabindex="-1">
     <div class="works-column">
-      <div class="home-heading"><h2 id="works-title" class="ink-heading">代表5作品</h2>${renderGearRule()}</div>
+      <div class="home-heading"><h2 id="works-title" class="ink-heading">代表5作品</h2>${renderGearRule()}<p class="ai-note">${aiNote}</p></div>
       <ol class="work-list">${featured.map(renderWork).join('')}</ol>
       <div class="works-others"><h3>その他の作品</h3>
         <ul>${others.map(p => `<li><a href="${p.path}"><strong>${esc(p.title)}</strong><span>${esc(p.summary)}</span></a></li>`).join('')}</ul>

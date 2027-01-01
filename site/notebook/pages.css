@@ -33,6 +33,10 @@ html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + var(--meter-la
 .page-head > span:not(.gear-rule) { font: italic 400 clamp(1.2rem, 2.2vw, 1.7rem)/1.3 Georgia, "Times New Roman", serif; color: var(--rust); letter-spacing: -.02em; }
 .page-head .gear-rule { align-self: center; margin-left: auto; flex: 0 1 12rem; }
 
+/* How the work is shared with AI, in plain sight above the works and under each work's facts. */
+.ai-note { max-width: 46em; margin: 0 0 1.4rem; line-height: 1.8; }
+.home-heading .ai-note { margin: 0; } .work-story-head .ai-note { margin: 1rem 0 0; }
+
 /* ---------- Notes: a slip of card stock with a full edge ---------- */
 :is(.case-choice, .case-lesson, .case-why, .work-card .work-highlight, .principle-proof, .next-step) {
   border: 1px solid var(--card-edge); border-radius: 6px; background: var(--paper-fibre) 0 0 / 240px 240px, var(--card-stock);
