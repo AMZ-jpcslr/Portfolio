@@ -5,7 +5,7 @@ const lead = '選考や制作についてのご連絡は、メールでお気軽
 
 export function renderContactLinks() {
   return `<ul class="contact-links">
-      <li><a class="contact-mail" href="mailto:${contactEmail}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="contact-kind">メール</span><span class="contact-value">${contactEmail}</span></a></li>
+      <li><a class="contact-mail" href="mailto:${contactEmail}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="contact-kind">メール</span><span class="contact-value">${contactEmail.replace('@', '<wbr>@')}</span></a></li>
       <li><a class="contact-github" href="${githubUrl}"><img src="/notebook/icons/github.svg" alt="" width="18" height="18"><span class="contact-kind">GitHub</span><span class="contact-value">AMZ-jpcslr <span aria-hidden="true">↗</span></span></a></li>
     </ul>`;
 }

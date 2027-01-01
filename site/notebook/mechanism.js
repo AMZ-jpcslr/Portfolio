@@ -155,7 +155,7 @@ function hangReadingTag() {
   let frame = 0;
   function swing() {
     speed = speed * .86 - angle * .07;
-    angle += speed;
+    angle = Math.max(-9, Math.min(9, angle + speed)); // stays inside its lane
     hanger.style.setProperty('--swing', angle.toFixed(2) + 'deg');
     frame = Math.abs(angle) > .05 || Math.abs(speed) > .05 ? requestAnimationFrame(swing) : 0;
   }

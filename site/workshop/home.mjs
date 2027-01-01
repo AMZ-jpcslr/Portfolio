@@ -99,7 +99,7 @@ function renderResearch() {
       <p>${research.lead}</p><p>学習には正常なデータだけを使います。故障のデータは集めにくいため、「いつもと違う動き」を見つける考え方をとっています。</p>
       <dl><div><dt>担当</dt><dd>${research.role}</dd></div><div><dt>技術</dt><dd><ul class="tech">${research.tags.map(t => `<li>${t}</li>`).join('')}</ul></dd></div></dl>
       <a class="chapter-link" href="/research/">研究を詳しく見る</a></div>
-    <figure><img src="${f.src}" width="${f.width}" height="${f.height}" alt="${f.alt}" loading="lazy" decoding="async"><figcaption>${f.caption}</figcaption></figure>
+    <figure><img src="${f.src}" width="${f.width}" height="${f.height}" alt="${f.alt}" fetchpriority="low"><figcaption>${f.caption}</figcaption></figure>
   </div></section>`;
 }
 
