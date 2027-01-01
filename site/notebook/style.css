@@ -124,7 +124,9 @@ button { font: inherit; color: inherit; }
 .contact-links .contact-mail { background: var(--green); border-color: var(--green); color: var(--paper); }
 .contact-links .contact-mail:is(:hover, :focus-visible) { background: #324940; }
 .contact-kind { font: .78rem/1.4 ui-monospace, monospace; letter-spacing: .08em; }
-.contact-value { font-weight: 600; overflow-wrap: anywhere; }
+/* The address may break before its @ on the narrowest phones, never inside a word. */
+.contact-value { font-weight: 600; word-break: keep-all; }
+.contact-github .contact-value { white-space: nowrap; }
 .bio-contact > p { margin: 0 0 1.1rem; }
 .bio-contact .contact-links { max-width: 34rem; }
 .site-footer { min-height: 6rem; display: flex; align-items: center; gap: 1.3rem; border-top: 1px solid var(--line); font: .95rem var(--hand); color: var(--green); }
@@ -143,7 +145,8 @@ button { font: inherit; color: inherit; }
 @keyframes welcome-figure { from { opacity: 0; } to { opacity: 1; } }
 @keyframes draw-line { from { transform: scaleX(.07); } to { transform: scaleX(1); } }
 @keyframes stamp-in { from { opacity: .3; scale: 1.15; } to { opacity: 1; scale: 1; } }
-@keyframes enter-note { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Movement only: text and pictures keep their full ink even if the animation is cut short. */
+@keyframes enter-note { from { transform: translateY(8px); } }
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

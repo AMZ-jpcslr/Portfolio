@@ -4,6 +4,7 @@ main#main:has(> .hero:first-child) { padding-top: 0; }
 section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 0; }
 .home-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .home-heading .gear-rule { flex: 0 1 12rem; }
+.home-heading:has(.ai-note) { flex-wrap: wrap; row-gap: .2rem; } .home-heading .ai-note { flex-basis: 100%; }
 
 /* First screen: the drafting sheet lies on the bench, the model stands on it. */
 .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(35rem, calc(100svh - var(--header-h, 4.8rem)), 58rem); }
@@ -92,7 +93,7 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
 
 /* Close */
 .close { position: relative; z-index: 2; overflow: clip; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); background: var(--sheet); }
-.close-grid { display: grid; grid-template-columns: minmax(15rem, 24rem) 1fr; gap: 1.5rem 4.5rem; align-items: center; width: min(calc(100% - var(--gutter) * 2), 74rem); margin-inline: auto; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 24rem) minmax(24rem, 1fr); gap: 1.5rem 4.5rem; align-items: center; width: min(calc(100% - var(--gutter) * 2), 74rem); margin-inline: auto; }
 .close-copy p { margin: .8rem 0 0; } .close-copy .close-invite { margin: 1.4rem 0 .8rem; font-weight: 700; }
 .close .contact-links { max-width: 34rem; }
 .rooms--home { position: relative; z-index: 2; padding-block: 2.5rem 4rem; border-top: 1px solid var(--line); }
@@ -124,6 +125,9 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
   .hero .scene-motion { order: 4; position: static; align-self: center; }
   .principles-grid, .research-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 900px) {
+  .close-grid { grid-template-columns: minmax(0, 1fr); } .wave-figure { order: 2; width: 15rem; justify-self: center; }
+}
 @media (max-width: 700px) {
   .hero-copy { padding-top: 2.9rem; } .hero-welcome { margin-bottom: .5rem; }
   .hero h1 { font-size: min(1.95rem, 7.6vw); } .hero-name { margin-top: .5rem; } .hero-name span { display: inline-block; }
@@ -133,7 +137,6 @@ section:focus:not(:focus-visible), article:focus:not(:focus-visible) { outline: 
   .work-list { gap: 1.8rem; } .work-screen { padding: .55rem .55rem 0; }
   .works-others li a { grid-template-columns: 1fr; }
   .research figure { padding: .5rem; }
-  .close-grid { grid-template-columns: 1fr; } .wave-figure { order: 2; width: 15rem; justify-self: center; }
 }
 
 /* Panels swing up to face the reader as they arrive. Browsers without scroll timelines show them flat. */

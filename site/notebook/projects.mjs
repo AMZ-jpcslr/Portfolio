@@ -84,18 +84,22 @@ const catalogue = [
 // The works shown first (Help Me SSD leads as the newest work); the rest stay under "その他の作品".
 export const featuredKinds = ['ssd', 'mania', 'weather', 'soccer', 'proxy'];
 
-// One-line spec per work. team and role follow narratives[kind].collaboration.
+// How the work is shared with AI: wording approved by the author on 2027-01-01.
+export const aiNote = '作品の実装には生成AIを活用しています。何をつくるか、何を優先するかを決め、画面や仕様を設計し、動かして確かめるところは自分で担っています。';
+const aiNoteForWork = '実装には生成AIを活用しています。仕様と優先順位の判断、生成されたコードのレビュー、動作の検証は自分で行っています。';
+
+// One-line spec per work. Roles name the author's own part and say that AI was used for the implementation (approved 2027-01-01).
 // period: ssd uses the author's own answer (2026-12-14); others start about two weeks before each GitHub repository was created (JST), as the author asked.
 const specs = {
-  ssd: { period: '2026年11月初め〜', team: '1人', role: '企画・設計・開発・配布' },
-  voice: { period: '2025年6月17日〜', team: '1人', role: '企画・開発・運用' },
-  mania: { period: '2026年10月8日〜', team: '1人', role: '課題設定・UIの検討・開発' },
-  soccer: { period: '2026年1月13日〜', team: '個人で試作（Ri-one SSLチーム所属）', role: '位置評価の試作・ゴールキーパーの戦略' },
-  proxy: { period: '2026年5月12日〜', team: '1人', role: '開発・社内での運用' },
-  stream: { period: '2025年12月2日〜', team: '1人', role: '依頼を受けて制作' },
-  career: { period: '2026年9月8日〜', team: '1人', role: '企画・設計・開発' },
-  weather: { period: '2025年6月5日〜', team: '1人', role: '開発・運用' },
-  moral: { period: '2026年9月8日〜', team: '1人', role: '設計・試作（個人研究）' },
+  ssd: { period: '2026年11月初め〜', team: '1人', role: '企画・設計判断・検証・配布（実装はAIを活用）' },
+  voice: { period: '2025年6月17日〜', team: '1人', role: '企画・仕様設計・検証・運用（実装はAIを活用）' },
+  mania: { period: '2026年10月8日〜', team: '1人', role: '課題設定・利用者への聞き取り・UIの検討と判断（実装はAIを活用）' },
+  soccer: { period: '2026年1月13日〜', team: '個人で試作（Ri-one SSLチーム所属）', role: '位置評価の設計と検証・ゴールキーパーの戦略（実装はAIを活用）' },
+  proxy: { period: '2026年5月12日〜', team: '1人', role: '課題設定・設計判断・検証・社内での運用（実装はAIを活用）' },
+  stream: { period: '2025年12月2日〜', team: '1人', role: '依頼者の要望整理・画面設計・検証（実装はAIを活用）' },
+  career: { period: '2026年9月8日〜', team: '1人', role: '企画・機能の設計・検証（実装はAIを活用）' },
+  weather: { period: '2025年6月5日〜', team: '1人', role: '企画・通知の仕様設計・検証・運用（実装はAIを活用）' },
+  moral: { period: '2026年9月8日〜', team: '1人', role: '問いの設定・判断の仕組みの設計・検証（個人研究、実装はAIを活用）' },
 };
 
 const rank = kind => {
@@ -141,6 +145,7 @@ export function renderWorks() {
   const grid = (works, extra = '') => `<ul class="work-grid work-grid--works${extra}">${works.map(renderCard).join('')}</ul>`;
   return `<section id="works" class="work-gallery" aria-labelledby="work-gallery-heading">
     <header class="page-head"><h1 id="work-gallery-heading">作品</h1><span lang="en">Works</span>${renderGearRule()}</header>
+    <p class="ai-note">${aiNote}</p>
     <h2 class="work-group-title">主要な${featuredKinds.length}作品</h2>
     ${grid(projectList.filter(p => p.featured))}
     <h2 class="work-group-title work-group-title--others">その他の作品</h2>
@@ -272,6 +277,7 @@ export function renderProject(kind) {
       <p class="work-category">${esc(project.category)}</p><h1>${esc(project.title)}</h1>
       <p class="work-story-intro">${esc(kind === 'mania' ? '今出たら、何時の電車に乗れる？' : copy.summary)}</p>
       <dl class="work-spec">${specRows(project).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>技術</dt><dd><ul class="tech">${project.tags.map(tag => `<li>${esc(tag)}</li>`).join('')}</ul></dd></div></dl>
+      <p class="ai-note">${aiNoteForWork}</p>
       <p class="work-links">${links}</p></div>${scene}</header>
     <div class="work-spread"><div>${renderProjectImage(project)}</div><aside class="work-margin">
       <h2>設計メモ</h2><p class="work-margin-text">${esc(kind === 'mania' ? '発車時刻を一番上に置く' : insights[kind].reflectionTitle)}</p></aside></div>

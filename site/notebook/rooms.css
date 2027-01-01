@@ -22,12 +22,15 @@
   box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax -12px);
 }
 .site-header.is-stuck { border-bottom-color: transparent; }
-.site-header.is-stuck::before {
-  content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: -1px; height: 1px;
-  background: var(--line); box-shadow: 0 6px 10px -6px #3a291f33;
-}
 .reading-progress { z-index: 30; }
 /* The page meter is always on show: it hangs just below the header while the header shows, and from the top edge once it tucks away. */
+/* Once the page moves it hangs in a lane of its own, so it never lies over the text passing below. */
+:root { --meter-lane: 2.75rem; }
+html:has(.site-header.is-stuck) .reading-progress::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--meter-lane); pointer-events: auto;
+  background: var(--sheet, var(--paper)); border-bottom: 1px solid var(--line); box-shadow: 0 6px 10px -6px #3a291f33;
+}
+html:has(.site-header.menu-open) .reading-progress { z-index: 15; }
 .reading-progress { translate: 0 0; }
 html:has(.site-header:not(.is-hidden)) .reading-progress,
 html:has(.site-header:focus-within) .reading-progress { translate: 0 var(--header-h, 0px); }
@@ -89,6 +92,7 @@ html:has(.site-header:focus-within) .reading-progress { translate: 0 var(--heade
 :root[data-workshop="night"] .room-card:is(:hover, :focus-visible) { border-color: var(--brass); }
 :root[data-workshop="night"] .room-text small { color: #bfb39f; }
 @media (forced-colors: active) {
+  :root { --meter-lane: 0px; }
   .room-card { border-color: LinkText; }
   .room-medal::before { border-color: LinkText; }
 }

@@ -61,12 +61,12 @@ const qualifications = [
   ['日商簿記検定', '3級'],
 ];
 
-function renderChapter(chapter) {
+function renderChapter(chapter, index) {
   return `<li class="bio-chapter">
     <div class="bio-dateline"><span>${chapter.period}</span></div>
     <div class="bio-chapter-layout">
       <figure class="bio-illustration bio-illustration--${chapter.key}" data-reveal>
-        <img src="/assets/workshop/${chapter.key}.webp" alt="${chapter.illustration}" width="320" height="320" loading="lazy" decoding="async">
+        <img src="/assets/workshop/${chapter.key}.webp" alt="${chapter.illustration}" width="320" height="320"${index ? ' loading="lazy" decoding="async"' : ''}>
       </figure>
       <div class="bio-story" data-reveal>
         <h3>${chapter.title}</h3>

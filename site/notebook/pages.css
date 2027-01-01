@@ -3,7 +3,7 @@
 /* One sheet of paper: the dot grid and fibre of the page, for the sections that cover the model. */
 :root { --sheet: radial-gradient(#9e916724 .55px, transparent .8px) 0 0 / 5px 6px, var(--paper-fibre) 0 0 / 240px 240px, var(--paper); }
 :root[data-workshop="night"] { --sheet: radial-gradient(#f3c46b14 .55px, transparent .8px) 0 0 / 5px 6px, var(--paper-fibre) 0 0 / 240px 240px, var(--paper); }
-html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
+html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + var(--meter-lane) + .6rem); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
 .home-link { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; color: var(--green); font-weight: 700; text-underline-offset: .35em; text-decoration-thickness: 1px; }
@@ -32,6 +32,10 @@ html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
 .page-head h1 { margin: 0; font: 700 clamp(2.2rem, 4.6vw, 3.4rem)/1.35 var(--hand); color: var(--green); letter-spacing: .03em; }
 .page-head > span:not(.gear-rule) { font: italic 400 clamp(1.2rem, 2.2vw, 1.7rem)/1.3 Georgia, "Times New Roman", serif; color: var(--rust); letter-spacing: -.02em; }
 .page-head .gear-rule { align-self: center; margin-left: auto; flex: 0 1 12rem; }
+
+/* How the work is shared with AI, in plain sight above the works and under each work's facts. */
+.ai-note { max-width: 46em; margin: 0 0 1.4rem; line-height: 1.8; }
+.home-heading .ai-note { margin: 0; } .work-story-head .ai-note { margin: 1rem 0 0; }
 
 /* ---------- Notes: a slip of card stock with a full edge ---------- */
 :is(.case-choice, .case-lesson, .case-why, .work-card .work-highlight, .principle-proof, .next-step) {
@@ -138,7 +142,7 @@ html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
 .bio-illustration { border: 1px solid var(--card-edge); border-radius: 6px; }
 .bio-skills dt { font-family: var(--hand); font-size: 1.35rem; } .bio-skills dt small { font: 400 1rem/1.7 "Portfolio Sans", "Portfolio Sans Extra", sans-serif; }
 .bio-evidence, .bio-tool p { font-size: .95rem; }
-.contact-page { grid-template-columns: minmax(15rem, 24rem) 1fr; padding-top: 0; gap: 1.5rem 4.5rem; }
+.contact-page { grid-template-columns: minmax(0, 24rem) minmax(24rem, 1fr); padding-top: 0; gap: 1.5rem 4.5rem; }
 .contact-page .page-head { grid-column: 1 / -1; }
 .contact-kind { font: 700 .95rem/1.4 "Portfolio Sans", "Portfolio Sans Extra", sans-serif; letter-spacing: 0; }
 .wave-figure { position: relative; isolation: isolate; display: grid; justify-items: center; }
@@ -160,6 +164,10 @@ html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
 .site-footer a { font-size: 1rem; }
 
 @media (max-width: 1100px) { .room-grid, .room-grid:has(> :nth-child(5)) { grid-template-columns: 1fr 1fr; } .room-grid:has(> :nth-child(5)) > *, .room-grid:has(> :nth-child(5)) > :nth-child(n+4) { grid-column: auto; } .room-grid:has(> :nth-child(5)) > :first-child { grid-column: 1 / -1; } }
+/* Beside the picture there is no room for the contact buttons below this width. */
+@media (max-width: 900px) {
+  .contact-page { grid-template-columns: minmax(0, 1fr); } .wave-figure { order: 3; width: 15rem; justify-self: center; }
+}
 @media (max-width: 57rem) {
   .work-grid--works > li, .work-grid--works:not(.work-grid--others) > li:nth-child(-n+2) { grid-column: span 3; }
   .work-grid--works:not(.work-grid--others) > li:first-child, .work-grid--works.work-grid--others > li { grid-column: 1 / -1; }
@@ -174,7 +182,6 @@ html { scroll-padding-block-start: calc(var(--header-h, 4.8rem) + 1.2rem); }
   .page-head .gear-rule { flex-basis: 5rem; }
   .work-grid--works > li, .work-grid--works:not(.work-grid--others) > li:nth-child(-n+2) { grid-column: 1 / -1; }
   .work-grid--others .work-card { display: flex; align-items: stretch; } .work-grid--others .case-bezel { margin: .55rem .55rem 0; }
-  .contact-page { grid-template-columns: 1fr; } .wave-figure { order: 3; width: 15rem; justify-self: center; }
   .bio-chapter-layout { grid-template-columns: 1fr; }
   .room-grid, .room-grid:has(> :nth-child(5)) { grid-template-columns: 1fr; }
   .room-card { grid-template-columns: auto 1fr auto; align-items: center; } .room-arrow { position: static; }

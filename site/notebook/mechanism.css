@@ -53,7 +53,7 @@
 }
 .reading-hook { width: 7px; height: 7px; border: 2px solid var(--brass-dark); border-radius: 50%; background: var(--brass-light); }
 .reading-chain {
-  width: 3px; height: 14px; margin-top: -1px;
+  width: 3px; height: 8px; margin-top: -1px;
   background: radial-gradient(circle at 50% 50%, transparent 1px, var(--brass-dark) 1.2px 1.6px, transparent 1.8px) 0 0 / 3px 4px;
 }
 .reading-odometer {
@@ -170,10 +170,10 @@
   .ink-appears { animation: ratchet-in .5s both; }
 }
 @keyframes ratchet-in {
-  0% { opacity: .2; transform: translateY(12px); animation-timing-function: var(--tick); }
-  33% { opacity: .55; transform: translateY(8px); animation-timing-function: var(--tick); }
-  66% { opacity: .85; transform: translateY(4px); animation-timing-function: var(--tick); }
-  100% { opacity: 1; transform: none; }
+  0% { transform: translateY(12px); animation-timing-function: var(--tick); }
+  33% { transform: translateY(8px); animation-timing-function: var(--tick); }
+  66% { transform: translateY(4px); animation-timing-function: var(--tick); }
+  100% { transform: none; }
 }
 
 /* ---------- Work cards: brass viewing cases; a crank pans the whole screenshot ---------- */

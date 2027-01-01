@@ -88,14 +88,30 @@ function trackReadingProgress() {
 function animateNotebookEntries() {
   if (!('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Whatever is on screen when the page opens is simply there; only later arrivals move.
+  const opening = new Set(document.querySelectorAll('[data-reveal]'));
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
+      const first = opening.delete(entry.target);
       if (!entry.isIntersecting) continue;
-      if (!reduced.matches) entry.target.classList.add('ink-appears');
+      if (!first && !reduced.matches) entry.target.classList.add('ink-appears');
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.08 });
   for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
+}
+
+// Lazy pictures wait until the page has loaded, then all come in, so a jump or a fast scroll never meets an empty frame.
+function fetchRemainingPictures() {
+  if (navigator.connection?.saveData) return;
+  const fetchAll = () => {
+    for (const image of document.querySelectorAll('img[loading="lazy"]')) {
+      // Pictures the 3D model replaces are not displayed and stay unloaded.
+      if (image.getClientRects().length) image.loading = 'eager';
+    }
+  };
+  const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(fetchAll, { timeout: 1500 }) : setTimeout(fetchAll, 300));
+  if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true });
 }
 
 // The header stays reachable: it tucks away while reading down and comes back on any scroll up.
@@ -161,4 +177,5 @@ rememberWorkPosition();
 trackReadingProgress();
 window.addEventListener('hashchange', openLegacyBookmark);
 animateNotebookEntries();
+fetchRemainingPictures();
 wireWorkshopMechanisms();
